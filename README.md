@@ -7,7 +7,7 @@ Simulador gratuito para estudo do Exame de Qualificação Técnica (EQT) do CNAI
 ## O que tem
 - Questões de provas oficiais públicas, com a edição indicada em cada uma, em modo treino ou prova.
 - Justificativas das respostas com a norma de base, discursivas com resposta-modelo e quadro de vigência das normas do edital.
-- Histórico e progresso salvos só no seu navegador (sem login e sem coleta de dados), com exportação para Excel.
+- Histórico e progresso salvos só no seu navegador (sem login e sem coleta de dados pessoais; só contagem anônima de acessos, sem cookies), com exportação para Excel.
 
 ## Avisos
 - Projeto educacional, gratuito e independente, sem fins lucrativos e sem vínculo com o Conselho Federal de Contabilidade (CFC), a Fundação Getulio Vargas (FGV) ou qualquer empresa.
