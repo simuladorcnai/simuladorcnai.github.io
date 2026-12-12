@@ -1,7 +1,9 @@
-// Simulador CNAI – funcionamento sem internet (v2.40)
-// Página: rede primeiro, sem usar a cópia do navegador (sempre confere a versão nova no servidor) e, sem internet, a cópia guardada. Demais arquivos do site: cópia guardada primeiro.
-const CACHE = 'simcnai-v2.40';
-const ARQ = ['./', 'index.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png'];
+// Simulador CNAI – funcionamento sem internet e carregamento rápido (v2.41)
+// Página: rede primeiro, sem a cópia do navegador (sempre confere a versão nova) e, sem internet, a cópia guardada.
+// Banco e código (dados-X.json e app-X.js, com a versão no nome): cópia guardada primeiro; versões antigas são apagadas.
+const VER = '2.41';
+const CACHE = 'simcnai-v' + VER;
+const ARQ = ['./', 'index.html', 'dados-' + VER + '.json', 'app-' + VER + '.js', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(ARQ)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
 self.addEventListener('fetch', e => {
@@ -11,5 +13,5 @@ self.addEventListener('fetch', e => {
     e.respondWith(fetch(r, {cache: 'no-cache'}).then(res => { const c = res.clone(); caches.open(CACHE).then(ca => ca.put('index.html', c)); return res; }).catch(() => caches.match('index.html')));
     return;
   }
-  e.respondWith(caches.match(r).then(m => m || fetch(r)));
+  e.respondWith(caches.match(r, {ignoreSearch: true}).then(m => m || fetch(r).then(res => { if (res.ok && /\/(dados|app)-[\d.]+\.(json|js)$/.test(u.pathname)) { const c = res.clone(); caches.open(CACHE).then(ca => ca.put(r, c)); } return res; })));
 });
