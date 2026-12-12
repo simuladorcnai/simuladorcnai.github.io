@@ -58,7 +58,7 @@ function render(){
   let al = q.flags.map(f => `<div class="alert ${f.tipo}">${f.tipo === 'revogada' ? '⚠ Norma revogada: ' : f.tipo === 'muda' ? 'ℹ Mudança normativa: ' : 'ℹ A conferir: '}${esc(f.msg)}</div>`).join('');
   if (q.origem === 'inedita') al += `<div class="alert ia">Questão inédita criada com IA a partir do texto oficial da norma. Não faz parte de prova aplicada e precisa de revisão crítica, inclusive do gabarito.</div>`;
   $('qAlerts').innerHTML = al;
-  $('qStem').textContent = q.enunciado;
+  $('qStem').innerHTML = quebraHtml(q.enunciado);
   const show = S.done || S.checked[k], cut = S.cut[k] || [];
   $('qAlts').innerHTML = Object.entries(q.alternativas).map(([L, t]) => {
     let c = 'alt';
@@ -424,7 +424,7 @@ function errPrint(){
   if (!L.length) { ask('Não há questões no caderno para imprimir.', null, true); return; }
   $('printArea').innerHTML = `<h2 style="margin:0">Caderno de erros${o ? ' – ' + esc(o) : ''}</h2><p>${L.length} questão(ões) · ${new Date().toLocaleDateString('pt-BR')} · ${ED === 'aberto' ? 'Simulador CNAI – Estudo Aberto' : 'Simulador EQT – CNAI'}. Justificativas elaboradas com apoio de IA: revise antes de confiar.</p>`
     + L.map(([k, x], i) => { const q = BANK[k], n = NT[k] && NT[k].x && NT[k].x.trim();
-      return `<div class="pq"><b>${i + 1}. ${esc(q.orgao)} · ${esc(q.rotulo)}</b> <small>(errou ${x.n} vez${x.n > 1 ? 'es' : ''})</small><p style="white-space:pre-line">${esc(q.enunciado)}</p>${Object.entries(q.alternativas).map(([L2, tx]) => `<div>${L2}) ${esc(tx)}</div>`).join('')}<p><b>Gabarito: ${esc(q.gabarito)}</b></p>${q.comentario ? `<p>${esc(q.comentario)}</p>` : ''}${fundHTML(q.fund)}${n ? `<p><b>Minha anotação:</b> ${esc(n)}</p>` : ''}</div>`; }).join('');
+      return `<div class="pq"><b>${i + 1}. ${esc(q.orgao)} · ${esc(q.rotulo)}</b> <small>(errou ${x.n} vez${x.n > 1 ? 'es' : ''})</small><p style="white-space:pre-line">${quebraHtml(q.enunciado)}</p>${Object.entries(q.alternativas).map(([L2, tx]) => `<div>${L2}) ${esc(tx)}</div>`).join('')}<p><b>Gabarito: ${esc(q.gabarito)}</b></p>${q.comentario ? `<p>${esc(q.comentario)}</p>` : ''}${fundHTML(q.fund)}${n ? `<p><b>Minha anotação:</b> ${esc(n)}</p>` : ''}</div>`; }).join('');
   document.body.classList.add('imprimindo'); setTimeout(() => window.print(), 60);
 }
 window.addEventListener('afterprint', () => document.body.classList.remove('imprimindo'));
@@ -617,7 +617,20 @@ $('pSUSEP').innerHTML = DATA.pontos['SUSEP']; $('pCVM').innerHTML = DATA.pontos[
 vig(); pool();
 
 // ---------- menu, início e histórico ----------
-const VERSAO = '2.48';
+// (v2.49) enunciados com itens: cada "( )" e cada item I., II., III.… em linha própria, e o comando final separado
+function quebra(t) {
+  t = String(t || ''); const i = t.search(/\(\s*\)|(?:^|\s)I\.\s/);
+  if (i < 0) return t;
+  let b = t.slice(i).replace(/\s*(\(\s*\))/g, '\n$1').replace(/\s+((?:I|II|III|IV|V|VI|VII|VIII)\.\s)/g, '\n$1').trim();
+  const L = b.split('\n'), u = L.length - 1;
+  L[u] = L[u].replace(/([.;:?])\s+((?:As afirmativas|As assertivas|A sequência|Assinale|Está correto|Estão corret|É correto|É CORRETO|Está CORRETO|À luz|Com base|De acordo|Considerando|A relação|Os itens|Os elementos|Pode-se|Indique|Marque|Julgue|Estão certos|Está certo)[\s\S]*)$/, '$1\n\n$2');
+  return (t.slice(0, i).trim() + '\n' + L.join('\n')).trim();
+}
+// (v2.49) destaca os "( )" como caixinhas e os números dos itens (I., II., 1., 2.) no início das linhas
+function quebraHtml(t) {
+  return esc(quebra(t)).replace(/\(\s*\)/g, '<span class="vf" aria-label="item a julgar">&nbsp;</span>').replace(/^((?:I|II|III|IV|V|VI|VII|VIII|[1-9])\.)(?=\s)/gm, '<span class="it">$1</span>');
+}
+const VERSAO = '2.49';
 const VIEWS = {inicio: 'tabHome', simulado: 'tabSim', discursivas: 'tabDisc', progresso: 'tabHist', historico: 'tabHist', vigencia: 'tabVig', sobre: 'tabSobre', erros: 'tabErr', novidades: 'tabNov', marcadas: 'tabMarc', busca: 'tabBus', estudar: 'tabEst', cartoes: 'tabCart', config: 'tabConf', glossario: 'tabGlo', raiox: 'tabRx', contato: 'tabCont', privacidade: 'tabPriv'};
 function go(v, push){
   if (!VIEWS[v]) v = 'inicio';
