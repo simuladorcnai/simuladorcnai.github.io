@@ -617,7 +617,7 @@ $('pSUSEP').innerHTML = DATA.pontos['SUSEP']; $('pCVM').innerHTML = DATA.pontos[
 vig(); pool();
 
 // ---------- menu, início e histórico ----------
-const VERSAO = '2.43';
+const VERSAO = '2.44';
 const VIEWS = {inicio: 'tabHome', simulado: 'tabSim', discursivas: 'tabDisc', progresso: 'tabHist', historico: 'tabHist', vigencia: 'tabVig', sobre: 'tabSobre', erros: 'tabErr', novidades: 'tabNov', marcadas: 'tabMarc', busca: 'tabBus', estudar: 'tabEst', cartoes: 'tabCart', config: 'tabConf', glossario: 'tabGlo', raiox: 'tabRx', contato: 'tabCont', privacidade: 'tabPriv'};
 function go(v, push){
   if (!VIEWS[v]) v = 'inicio';
