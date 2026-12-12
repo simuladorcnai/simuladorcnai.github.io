@@ -1,6 +1,6 @@
-// Simulador CNAI – funcionamento sem internet (v2.39)
+// Simulador CNAI – funcionamento sem internet (v2.40)
 // Página: rede primeiro, sem usar a cópia do navegador (sempre confere a versão nova no servidor) e, sem internet, a cópia guardada. Demais arquivos do site: cópia guardada primeiro.
-const CACHE = 'simcnai-v2.39';
+const CACHE = 'simcnai-v2.40';
 const ARQ = ['./', 'index.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(ARQ)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
