@@ -1,4 +1,4 @@
-const DATA = Object.assign(window.__DADOS, {"novidades":[{"v":"2.71","d":"13/12/2026","t":"Novas provas: BCB e PREVIC","r":"Entraram as provas específicas do Banco Central (BCB) e da Previc, do 21º ao 31º EQT: 550 questões oficiais com gabarito. Escolha em Simulado › Por prova, ou marque BCB e PREVIC no simulado rápido. As justificativas dessas provas virão aos poucos."},{"v":"2.70","d":"14/12/2026","t":"Atualizações mais leves","r":"O arquivo com as questões (cerca de 800 KB) agora só é baixado de novo quando as questões mudam. Atualizações só de tela ficam bem mais leves no celular, e o site continua funcionando sem internet."},{"v":"2.69","d":"14/12/2026","t":"Temas com o nome da norma","r":"A lista de temas do Simulado agora mostra o assunto de cada norma ao lado do número, por exemplo “NBC TG 01 – Redução ao valor recuperável” e “NBC TA 240 – Fraude”. O nome também aparece nas etiquetas da questão e no Raio-X da prova."},{"v":"2.68","d":"14/12/2026","t":"Simulado: EQT ou Exame de Suficiência","r":"A tela de Simulado agora começa pela escolha do exame. No EQT (CNAI), há o modo Rápido, com QTG geral, SUSEP e CVM juntos, e o modo Por prova, com uma prova só e o atalho da prova completa. No Exame de Suficiência, o filtro principal é a disciplina, e a prova completa tem 50 questões em 4 h. Os dois exames não se misturam mais."},{"v":"2.67","d":"14/12/2026","t":"Simulado: rápido ou por prova","r":"A tela de Simulado agora começa com duas opções. “Rápido” mantém a tela como antes, com todas as provas juntas. “Por prova” mostra quatro botões (QTG geral, SUSEP, CVM e Exame de Suficiência): ao escolher um, as edições e os temas ficam só daquela prova, o filtro de disciplina aparece só na Suficiência, e há um atalho para a prova completa de 4 h daquela prova. A escolha fica guardada para a próxima visita."},{"v":"2.66","d":"13/12/2026","t":"Suficiência 2014.1 com justificativa","r":"A prova de Suficiência 2014.1 ganhou justificativa e explicação de cada alternativa errada (43 questões; as 3 anuladas ficam sem)."},{"v":"2.65","d":"13/12/2026","t":"Suficiência 2015.2 com justificativa","r":"A prova de Suficiência 2015.2 ganhou justificativa e explicação de cada alternativa errada (44 questões). Saíram do simulador duas questões baseadas em normas revogadas (EIRELI e antiga série NBC T 16)."},{"v":"2.64","d":"13/12/2026","t":"Mais tabelas e links","r":"Mais 27 enunciados da Suficiência que traziam listas de contas e valores em linha corrida agora mostram tabela. A fundamentação ganhou mais links oficiais (CTA 31, CTA 32, NBC TSP 04 e busca de normas da Susep)."},{"v":"2.63","d":"13/12/2026","t":"Suficiência 2016 com justificativa","r":"As provas de Suficiência 2016.2 e 2016.1 ganharam justificativa e explicação de cada alternativa errada (93 questões)."},{"v":"2.62","d":"13/12/2026","t":"Suficiência por tema e discursivas da QTG","r":"Todas as questões da Suficiência agora têm tema, o que melhora o filtro por tema, o Raio-X e a revisão de véspera. Entraram as duas discursivas da QTG do 31º EQT, com resposta-modelo."},{"v":"2.61","d":"13/12/2026","t":"Revisão de véspera e links das normas","r":"Na tela Erros há o botão Revisão de véspera: até 30 questões em modo treino, com as que você mais errou e os seus temas mais fracos (ou, sem histórico, os mais cobrados). A fundamentação ganhou link para o texto oficial em mais 517 citações."},{"v":"2.60","d":"13/12/2026","t":"Tabelas de volta nos enunciados","r":"Oito questões que tinham a tabela achatada em uma linha agora mostram a tabela de verdade. A questão 6 da QTG do 16º EQT, que estava colada com a 7, foi separada, e a 7 ganhou justificativa."},{"v":"2.59","d":"13/12/2026","t":"Suficiência: entenda por que a sua alternativa está errada","r":"Todas as questões justificadas da Suficiência agora explicam por que cada alternativa errada está errada. Também foram removidos títulos de seção da prova que apareciam colados no fim de algumas alternativas."},{"v":"2.58","d":"13/12/2026","t":"Suficiência 2017.1 justificada","r":"As 48 questões da Suficiência 2017.1 ganharam justificativa, com a explicação de cada alternativa errada."},{"v":"2.57","d":"13/12/2026","t":"Suficiência 2017.2 toda justificada","r":"As questões 26 a 50 da Suficiência 2017.2 ganharam justificativa, já com a explicação de cada alternativa errada. A prova 2017.2 está completa."},{"v":"2.56","d":"12/12/2026","t":"QTG: todas as questões explicam a alternativa errada","r":"Quase todas as questões justificadas da QTG agora explicam por que cada alternativa errada está errada. Também foi removido um resto de cabeçalho (\"3 PROVA:\") que aparecia no fim de algumas alternativas."},{"v":"2.55","d":"12/12/2026","t":"QTG: mais questões explicam a alternativa errada","r":"Mais questões da QTG agora explicam por que a alternativa marcada está errada, inclusive as de sequência \"V, F, V\" e as de itens numerados (\"1, 2 e 3, apenas\")."},{"v":"2.54","d":"12/12/2026","t":"CVM: entenda por que a sua alternativa está errada","r":"Todas as questões justificadas da CVM agora explicam por que cada alternativa errada está errada, como já acontecia na SUSEP."},{"v":"2.53","d":"12/12/2026","t":"SUSEP: entenda por que a sua alternativa está errada","r":"Todas as questões justificadas da SUSEP agora explicam por que cada alternativa errada está errada. Nas questões de combinação (\"I e II, apenas\", \"V – F – F\", associações), de qualquer prova, o simulador mostra quais itens você errou."},{"v":"2.52","d":"12/12/2026","t":"Todas as questões do EQT com tema","r":"Todas as questões da SUSEP, da CVM e da QTG agora têm tema (norma). O filtro por tema, o Raio-X e o plano de estudo passam a cobrir o banco inteiro, e a lista de temas está agrupada por área."},{"v":"2.51","d":"12/12/2026","t":"Questões mais legíveis, explicação do seu erro e novos filtros","r":"Corrigimos palavras partidas e hífens soltos em mais de 600 questões. Quando você erra, o simulador mostra primeiro por que a alternativa que você marcou está errada. Há novos filtros: questões a conferir e disciplina do Exame de Suficiência. O cartão Seu plano mostra as próximas provas oficiais, e dá para responder e navegar só pelo teclado."},{"v":"2.50","d":"12/12/2026","t":"Itens das questões com destaque mais legível","r":"Os números dos itens das questões (I., II., 1., 2.…) agora aparecem em preto e negrito; no modo escuro, em verde-limão."},{"v":"2.49","d":"12/12/2026","t":"Questões com itens mais fáceis de ler","r":"Nas questões de verdadeiro ou falso e de itens (I, II, III…), cada item aparece agora em sua própria linha, com os “( )” destacados como caixinhas e os números em destaque. O comando final (“Assinale…”, “As afirmativas são…”) fica separado."},{"v":"2.48","d":"12/12/2026","t":"Justificativas na Suficiência 2017.2","r":"As questões 1 a 25 do Exame de Suficiência 2017.2 ganharam justificativa, com a norma de apoio."},{"v":"2.47","d":"12/12/2026","t":"Suficiência 2024.1 toda justificada","r":"As questões 26 a 50 do Exame de Suficiência 2024.1 ganharam justificativa: a prova inteira está comentada."},{"v":"2.46","d":"12/12/2026","t":"Justificativas na Suficiência 2024.1","r":"As questões 1 a 25 do Exame de Suficiência 2024.1 ganharam justificativa, com a norma de apoio."},{"v":"2.45","d":"12/12/2026","t":"Suficiência 2024.2 toda justificada","r":"As questões 26 a 50 do Exame de Suficiência 2024.2 ganharam justificativa: a prova inteira está comentada (exceto a anulada)."},{"v":"2.44","d":"12/12/2026","t":"Justificativas na Suficiência 2024.2","r":"As questões 1 a 25 do Exame de Suficiência 2024.2 ganharam justificativa, com a norma de apoio."},{"v":"2.43","d":"12/12/2026","t":"Suficiência 2025.1 toda justificada","r":"As questões 26 a 50 do Exame de Suficiência 2025.1 ganharam justificativa: a prova inteira está comentada (exceto as anuladas)."},{"v":"2.42","d":"12/12/2026","t":"Justificativas na Suficiência 2025.1","r":"As questões 1 a 25 do Exame de Suficiência 2025.1 ganharam justificativa, com a norma de apoio."}]});
+const DATA = Object.assign(window.__DADOS, {"novidades":[{"v":"2.72","d":"13/12/2026","t":"Simulado mais organizado","r":"A tela do Simulado agora começa só com a configuração; a questão aparece depois de apertar Iniciar. O botão Novo simulado volta à configuração sem perder o simulado em andamento, que pode ser continuado. No simulado comum o tempo só conta com a tela aberta (a prova completa de 4 h segue o relógio real)."},{"v":"2.71","d":"13/12/2026","t":"Novas provas: BCB e PREVIC","r":"Entraram as provas específicas do Banco Central (BCB) e da Previc, do 21º ao 31º EQT: 550 questões oficiais com gabarito. Escolha em Simulado › Por prova, ou marque BCB e PREVIC no simulado rápido. As justificativas dessas provas virão aos poucos."},{"v":"2.70","d":"14/12/2026","t":"Atualizações mais leves","r":"O arquivo com as questões (cerca de 800 KB) agora só é baixado de novo quando as questões mudam. Atualizações só de tela ficam bem mais leves no celular, e o site continua funcionando sem internet."},{"v":"2.69","d":"14/12/2026","t":"Temas com o nome da norma","r":"A lista de temas do Simulado agora mostra o assunto de cada norma ao lado do número, por exemplo “NBC TG 01 – Redução ao valor recuperável” e “NBC TA 240 – Fraude”. O nome também aparece nas etiquetas da questão e no Raio-X da prova."},{"v":"2.68","d":"14/12/2026","t":"Simulado: EQT ou Exame de Suficiência","r":"A tela de Simulado agora começa pela escolha do exame. No EQT (CNAI), há o modo Rápido, com QTG geral, SUSEP e CVM juntos, e o modo Por prova, com uma prova só e o atalho da prova completa. No Exame de Suficiência, o filtro principal é a disciplina, e a prova completa tem 50 questões em 4 h. Os dois exames não se misturam mais."},{"v":"2.67","d":"14/12/2026","t":"Simulado: rápido ou por prova","r":"A tela de Simulado agora começa com duas opções. “Rápido” mantém a tela como antes, com todas as provas juntas. “Por prova” mostra quatro botões (QTG geral, SUSEP, CVM e Exame de Suficiência): ao escolher um, as edições e os temas ficam só daquela prova, o filtro de disciplina aparece só na Suficiência, e há um atalho para a prova completa de 4 h daquela prova. A escolha fica guardada para a próxima visita."},{"v":"2.66","d":"13/12/2026","t":"Suficiência 2014.1 com justificativa","r":"A prova de Suficiência 2014.1 ganhou justificativa e explicação de cada alternativa errada (43 questões; as 3 anuladas ficam sem)."},{"v":"2.65","d":"13/12/2026","t":"Suficiência 2015.2 com justificativa","r":"A prova de Suficiência 2015.2 ganhou justificativa e explicação de cada alternativa errada (44 questões). Saíram do simulador duas questões baseadas em normas revogadas (EIRELI e antiga série NBC T 16)."},{"v":"2.64","d":"13/12/2026","t":"Mais tabelas e links","r":"Mais 27 enunciados da Suficiência que traziam listas de contas e valores em linha corrida agora mostram tabela. A fundamentação ganhou mais links oficiais (CTA 31, CTA 32, NBC TSP 04 e busca de normas da Susep)."},{"v":"2.63","d":"13/12/2026","t":"Suficiência 2016 com justificativa","r":"As provas de Suficiência 2016.2 e 2016.1 ganharam justificativa e explicação de cada alternativa errada (93 questões)."},{"v":"2.62","d":"13/12/2026","t":"Suficiência por tema e discursivas da QTG","r":"Todas as questões da Suficiência agora têm tema, o que melhora o filtro por tema, o Raio-X e a revisão de véspera. Entraram as duas discursivas da QTG do 31º EQT, com resposta-modelo."},{"v":"2.61","d":"13/12/2026","t":"Revisão de véspera e links das normas","r":"Na tela Erros há o botão Revisão de véspera: até 30 questões em modo treino, com as que você mais errou e os seus temas mais fracos (ou, sem histórico, os mais cobrados). A fundamentação ganhou link para o texto oficial em mais 517 citações."},{"v":"2.60","d":"13/12/2026","t":"Tabelas de volta nos enunciados","r":"Oito questões que tinham a tabela achatada em uma linha agora mostram a tabela de verdade. A questão 6 da QTG do 16º EQT, que estava colada com a 7, foi separada, e a 7 ganhou justificativa."},{"v":"2.59","d":"13/12/2026","t":"Suficiência: entenda por que a sua alternativa está errada","r":"Todas as questões justificadas da Suficiência agora explicam por que cada alternativa errada está errada. Também foram removidos títulos de seção da prova que apareciam colados no fim de algumas alternativas."},{"v":"2.58","d":"13/12/2026","t":"Suficiência 2017.1 justificada","r":"As 48 questões da Suficiência 2017.1 ganharam justificativa, com a explicação de cada alternativa errada."},{"v":"2.57","d":"13/12/2026","t":"Suficiência 2017.2 toda justificada","r":"As questões 26 a 50 da Suficiência 2017.2 ganharam justificativa, já com a explicação de cada alternativa errada. A prova 2017.2 está completa."},{"v":"2.56","d":"12/12/2026","t":"QTG: todas as questões explicam a alternativa errada","r":"Quase todas as questões justificadas da QTG agora explicam por que cada alternativa errada está errada. Também foi removido um resto de cabeçalho (\"3 PROVA:\") que aparecia no fim de algumas alternativas."},{"v":"2.55","d":"12/12/2026","t":"QTG: mais questões explicam a alternativa errada","r":"Mais questões da QTG agora explicam por que a alternativa marcada está errada, inclusive as de sequência \"V, F, V\" e as de itens numerados (\"1, 2 e 3, apenas\")."},{"v":"2.54","d":"12/12/2026","t":"CVM: entenda por que a sua alternativa está errada","r":"Todas as questões justificadas da CVM agora explicam por que cada alternativa errada está errada, como já acontecia na SUSEP."},{"v":"2.53","d":"12/12/2026","t":"SUSEP: entenda por que a sua alternativa está errada","r":"Todas as questões justificadas da SUSEP agora explicam por que cada alternativa errada está errada. Nas questões de combinação (\"I e II, apenas\", \"V – F – F\", associações), de qualquer prova, o simulador mostra quais itens você errou."},{"v":"2.52","d":"12/12/2026","t":"Todas as questões do EQT com tema","r":"Todas as questões da SUSEP, da CVM e da QTG agora têm tema (norma). O filtro por tema, o Raio-X e o plano de estudo passam a cobrir o banco inteiro, e a lista de temas está agrupada por área."},{"v":"2.51","d":"12/12/2026","t":"Questões mais legíveis, explicação do seu erro e novos filtros","r":"Corrigimos palavras partidas e hífens soltos em mais de 600 questões. Quando você erra, o simulador mostra primeiro por que a alternativa que você marcou está errada. Há novos filtros: questões a conferir e disciplina do Exame de Suficiência. O cartão Seu plano mostra as próximas provas oficiais, e dá para responder e navegar só pelo teclado."},{"v":"2.50","d":"12/12/2026","t":"Itens das questões com destaque mais legível","r":"Os números dos itens das questões (I., II., 1., 2.…) agora aparecem em preto e negrito; no modo escuro, em verde-limão."},{"v":"2.49","d":"12/12/2026","t":"Questões com itens mais fáceis de ler","r":"Nas questões de verdadeiro ou falso e de itens (I, II, III…), cada item aparece agora em sua própria linha, com os “( )” destacados como caixinhas e os números em destaque. O comando final (“Assinale…”, “As afirmativas são…”) fica separado."},{"v":"2.48","d":"12/12/2026","t":"Justificativas na Suficiência 2017.2","r":"As questões 1 a 25 do Exame de Suficiência 2017.2 ganharam justificativa, com a norma de apoio."},{"v":"2.47","d":"12/12/2026","t":"Suficiência 2024.1 toda justificada","r":"As questões 26 a 50 do Exame de Suficiência 2024.1 ganharam justificativa: a prova inteira está comentada."},{"v":"2.46","d":"12/12/2026","t":"Justificativas na Suficiência 2024.1","r":"As questões 1 a 25 do Exame de Suficiência 2024.1 ganharam justificativa, com a norma de apoio."},{"v":"2.45","d":"12/12/2026","t":"Suficiência 2024.2 toda justificada","r":"As questões 26 a 50 do Exame de Suficiência 2024.2 ganharam justificativa: a prova inteira está comentada (exceto a anulada)."},{"v":"2.44","d":"12/12/2026","t":"Justificativas na Suficiência 2024.2","r":"As questões 1 a 25 do Exame de Suficiência 2024.2 ganharam justificativa, com a norma de apoio."},{"v":"2.43","d":"12/12/2026","t":"Suficiência 2025.1 toda justificada","r":"As questões 26 a 50 do Exame de Suficiência 2025.1 ganharam justificativa: a prova inteira está comentada (exceto as anuladas)."}]});
 const ED = 'aberto';
 const CONTATO = 'simuladorcnai@gmail.com';
 const BANK = {}; DATA.bank.forEach(q => BANK[q.key] = q);
@@ -98,14 +98,14 @@ function start(ids){
     const n = +$('fQtd').value; if (n) p = p.slice(0, n);
     ids = p;
   }
-  S = { ids, i: 0, resp: {}, checked: {}, cut: {}, modo: document.querySelector('input[name=modo]:checked').value, t0: Date.now(), done: false, tEnd: null, logged: false, conta: $('fConta').checked, hist: (S && S.hist) || [] };
-  save(); showQ(); render();
+  S = { ids, i: 0, resp: {}, checked: {}, cut: {}, modo: document.querySelector('input[name=modo]:checked').value, t0: Date.now(), el: 0, done: false, tEnd: null, logged: false, conta: $('fConta').checked, hist: (S && S.hist) || [] };
+  save(); showQ(); render(); simModo('run');
 }
 const scored = () => S.ids.filter(k => (S.done || S.checked[k]) && !isAnul(BANK[k]));
 function showQ(){ $('rCard').classList.add('hidden'); $('qCard').classList.remove('hidden'); }
 
 function render(){
-  if (!S || !S.ids.length) return;
+  if (!S || !S.ids || !S.ids.length) return;
   const k = S.ids[S.i], q = BANK[k];
   $('qOrg').textContent = q.orgao;
   $('qOri').textContent = q.origem === 'oficial' ? 'Prova oficial' : 'Inédita (IA)';
@@ -168,6 +168,7 @@ function barsHTML(groupFn){
     return `<div class="bar"><div class="lb"><span>${esc(g)}</span><span>${b.t ? `${b.a}/${b.t} · ${pc}%` : '–'}</span></div><div class="tr"><div class="fl ${i % 2 ? 'g' : ''}" style="width:${pc}%"></div></div></div>`; }).join('');
 }
 function kpis(){
+  if (!S || !S.ids) return;
   const answered = S.ids.filter(k => S.resp[k]).length;
   $('kResp').textContent = answered + '/' + S.ids.length;
   $('kRespS').textContent = (S.done ? 'simulado finalizado' : (S.modo === 'treino' ? 'modo treino' : 'modo prova')) + (S.conta === false ? ' · teste (fora do histórico)' : '');
@@ -197,7 +198,7 @@ function syncHist(){
     const por = {}; sc.forEach(k => { const o = BANK[k].orgao; por[o] = por[o] || [0, 0]; por[o][1]++; if (S.resp[k] === BANK[k].gabarito) por[o][0]++; });
     const tem = {}; sc.forEach(k => { const g = BANK[k].tags[0] || BANK[k].orgao; tem[g] = tem[g] || [0, 0]; tem[g][1]++; if (S.resp[k] === BANK[k].gabarito) tem[g][0]++; });
     const err = sc.filter(k => S.resp[k] !== BANK[k].gabarito), okk = sc.filter(k => S.resp[k] === BANK[k].gabarito);
-    S.hist.push({ por, tem, err, ok: okk, t: S.tEnd, id, data: new Date(S.tEnd).toLocaleString('pt-BR', {dateStyle: 'short', timeStyle: 'short'}), provas: [...new Set(S.ids.map(k => BANK[k].orgao))].join('+'), ac, tot: sc.length, pct: sc.length ? Math.round(100 * ac / sc.length) : 0, tempo: fmt(S.tEnd - S.t0), full: S.limite ? (S.full || 'prova completa') : undefined });
+    S.hist.push({ por, tem, err, ok: okk, t: S.tEnd, id, data: new Date(S.tEnd).toLocaleString('pt-BR', {dateStyle: 'short', timeStyle: 'short'}), provas: [...new Set(S.ids.map(k => BANK[k].orgao))].join('+'), ac, tot: sc.length, pct: sc.length ? Math.round(100 * ac / sc.length) : 0, tempo: fmt(elS()), full: S.limite ? (S.full || 'prova completa') : undefined });
   } else if (S.conta === false && ix >= 0) { S.hist.splice(ix, 1); S.del = S.del || []; S.del.push(id); }
   pushSoon();
 }
@@ -217,7 +218,7 @@ function finish(ok){
 function result(ac, tot, pct){
   $('qCard').classList.add('hidden'); $('rCard').classList.remove('hidden');
   $('rTitle').textContent = `Resultado: ${ac} de ${tot} (${pct}%)`; RES = {ac, tot, pct};
-  $('rSub').innerHTML = `Tempo: ${fmt(S.tEnd - S.t0)} (média de ${mmss((S.tEnd - S.t0) / S.ids.length)} por questão) · questões anuladas não entram na contagem.` +
+  $('rSub').innerHTML = `Tempo: ${fmt(elS())} (média de ${mmss(elS() / S.ids.length)} por questão) · questões anuladas não entram na contagem.` +
     `<label class="opt" style="margin-top:8px"><input type="checkbox" id="rConta" ${S.conta !== false ? 'checked' : ''}> Este resultado conta no histórico</label>`;
   $('rConta').onchange = e => { S.conta = e.target.checked; syncHist(); save(); kpis(); };
   $('rBars').innerHTML = barsHTML(q => q.tags[0] || q.orgao);
@@ -232,7 +233,8 @@ document.addEventListener('click', e => {
   if (cb) { const k = S.ids[S.i], L = cb.dataset.cut, c = S.cut[k] = S.cut[k] || [], ix = c.indexOf(L); ix >= 0 ? c.splice(ix, 1) : c.push(L); save(); render(); return; }
   const a = e.target.closest('.alt'); if (a) { choose(a.dataset.l); return; }
   const c = e.target.closest('.cell'); if (c && S) { S.i = +c.dataset.j; save(); showQ(); render(); return; }
-  const g = e.target.closest('[data-go]'); if (g) { go(g.dataset.go); return; }
+  const cr = e.target.closest('[data-run]'); if (cr) { go('simulado'); simModo('run'); showQ(); render(); return; }
+  const g = e.target.closest('[data-go]'); if (g) { go(g.dataset.go); if (g.dataset.go === 'simulado' && !g.closest('#snav') && !(S && S.ids && S.ids.length && !S.done)) simModo('setup'); return; }
   const qk = e.target.closest('[data-quick]'); if (qk) { quick(qk.dataset.quick); return; }
   const di = e.target.closest('[data-disc]'); if (di) { discOpen(di.dataset.disc); return; }
   const dp = e.target.closest('[data-dp]'); if (dp) { const st = DS[DCUR] = DS[DCUR] || {}; st.pts = st.pts || {}; st.pts[dp.dataset.dp] = dp.checked; dSave(); discScore(); return; }
@@ -241,7 +243,18 @@ $('bPrev').onclick = () => { if (S.i > 0) { S.i--; save(); render(); } };
 $('bNext').onclick = () => { if (S.i < S.ids.length - 1) { S.i++; save(); render(); } };
 $('bCheck').onclick = check; $('bFinish').onclick = () => finish();
 $('bStart').onclick = () => { if (S && !S.done && Object.keys(S.resp || {}).length) { ask('Descartar o simulado em andamento?', () => start()); return; } start(); };
-$('bNew').onclick = () => start();
+$('bNew').onclick = () => simModo('setup');
+$('bSetup').onclick = () => simModo('setup');
+$('sContGo').onclick = () => { simModo('run'); showQ(); render(); };
+// (v2.72) modo da tela do simulado: 'setup' (só a configuração) ou 'run' (questão, mapa e quadros)
+let SIMM = 'setup';
+function simModo(m){
+  SIMM = m; $('tabSim').classList.toggle('setup', m === 'setup');
+  if (m === 'setup') { const a = S && S.ids && S.ids.length && !S.done, n = a ? S.ids.filter(k => S.resp[k]).length : 0;
+    $('sCont').classList.toggle('hidden', !a); if (a) $('sContT').textContent = `Simulado em andamento: ${n} de ${S.ids.length} respondidas.`; }
+  else tick();
+  window.scrollTo(0, 0);
+}
 $('bClearHist').onclick = () => { ask('Apagar todo o histórico de simulados? Não dá para desfazer.', () => { S.del = (S.del || []).concat(S.hist.map(h => h.id)); S.hist = []; pushSoon(); if (S.done) S.conta = false; save(); kpis(); if ($('rConta')) $('rConta').checked = false; }); };
 $('bReview').onclick = () => { S.i = 0; showQ(); render(); };
 $('bRedoErr').onclick = () => start(S.ids.filter(k => !isAnul(BANK[k]) && S.resp[k] !== BANK[k].gabarito));
@@ -252,7 +265,7 @@ document.addEventListener('keydown', e => {
   el.click(); if (sel) setTimeout(() => { const n = document.querySelector('#qAlts ' + sel + ', #grid ' + sel); if (n) n.focus(); }, 0);
 }, true);
 document.addEventListener('keydown', e => {
-  if (!S || $('qCard').classList.contains('hidden') || $('tabSim').classList.contains('hidden') || ['SELECT', 'INPUT', 'TEXTAREA'].includes(e.target.tagName)) return;
+  if (!S || !S.ids || SIMM === 'setup' || $('qCard').classList.contains('hidden') || $('tabSim').classList.contains('hidden') || ['SELECT', 'INPUT', 'TEXTAREA'].includes(e.target.tagName)) return;
   const K = e.key.toUpperCase();
   if (K.length === 1 && 'ABCDE'.includes(K)) choose(K); else if (e.key === 'ArrowRight') $('bNext').click(); else if (e.key === 'ArrowLeft') $('bPrev').click(); else if (e.key === 'Enter') check();
 });
@@ -743,7 +756,7 @@ function autoAlt(q, L){
     if (p.length) { const s = p.join(', e '); return s.charAt(0).toUpperCase() + s.slice(1) + `. Resposta correta: ${A[g].replace(/\.$/, '')}.`; } }
   return '';
 }
-const VERSAO = '2.71';
+const VERSAO = '2.72';
 const VIEWS = {inicio: 'tabHome', simulado: 'tabSim', discursivas: 'tabDisc', progresso: 'tabHist', historico: 'tabHist', vigencia: 'tabVig', sobre: 'tabSobre', erros: 'tabErr', novidades: 'tabNov', marcadas: 'tabMarc', busca: 'tabBus', estudar: 'tabEst', cartoes: 'tabCart', config: 'tabConf', glossario: 'tabGlo', raiox: 'tabRx', contato: 'tabCont', privacidade: 'tabPriv'};
 function go(v, push){
   if (!VIEWS[v]) v = 'inicio';
@@ -830,9 +843,17 @@ function pcStart(){
 }
 $('pcOrg').onchange = pcEds; $('pcEd').onchange = pcNote; $('pcGo').onclick = pcStart;
 pcEds(); spRender(); pool();
+// (v2.72) simulado comum: o tempo só conta com a tela do simulado aberta e visível (S.el); a prova completa (S.limite) segue o relógio corrido
+let LT = 0;
+function elS(){ return S.limite || S.el == null ? (S.tEnd || Date.now()) - S.t0 : S.el; }
 function tick(){
   if (!S || !S.t0) return;
-  const el = (S.tEnd || Date.now()) - S.t0;
+  if (!S.limite && S.el != null && !S.done) {
+    const now = Date.now(), ativo = SIMM === 'run' && !$('tabSim').classList.contains('hidden') && document.visibilityState === 'visible';
+    if (ativo && LT) { S.el += Math.min(now - LT, 5000); if (Math.floor(S.el / 15000) !== Math.floor((S.el - Math.min(now - LT, 5000)) / 15000)) save(); }
+    LT = ativo ? now : 0;
+  }
+  const el = elS();
   if (S.limite) {
     const rem = Math.max(0, S.limite - el);
     $('kTime').textContent = fmt(rem); $('kTimeL').textContent = 'Tempo restante';
@@ -840,7 +861,7 @@ function tick(){
     $('kTimeS').textContent = S.done ? 'prova completa: ' + (S.full || '') : `Ritmo: ${resp} de ${n} · ` + (dif >= 1 ? `${dif} min adiantado` : dif <= -1 ? `${-dif} min atrasado` : 'no ritmo');
     $('kTimeS').title = suf ? 'Ritmo sugerido: 4 h divididas pelas questões' : 'Ritmo sugerido: 2 h 30 para as objetivas, deixando 1 h 30 para as 2 discursivas';
     if (!S.done && rem <= 0) { finish(true); ask('O tempo de 4 h acabou: a prova foi finalizada e corrigida.', null, true); }
-  } else { $('kTime').textContent = fmt(el); $('kTimeL').textContent = 'Tempo'; $('kTimeS').textContent = 'a prova real tem 4 h (objetivas + discursivas)'; }
+  } else { $('kTime').textContent = fmt(el); $('kTimeL').textContent = 'Tempo'; $('kTimeS').textContent = S.el != null ? 'conta só com o simulado na tela · a prova real tem 4 h' : 'a prova real tem 4 h (objetivas + discursivas)'; }
 }
 function quick(org){
   const run = () => {
@@ -849,9 +870,9 @@ function quick(org){
     document.querySelectorAll('.fEd').forEach(x => x.checked = true);
     $('fTema').value = ''; $('fDisc').value = ''; $('fQtd').value = '10'; $('fShuffle').checked = true;
     document.querySelector('input[name=modo][value=treino]').checked = true;
-    pool(); start(); go('simulado');
+    pool(); go('simulado'); simModo('setup');
   };
-  if (S && S.ids && !S.done && Object.keys(S.resp || {}).length) ask('Descartar o simulado em andamento?', run); else run();
+  run();
 }
 function home(){
   const H = (S && S.hist) || [], n = H.length, ac = H.reduce((a, h) => a + h.ac, 0), tot = H.reduce((a, h) => a + h.tot, 0);
@@ -862,7 +883,7 @@ function home(){
   $('hD').textContent = vd; $('hDs').textContent = `de ${nd} disponíveis`;
   const andamento = S && S.ids && S.ids.length && !S.done && Object.keys(S.resp || {}).length;
   $('hSub').textContent = andamento ? `Simulado em andamento: ${Object.keys(S.resp).length} de ${S.ids.length} respondidas.` : 'Escolha uma prova para começar ou monte um simulado com os seus filtros.';
-  $('hCta').innerHTML = andamento ? '<button class="btn primary" data-go="simulado">Continuar simulado</button>' : '<button class="btn primary" data-go="simulado">Montar simulado</button>';
+  $('hCta').innerHTML = andamento ? '<button class="btn primary" data-run="1">Continuar simulado</button>' : '<button class="btn primary" data-go="simulado">Montar simulado</button>';
   const cnt = o => DATA.bank.filter(q => q.orgao === o && q.origem === 'oficial' && !isAnul(q) && !hasRev(q)).length;
   $('hQuick').innerHTML = ORGS.map(([o, l]) => `<button class="btn ghost" data-quick="${o}"><b>${l}</b><small>${cnt(o)} questões no banco</small></button>`).join('');
   $('hEvo').innerHTML = n ? H.slice(-8).reverse().map(h => `<div class="bar"><div class="lb"><span>${esc(h.data)} · ${esc(h.provas)}</span><span>${h.ac}/${h.tot} · ${h.pct}%</span></div><div class="tr"><div class="fl" style="width:${h.pct}%"></div></div></div>`).join('') : '<div class="empty">Os simulados concluídos aparecem aqui.</div>';
@@ -1040,9 +1061,12 @@ $('sNum').textContent = `Hoje o banco tem ${DATA.bank.length} questões, ${DATA.
 $('sVer').textContent = `Versão ${VERSAO} · quadro de vigência verificado em ${DATA.gerado} · ${'projeto educacional gratuito, sem fins lucrativos'}.`;
 
 if (S && S.ids && S.ids.length && S.ids.every(k => BANK[k])) { if (S.done) { render(); result(...(() => { const sc = scored(), ac = sc.filter(k => S.resp[k] === BANK[k].gabarito).length; return [ac, sc.length, sc.length ? Math.round(100 * ac / sc.length) : 0]; })()); } else render(); }
-else { S = S && S.hist ? {hist: S.hist} : null; start(); }
+else S = {hist: (S && S.hist) || []};
+if (S.ids && !S.done && S.el == null && !S.limite) S.el = 0;  // (v2.72) simulado antigo: o tempo passa a contar só com a tela aberta
+simModo('setup');
 $('eAll').onclick = () => { document.querySelectorAll('#fEds label:not(.hidden) .fEd').forEach(x => x.checked = true); pool(); };
 $('eNone').onclick = () => { document.querySelectorAll('#fEds label:not(.hidden) .fEd').forEach(x => x.checked = false); pool(); };
 cqNovas(); home();
 go(location.hash.slice(1) || 'inicio', false);
 setInterval(tick, 1000);
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden' && S && S.ids && !S.done) { tick(); save(); } });
