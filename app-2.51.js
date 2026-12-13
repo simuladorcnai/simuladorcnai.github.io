@@ -18,17 +18,20 @@ const eds = [...new Set(DATA.bank.filter(q => q.num).map(q => q.num))].sort((a, 
 $('fEds').innerHTML = eds.map(n => `<label class="opt"><input type="checkbox" class="fEd" value="${n}" checked> ${n > 1000 ? String(n).slice(0, 4) + '/' + String(n).slice(4) : n + 'º'}</label>`).join('');
 const temaCount = {}; DATA.bank.forEach(q => q.tags.forEach(t => { if (t) temaCount[t] = (temaCount[t] || 0) + 1; }));
 Object.keys(temaCount).sort((a, b) => a.localeCompare(b, 'pt')).forEach(t => { const o = document.createElement('option'); o.value = t; o.textContent = `${t} (${temaCount[t]})`; $('fTema').appendChild(o); });
+const discCount = {}; DATA.bank.forEach(q => { if (q.disc) discCount[q.disc] = (discCount[q.disc] || 0) + 1; });
+Object.keys(discCount).sort((a, b) => a.localeCompare(b, 'pt')).forEach(t => { const o = document.createElement('option'); o.value = t; o.textContent = `${t} (${discCount[t]})`; $('fDisc').appendChild(o); });
 function filtered(){
   const orgs = [...document.querySelectorAll('.fOrg:checked')].map(x => x.value);
   const oris = [...document.querySelectorAll('.fOri:checked')].map(x => x.value);
   const ed = [...document.querySelectorAll('.fEd:checked')].map(x => +x.value);
   const tema = $('fTema').value;
+  const disc = $('fDisc').value;
   return DATA.bank.filter(q => orgs.includes(q.orgao) && oris.includes(q.origem) && (q.origem !== 'oficial' || ed.includes(q.num))
-    && (!tema || q.tags.includes(tema)) && ($('fAnul').checked || !isAnul(q)) && (!$('fJust').checked || q.comentario)).map(q => q.key);
+    && (!tema || q.tags.includes(tema)) && (!disc || q.disc === disc) && ($('fAnul').checked || !isAnul(q)) && (!$('fJust').checked || q.comentario) && (!$('fRev').checked || (q.comentario && q.revisar))).map(q => q.key);
 }
 function edsSum(){ const a = document.querySelectorAll('.fEd'), c = [...a].filter(x => x.checked).length; $('sEds').textContent = 'Edições oficiais: ' + (c === a.length ? 'todas' : c + ' de ' + a.length); }
 function pool(){ edsSum(); const f = filtered(); const ia = f.filter(k => BANK[k].origem === 'inedita').length; $('pool').textContent = `${f.length} questões disponíveis com esses filtros (${f.length - ia} oficiais, ${ia} inéditas).`; }
-document.querySelectorAll('.side input, #fTema').forEach(el => el.addEventListener('change', pool));
+document.querySelectorAll('.side input, #fTema, #fDisc').forEach(el => el.addEventListener('change', pool));
 
 function start(ids){
   if (!ids) {
@@ -60,13 +63,13 @@ function render(){
   $('qAlerts').innerHTML = al;
   $('qStem').innerHTML = quebraHtml(q.enunciado);
   const show = S.done || S.checked[k], cut = S.cut[k] || [];
-  $('qAlts').innerHTML = Object.entries(q.alternativas).map(([L, t]) => {
+  $('qAlts').setAttribute('role', 'radiogroup'); $('qAlts').innerHTML = Object.entries(q.alternativas).map(([L, t]) => {
     let c = 'alt';
     if (S.resp[k] === L) c += ' sel';
     if (show && !isAnul(q)) { if (L === q.gabarito) c += ' right'; else if (S.resp[k] === L) c += ' wrong'; }
     if (show) c += ' locked';
     if (cut.includes(L)) c += ' cut';
-    return `<div class="${c}" data-l="${L}"><span class="k">${L}</span><span class="t">${esc(t)}</span>${show ? '' : `<button class="x" data-cut="${L}">${cut.includes(L) ? 'desfazer' : 'riscar'}</button>`}</div>`;
+    return `<div class="${c}" data-l="${L}" role="radio" tabindex="${show ? -1 : 0}" aria-checked="${S.resp[k] === L}" aria-label="Alternativa ${L}"><span class="k">${L}</span><span class="t">${esc(t)}</span>${show ? '' : `<button class="x" data-cut="${L}">${cut.includes(L) ? 'desfazer' : 'riscar'}</button>`}</div>`;
   }).join('');
   let fb = '';
   if (show) {
@@ -75,10 +78,10 @@ function render(){
     else if (S.resp[k] === q.gabarito) fb = `<div class="feedback ok">Correto! Gabarito: ${q.gabarito}</div>`;
     else fb = `<div class="feedback err">Incorreto. Você marcou ${S.resp[k]}; gabarito: ${q.gabarito}</div>`;
     if (!isAnul(q) && (q.comentario || (q.fund || []).length)) {
-      const errou = S.resp[k] && S.resp[k] !== q.gabarito, pa = (q.porAlt || {})[S.resp[k]];
-      fb += `<div class="expl"><h4>Por que a ${q.gabarito} está correta</h4>${esc(q.comentario || '')}` +
-        (errou && pa ? `<p style="margin:8px 0 0"><b>Sua resposta (${S.resp[k]}):</b> ${esc(pa)}</p>` : '') +
-        fundHTML(q.fund) + (q.revisar ? `<div class="alert conferir" style="margin-top:8px">ℹ Dispositivo ou redação a conferir no texto oficial da norma.</div>` : '') +
+      const errou = S.resp[k] && S.resp[k] !== q.gabarito, pa = errou ? porAltDe(q, S.resp[k]) : '';
+      fb += (pa ? `<div class="expl suaerr"><h4>Por que a sua resposta (${S.resp[k]}) está errada</h4>${esc(pa)}</div>` : '') +
+        `<div class="expl"><h4>Por que a ${q.gabarito} está correta</h4>${esc(q.comentario || '')}` +
+        fundHTML(q.fund) + (q.revisar ? `<div class="alert conferir" style="margin-top:8px">⚠ <b>Questão a conferir:</b> o gabarito oficial, o dispositivo citado ou a redação da norma são discutíveis. Confira no texto oficial e use o filtro “Só questões a conferir” para estudá-las à parte.</div>` : '') +
         `<p class="note" style="margin:8px 0 0">Justificativa elaborada com apoio de IA a partir do texto da norma: revise antes de confiar.</p></div>`;
     } else if (!isAnul(q) && q.origem === 'oficial') fb += `<div class="note" style="margin-top:8px">Justificativa desta questão ainda não elaborada (sai nos próximos lotes).</div>`;
     if (q.pdf) fb += ED === 'aberto' ? `<div class="src">Fonte: prova oficial – ${esc(q.rotulo)} (CFC/FGV)${q.gabStatus === 'preliminar' ? ' · gabarito preliminar' : ''}</div>` : `<div class="src">Fonte: 01 - Provas, gabaritos e editais\\${esc(q.pdf)}${q.gabStatus === 'preliminar' ? ' · o CFC só publicou o gabarito preliminar desta edição' : ''}</div>`;
@@ -98,7 +101,7 @@ function grid(){
   $('grid').innerHTML = S.ids.map((k, j) => { const q = BANK[k], show = S.done || S.checked[k]; let c = 'cell';
     if (j === S.i) c += ' cur'; if (q.origem === 'inedita') c += ' ia';
     if (show && isAnul(q)) c += ' anul'; else if (show) c += S.resp[k] === q.gabarito ? ' ok' : ' err'; else if (S.resp[k]) c += ' ans';
-    return `<div class="${c}" data-j="${j}" title="${esc(q.orgao + ' – ' + q.rotulo)}">${j + 1}</div>`; }).join('');
+    return `<div class="${c}" data-j="${j}" role="button" tabindex="0" aria-label="Ir para a questão ${j + 1}${j === S.i ? ' (atual)' : ''}" title="${esc(q.orgao + ' – ' + q.rotulo)}">${j + 1}</div>`; }).join('');
 }
 function barsHTML(groupFn){
   const sc = scored(), by = {};
@@ -185,6 +188,12 @@ $('bNew').onclick = () => start();
 $('bClearHist').onclick = () => { ask('Apagar todo o histórico de simulados? Não dá para desfazer.', () => { S.del = (S.del || []).concat(S.hist.map(h => h.id)); S.hist = []; pushSoon(); if (S.done) S.conta = false; save(); kpis(); if ($('rConta')) $('rConta').checked = false; }); };
 $('bReview').onclick = () => { S.i = 0; showQ(); render(); };
 $('bRedoErr').onclick = () => start(S.ids.filter(k => !isAnul(BANK[k]) && S.resp[k] !== BANK[k].gabarito));
+// (v2.51) acessibilidade: Enter/Espaço acionam alternativas, grade e linhas focáveis (role=button/radio)
+document.addEventListener('keydown', e => {
+  const el = e.target; if (!(e.key === 'Enter' || e.key === ' ') || !el.matches || !el.matches('[role=button][tabindex],[role=radio][tabindex]') || el.tagName === 'BUTTON') return;
+  e.preventDefault(); e.stopImmediatePropagation(); const sel = el.dataset.l ? '[data-l="' + el.dataset.l + '"]' : el.dataset.j ? '[data-j="' + el.dataset.j + '"]' : null;
+  el.click(); if (sel) setTimeout(() => { const n = document.querySelector('#qAlts ' + sel + ', #grid ' + sel); if (n) n.focus(); }, 0);
+}, true);
 document.addEventListener('keydown', e => {
   if (!S || $('qCard').classList.contains('hidden') || $('tabSim').classList.contains('hidden') || ['SELECT', 'INPUT', 'TEXTAREA'].includes(e.target.tagName)) return;
   const K = e.key.toUpperCase();
@@ -274,8 +283,19 @@ function planoRender(){
   const es = estudo(), mt = metaVal(), pc = Math.min(100, Math.round(100 * es.hoje / mt));
   txt += `<div style="margin-top:12px"><b>Meta de hoje:</b> ${es.hoje} de ${mt} questões${es.hoje >= mt ? ' ✅' : ''}</div><div class="bar" style="margin:2px 0 8px"><div class="tr"><div class="fl" style="width:${pc}%"></div></div></div>`
     + (es.seq ? `🔥 <b>${es.seq} ${es.seq === 1 ? 'dia' : 'dias seguidos'}</b> estudando${es.hoje ? '' : ' (conclua um simulado hoje para manter)'}` : '<span class="note">Conclua um simulado hoje para começar a sequência de dias.</span>');
-  $('dTxt').innerHTML = txt;
+  $('dTxt').innerHTML = txt; ofRender(v);
 }
+// (v2.51) calendário oficial: Suficiência pelo edital/cronograma do CFC; EQT só quando o edital sair. Atualizar a cada versão.
+const PROVAS_OF = [['Exame de Suficiência 3/2026', '2026-12-13', 'edital publicado'], ['Exame de Suficiência 1/2027', '2027-03-14', 'data prevista, edital não publicado'], ['Exame de Suficiência 2/2027', '2027-07-04', 'data prevista'], ['Exame de Suficiência 3/2027', '2027-10-03', 'data prevista']];
+const EQT_OF = 'EQT/CNAI 2027 (QTG, SUSEP, CVM): edital ainda não publicado. Em 2026 as inscrições abriram em julho e a prova foi em 1º de outubro.';
+function ofRender(v){
+  const h = new Date(); h.setHours(0, 0, 0, 0);
+  const prox = PROVAS_OF.filter(p => new Date(p[1] + 'T00:00:00') >= h).slice(0, 2);
+  $('dOf').innerHTML = '<b>Próximas provas oficiais</b>' + prox.map(([n, d, st]) => { const dt = new Date(d + 'T00:00:00'), dias = Math.round((dt - h) / 864e5);
+    return `<div style="margin-top:6px">${esc(n)}: <b>${dt.toLocaleDateString('pt-BR')}</b> (${dias === 0 ? 'hoje' : dias === 1 ? 'amanhã' : 'em ' + dias + ' dias'}; ${st})${v === d ? ' ✓ sua data' : ` · <button class="lnk" type="button" data-of="${d}" style="padding:0;font-size:inherit">usar esta data</button>`}</div>`; }).join('')
+    + `<div class="note" style="margin-top:6px">${EQT_OF} Confira sempre no site do CFC.</div>`;
+}
+$('dOf').addEventListener('click', e => { const b = e.target.closest('[data-of]'); if (!b) return; try { localStorage.setItem(LSP, b.dataset.of); } catch(_){} planoRender(); pushSoon(); });
 $('dProva').onchange = () => { try { $('dProva').value ? localStorage.setItem(LSP, $('dProva').value) : localStorage.removeItem(LSP); } catch(e){} planoRender(); pushSoon(); };
 // ---------- backup (v2.33) ----------
 function bkSay(s){ $('bkMsg').textContent = s; $('cfBkMsg').textContent = s; }
@@ -564,7 +584,7 @@ $('qStar').onclick = () => { if (S && S.ids && S.ids.length) mToggle(S.ids[S.i])
 function discList(){
   const f = $('dFiltro').value, l = (DATA.disc || []).filter(d => !f || d.orgao === f);
   $('dList').innerHTML = l.length ? l.map(d => { const st = DS[d.id] || {};
-    return `<div class="hrow" style="cursor:pointer${d.id === DCUR ? ';font-weight:700' : ''}" data-disc="${d.id}"><span>${d.orgao} · ${esc(d.rotulo)}</span><span style="flex:0">${st.visto ? '✔' : (st.resp ? '✎' : '')}</span></div>`; }).join('')
+    return `<div class="hrow" role="button" tabindex="0" style="cursor:pointer${d.id === DCUR ? ';font-weight:700' : ''}" data-disc="${d.id}"><span>${d.orgao} · ${esc(d.rotulo)}</span><span style="flex:0">${st.visto ? '✔' : (st.resp ? '✎' : '')}</span></div>`; }).join('')
     : '<div class="note">Nenhuma discursiva neste filtro ainda.</div>';
 }
 function discOpen(id){
@@ -630,7 +650,19 @@ function quebra(t) {
 function quebraHtml(t) {
   return esc(quebra(t)).replace(/\(\s*\)/g, '<span class="vf" aria-label="item a julgar">&nbsp;</span>').replace(/^((?:I|II|III|IV|V|VI|VII|VIII|[1-9])\.)(?=\s)/gm, '<span class="it">$1</span>');
 }
-const VERSAO = '2.50';
+// (v2.51) explicação da alternativa marcada: campo próprio (porAlt) ou o item "• X: …" da justificativa (aceita "• A e C:", "• A, B e D:")
+function porAltDe(q, L) {
+  const p = (q.porAlt || {})[L]; if (p) return p;
+  for (const ln of String(q.comentario || '').split('\n')) {
+    const m = ln.match(/^•\s*([A-E](?:\s*(?:,|e|a)\s*[A-E])*)\s*[:,]\s*(.+)$/);
+    if (!m) continue;
+    let ls = m[1].match(/[A-E]/g);
+    if (/[A-E]\s+a\s+[A-E]/.test(m[1])) { const [x, y] = ls; ls = 'ABCDE'.slice('ABCDE'.indexOf(x), 'ABCDE'.indexOf(y) + 1).split(''); }
+    if (ls.includes(L)) { const s = m[2].replace(/;$/, '.'); return s.charAt(0).toUpperCase() + s.slice(1); }
+  }
+  return '';
+}
+const VERSAO = '2.51';
 const VIEWS = {inicio: 'tabHome', simulado: 'tabSim', discursivas: 'tabDisc', progresso: 'tabHist', historico: 'tabHist', vigencia: 'tabVig', sobre: 'tabSobre', erros: 'tabErr', novidades: 'tabNov', marcadas: 'tabMarc', busca: 'tabBus', estudar: 'tabEst', cartoes: 'tabCart', config: 'tabConf', glossario: 'tabGlo', raiox: 'tabRx', contato: 'tabCont', privacidade: 'tabPriv'};
 function go(v, push){
   if (!VIEWS[v]) v = 'inicio';
@@ -719,7 +751,7 @@ function quick(org){
     document.querySelectorAll('.fOrg').forEach(x => x.checked = x.value === org);
     document.querySelectorAll('.fOri').forEach(x => x.checked = x.value === 'oficial');
     document.querySelectorAll('.fEd').forEach(x => x.checked = true);
-    $('fTema').value = ''; $('fQtd').value = '10'; $('fShuffle').checked = true;
+    $('fTema').value = ''; $('fDisc').value = ''; $('fQtd').value = '10'; $('fShuffle').checked = true;
     document.querySelector('input[name=modo][value=treino]').checked = true;
     pool(); start(); go('simulado');
   };

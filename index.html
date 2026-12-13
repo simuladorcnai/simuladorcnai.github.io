@@ -11,7 +11,7 @@
 <link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#2B303A"><link rel="icon" type="image/png" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
 
 <style>
-  :root{--green:#D1EC51;--charcoal:#2B303A;--aqua:#00BAB3;--bg:#F4F5F7;--card:#FFF;--line:#DADDE3;--muted:#5E6573;
+  :root{--aqua-txt:#00756F;--green:#D1EC51;--charcoal:#2B303A;--aqua:#00BAB3;--bg:#F4F5F7;--card:#FFF;--line:#DADDE3;--muted:#5E6573;
     --ok:#1E8E5A;--ok-bg:#E6F4EC;--err:#C0392B;--err-bg:#FBEAE8;--warn:#8A6200;--warn-bg:#FFF6DA;--info-bg:#EAF6F6}
   *{box-sizing:border-box}
   body{margin:0;font-family:Roboto,Arial,sans-serif;background:var(--bg);color:var(--charcoal);font-size:15px;line-height:1.5}
@@ -67,6 +67,7 @@
   .alert.muda,.alert.conferir{background:var(--warn-bg);color:var(--warn);border-left:4px solid #E0B000}
   .alert.ia{background:var(--info-bg);color:#0D5E5B;border-left:4px solid var(--aqua)}
   .stem{white-space:pre-line;margin-bottom:14px}
+  .expl.suaerr{border-left:4px solid var(--err);background:var(--err-bg)}
   .stem .vf,.pq .vf{display:inline-block;min-width:30px;text-align:center;font-weight:700;color:var(--charcoal);background:var(--info-bg);border:1.5px solid var(--aqua);border-radius:6px;padding:0 6px;margin-right:6px;line-height:1.35}
   .stem .it,.pq .it{font-weight:700;color:#000}
   html[data-tema=escuro] .stem .it{color:var(--green)}
@@ -146,12 +147,13 @@
   .dtimer b.fim{color:var(--err)}
   .rx td.n{white-space:nowrap}
   @media(max-width:760px){.cfg{flex-wrap:wrap}}
-  html[data-tema=escuro]{--bg:#14171C;--card:#1E222A;--line:#373D49;--muted:#A9B0BC;--ok-bg:#163828;--err-bg:#3E201D;--warn:#E9C46A;--warn-bg:#3A3117;--info-bg:#15353A;color-scheme:dark}
+  html[data-tema=escuro]{--aqua-txt:#3FD3CC;--bg:#14171C;--card:#1E222A;--line:#373D49;--muted:#A9B0BC;--ok-bg:#163828;--err-bg:#3E201D;--warn:#E9C46A;--warn-bg:#3A3117;--info-bg:#15353A;color-scheme:dark}
   html[data-tema=escuro] body{color:#E4E7EC}
   html[data-tema=escuro] :is(.cell,.alt,.star,select,input,textarea,.snav,.btn.ghost,.pill.line,.mdl .box){background:var(--card);color:#E4E7EC}
   html[data-tema=escuro] :is(th,.tags span,.snav button:hover,.bar .tr){background:#2A2F3A}
   html[data-tema=escuro] .snav button{color:#E4E7EC}
   html[data-tema=escuro] .snav button.on{background:#0B0D11}
+  html[data-tema=escuro] .expl.suaerr{background:var(--err-bg)}
   html[data-tema=escuro] .expl{background:#1A1E25} html[data-tema=escuro] .expl q{color:#C9CED6}
   html[data-tema=escuro] .cell.ans,html[data-tema=escuro] .alt.sel{background:#163B3A}
   html[data-tema=escuro] .cell.anul{background:#2A2F3A;color:#888}
@@ -162,7 +164,7 @@
   html[data-tema=escuro] .btn.ghost{color:#E4E7EC}
   html[data-tema=escuro] .pill.green{color:#2B303A}
   html[data-tema=escuro] .alt.cut .t{color:#6E7480}
-  .lnk{border:0;background:none;color:var(--aqua);cursor:pointer;font-size:12px;padding:6px 0 0;text-decoration:underline}
+  .lnk{border:0;background:none;color:var(--aqua-txt);cursor:pointer;font-size:12px;padding:6px 0 0;text-decoration:underline}
   @media(max-width:900px){.layout{grid-template-columns:1fr}.kpis{grid-template-columns:repeat(2,1fr)}.tabs{margin-left:0}}
 
   .app{display:grid;grid-template-columns:210px minmax(0,1fr);align-items:start}
@@ -172,6 +174,7 @@
   .snav button:hover{background:#F0F1F4}
   .snav button.on{background:var(--charcoal);color:#fff}.snav button.on svg{stroke:var(--green)}
   .snav button:focus-visible{outline:2px solid var(--aqua);outline-offset:1px}
+  :is(.alt,.cell,.hrow,.btn,.lnk,.star,.seg button,select,input,textarea,summary,a):focus-visible{outline:3px solid var(--aqua);outline-offset:2px}
   .snav .sep{height:1px;background:var(--line);margin:8px 4px}
   .snav .mais,.snav .ts{display:none}
   .app main{margin:0;width:100%}
@@ -210,7 +213,7 @@
   }
 </style>
   <style>.mdl{position:fixed;inset:0;background:rgba(43,48,58,.55);display:flex;align-items:center;justify-content:center;z-index:99;padding:16px}.mdl.hidden{display:none}.mdl .box{background:#fff;border-radius:10px;padding:20px;max-width:420px;width:100%}.mdl p{margin:0 0 16px;white-space:pre-line}.mdl .row{display:flex;gap:8px;justify-content:flex-end}</style>
-<link rel="preload" href="app-2.50.js" as="script">
+<link rel="preload" href="app-2.51.js" as="script">
 </head>
 <body>
 <header>
@@ -229,7 +232,7 @@
     <div class="kpi"><div class="l">Discursivas treinadas</div><div class="v" id="hD">0</div><div class="s" id="hDs">&nbsp;</div></div>
   </div>
   <div class="hgrid">
-    <div class="card"><h3>Seu plano</h3><label class="note" for="dProva">Data da sua prova</label><input type="date" id="dProva" style="display:block;margin:4px 0 8px;padding:7px;border:1px solid var(--line);border-radius:6px"><p id="dTxt" style="font-size:14px;margin:0"></p></div>
+    <div class="card"><h3>Seu plano</h3><label class="note" for="dProva">Data da sua prova</label><input type="date" id="dProva" style="display:block;margin:4px 0 8px;padding:7px;border:1px solid var(--line);border-radius:6px"><p id="dTxt" style="font-size:14px;margin:0"></p><div id="dOf" style="font-size:13px;margin-top:12px;border-top:1px solid var(--line);padding-top:10px"></div></div>
     <div class="card"><h3>Questão do dia</h3><div id="qdTxt"></div><p class="note" style="margin-top:8px">Uma questão oficial por dia, a mesma para todos.</p></div>
     <div class="card"><h3>Simulado inteligente · 20 questões</h3><p id="smNote" style="font-size:14px;margin:0 0 10px"></p><button class="btn primary" id="smGo">Começar simulado inteligente</button><p class="note" style="margin-top:8px">Junta as revisões do dia do Caderno de erros, questões dos temas em que você mais erra e questões que você ainda não fez, em modo treino.</p></div>
     <div class="card"><h3>Começar rápido · 10 questões</h3><div class="quick" id="hQuick"></div><p class="note" style="margin-top:8px">Provas oficiais de todas as edições, ordem sorteada, modo treino.</p></div>
@@ -260,8 +263,11 @@
         <details class="eds"><summary id="sEds">Edições oficiais: todas</summary><div class="row" style="margin:6px 0"><button class="lnk" id="eAll" type="button">Marcar todas</button><button class="lnk" id="eNone" type="button">Limpar</button></div><div class="row" id="fEds"></div></details>
         <div class="lbl">Tema / norma</div>
         <select id="fTema"><option value="">Todos os temas</option></select>
+        <div class="lbl" id="lDisc">Disciplina (Suficiência)</div>
+        <select id="fDisc" title="Só se aplica às questões do Exame de Suficiência"><option value="">Todas as disciplinas</option></select>
         <label class="opt" style="margin-top:8px"><input type="checkbox" id="fAnul"> Incluir questões anuladas</label>
         <label class="opt"><input type="checkbox" id="fJust"> Só questões com justificativa</label>
+        <label class="opt" title="Justificativas em que o gabarito oficial ou a redação da norma são discutíveis"><input type="checkbox" id="fRev"> Só questões “a conferir”</label>
         <div class="lbl">Modo</div>
         <label class="opt"><input type="radio" name="modo" value="treino" checked> Treino (correção a cada questão)</label>
         <label class="opt"><input type="radio" name="modo" value="prova"> Prova (correção só no final)</label>
@@ -304,7 +310,7 @@
           <span class="sp"></span>
           <button class="btn primary" id="bCheck">Corrigir questão</button><button class="btn dark" id="bFinish">Finalizar simulado</button>
         </div>
-        <p class="note" style="margin-top:12px">Clique em “riscar” para eliminar alternativas. Atalhos: teclas A–E marcam, ← → navegam, Enter corrige.</p>
+        <p class="note" style="margin-top:12px">Clique em “riscar” para eliminar alternativas. Atalhos: teclas A–E marcam, ← → navegam, Enter corrige; Tab percorre as alternativas e a grade, Enter ou Espaço seleciona.</p>
       </div>
       <div class="card hidden" id="rCard">
         <h2 id="rTitle"></h2><div id="rSub" class="note"></div>
@@ -559,7 +565,7 @@
   <div class="row"><button class="btn" id="repNo" type="button">Cancelar</button><button class="btn ghost" id="repCopy" type="button">Copiar texto</button><button class="btn primary" id="repGo" type="button">Abrir e-mail</button></div>
 </div></div>
 <div id="carregando" role="status" style="position:fixed;top:0;left:0;right:0;z-index:100;background:#1a7f86;color:#fff;text-align:center;padding:7px 10px;font:600 14px Arial,sans-serif">Carregando as questões…</div>
-<script>(function(){var V='2.50',el=document.getElementById('carregando');function erro(){el.innerHTML='Não foi possível carregar as questões. Confira a internet e <a href="" style="color:#fff;text-decoration:underline">recarregue a página</a>.';el.style.background='#b3261e';}fetch('dados-'+V+'.json').then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(d){window.__DADOS=d;var s=document.createElement('script');s.src='app-'+V+'.js';s.onload=function(){el.remove();};s.onerror=erro;document.body.appendChild(s);}).catch(erro);})();</script>
+<script>(function(){var V='2.51',el=document.getElementById('carregando');function erro(){el.innerHTML='Não foi possível carregar as questões. Confira a internet e <a href="" style="color:#fff;text-decoration:underline">recarregue a página</a>.';el.style.background='#b3261e';}fetch('dados-'+V+'.json').then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(d){window.__DADOS=d;var s=document.createElement('script');s.src='app-'+V+'.js';s.onload=function(){el.remove();};s.onerror=erro;document.body.appendChild(s);}).catch(erro);})();</script>
 <div id="printArea"></div>
 <div id="mdl" class="mdl hidden" role="dialog" aria-modal="true"><div class="box"><p id="mdlTxt"></p><div class="row"><button id="mdlNo" class="btn">Cancelar</button><button id="mdlYes" class="btn" style="background:var(--charcoal);color:#fff">OK</button></div></div></div>
 <script data-goatcounter="https://simuladorcnai.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
