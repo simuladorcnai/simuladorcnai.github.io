@@ -220,7 +220,7 @@
   }
 </style>
   <style>.mdl{position:fixed;inset:0;background:rgba(43,48,58,.55);display:flex;align-items:center;justify-content:center;z-index:99;padding:16px}.mdl.hidden{display:none}.mdl .box{background:#fff;border-radius:10px;padding:20px;max-width:420px;width:100%}.mdl p{margin:0 0 16px;white-space:pre-line}.mdl .row{display:flex;gap:8px;justify-content:flex-end}</style>
-<link rel="preload" href="app-2.67.js" as="script">
+<link rel="preload" href="app-2.68.js" as="script">
 </head>
 <body>
 <header>
@@ -262,20 +262,21 @@
     <aside class="side">
       <div class="card">
         <h3>Configurar simulado</h3>
-        <div class="seg stipo" id="sTipo" role="group" aria-label="Tipo de simulado"><button type="button" data-t="rapido" class="on" aria-pressed="true">Rápido</button><button type="button" data-t="prova" aria-pressed="false">Por prova</button></div>
-        <p class="note" id="sTipoN" style="margin:4px 0 0">Todas as provas juntas, com todos os filtros.</p>
-        <div id="sProvas" class="hidden"><div class="lbl">Escolha a prova</div><div class="pgrid" id="pGrid"></div>
-          <div class="spc hidden" id="sPc"><b style="font-size:13px">⏱️ Prova completa · 4 h</b><select id="spEd" style="margin:6px 0;width:100%"></select><button class="btn ghost full" id="spGo" type="button">Iniciar prova completa</button></div></div>
-        <div id="sOrgRow"><div class="lbl">Prova</div>
-        <div class="row"><label class="opt"><input type="checkbox" class="fOrg" value="SUSEP" checked> SUSEP</label><label class="opt"><input type="checkbox" class="fOrg" value="CVM" checked> CVM</label><label class="opt" title="Qualificação Técnica Geral (prova comum do CNAI), do 16º ao 31º EQT"><input type="checkbox" class="fOrg" value="QTG"> QTG geral</label><label class="opt" title="Exame de Suficiência do CFC (Bacharel/Contador), de 2011 a 2026"><input type="checkbox" class="fOrg" value="SUF"> Exame de Suficiência</label></div></div>
+        <div class="seg stipo" id="sExame" role="group" aria-label="Exame"><button type="button" data-e="EQT" class="on" aria-pressed="true">EQT (CNAI)</button><button type="button" data-e="SUF" aria-pressed="false">Exame de Suficiência</button></div>
+        <div id="sEqt"><div class="seg stipo" id="sTipo" role="group" aria-label="Tipo de simulado" style="margin-top:8px"><button type="button" data-t="rapido" class="on" aria-pressed="true">Rápido</button><button type="button" data-t="prova" aria-pressed="false">Por prova</button></div></div>
+        <p class="note" id="sTipoN" style="margin:4px 0 0"></p>
+        <div id="sProvas" class="hidden"><div class="lbl">Escolha a prova</div><div class="pgrid" id="pGrid"></div></div>
+        <div id="sOrgRow"><div class="lbl">Provas do EQT</div>
+        <div class="row"><label class="opt"><input type="checkbox" class="fOrg" value="SUSEP" checked> SUSEP</label><label class="opt"><input type="checkbox" class="fOrg" value="CVM" checked> CVM</label><label class="opt" title="Qualificação Técnica Geral (prova comum do CNAI), do 16º ao 31º EQT"><input type="checkbox" class="fOrg" value="QTG"> QTG geral</label><label class="opt hidden"><input type="checkbox" class="fOrg" value="SUF"> Exame de Suficiência</label></div></div>
+        <div class="spc hidden" id="sPc"><b style="font-size:13px" id="sPcT">⏱️ Prova completa · 4 h</b><select id="spEd" style="margin:6px 0;width:100%"></select><button class="btn ghost full" id="spGo" type="button">Iniciar prova completa</button></div>
+        <div class="lbl" id="lDisc">Disciplina</div>
+        <select id="fDisc" title="Disciplinas do Exame de Suficiência"><option value="">Todas as disciplinas</option></select>
         <div class="lbl">Origem das questões</div>
         <label class="opt"><input type="checkbox" class="fOri" value="oficial" checked> Provas oficiais</label>
         <label class="opt"><input type="checkbox" class="fOri" value="inedita" checked> Inéditas (criadas com IA)</label>
         <details class="eds"><summary id="sEds">Edições oficiais: todas</summary><div class="row" style="margin:6px 0"><button class="lnk" id="eAll" type="button">Marcar todas</button><button class="lnk" id="eNone" type="button">Limpar</button></div><div class="row" id="fEds"></div></details>
         <div class="lbl">Tema / norma</div>
         <select id="fTema"><option value="">Todos os temas</option></select>
-        <div class="lbl" id="lDisc">Disciplina (Suficiência)</div>
-        <select id="fDisc" title="Só se aplica às questões do Exame de Suficiência"><option value="">Todas as disciplinas</option></select>
         <label class="opt" style="margin-top:8px"><input type="checkbox" id="fAnul"> Incluir questões anuladas</label>
         <label class="opt"><input type="checkbox" id="fJust"> Só questões com justificativa</label>
         <label class="opt" title="Justificativas em que o gabarito oficial ou a redação da norma são discutíveis"><input type="checkbox" id="fRev"> Só questões “a conferir”</label>
@@ -532,7 +533,7 @@
     <h3 style="font-size:16px;margin:16px 0 6px">2. Roteiro sugerido</h3>
     <ol style="margin:0 0 0 18px;line-height:1.75">
       <li><b>Diagnóstico:</b> faça uma <button class="lnk" data-go="inicio" style="padding:0">Prova completa · 4 h</button> sorteada para saber de onde você parte.</li>
-      <li><b>Treino por tema:</b> no <button class="lnk" data-go="simulado" style="padding:0">Simulado</button>, escolha “Por prova”, filtre pelo tema em que errou mais e use o modo treino, que corrige na hora e mostra a justificativa e a norma.</li>
+      <li><b>Treino por tema:</b> no <button class="lnk" data-go="simulado" style="padding:0">Simulado</button>, escolha o exame e, no EQT, “Por prova”; filtre pelo tema em que errou mais e use o modo treino, que corrige na hora e mostra a justificativa e a norma.</li>
       <li><b>Leia a norma:</b> em cada justificativa há o dispositivo e o link para o texto oficial; a tela <button class="lnk" data-go="vigencia" style="padding:0">Normas</button> reúne todos. Use a <button class="lnk" data-go="busca" style="padding:0">Busca</button> para achar todas as questões de uma norma (por exemplo, “NBC TA 570”).</li>
       <li><b>Revise os erros:</b> o <button class="lnk" data-go="erros" style="padding:0">Caderno de erros</button> guarda o que você errou e sai de lá quando você acerta. Refaça até zerar.</li>
       <li><b>Marque as dúvidas:</b> use a estrela “☆ Marcar” nas questões que quer rever e volte a elas em <button class="lnk" data-go="marcadas" style="padding:0">Marcadas</button>.</li>
@@ -576,7 +577,7 @@
   <div class="row"><button class="btn" id="repNo" type="button">Cancelar</button><button class="btn ghost" id="repCopy" type="button">Copiar texto</button><button class="btn primary" id="repGo" type="button">Abrir e-mail</button></div>
 </div></div>
 <div id="carregando" role="status" style="position:fixed;top:0;left:0;right:0;z-index:100;background:#1a7f86;color:#fff;text-align:center;padding:7px 10px;font:600 14px Arial,sans-serif">Carregando as questões…</div>
-<script>(function(){var V='2.67',el=document.getElementById('carregando');function erro(){el.innerHTML='Não foi possível carregar as questões. Confira a internet e <a href="" style="color:#fff;text-decoration:underline">recarregue a página</a>.';el.style.background='#b3261e';}fetch('dados-'+V+'.json').then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(d){window.__DADOS=d;var s=document.createElement('script');s.src='app-'+V+'.js';s.onload=function(){el.remove();};s.onerror=erro;document.body.appendChild(s);}).catch(erro);})();</script>
+<script>(function(){var V='2.68',el=document.getElementById('carregando');function erro(){el.innerHTML='Não foi possível carregar as questões. Confira a internet e <a href="" style="color:#fff;text-decoration:underline">recarregue a página</a>.';el.style.background='#b3261e';}fetch('dados-'+V+'.json').then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(d){window.__DADOS=d;var s=document.createElement('script');s.src='app-'+V+'.js';s.onload=function(){el.remove();};s.onerror=erro;document.body.appendChild(s);}).catch(erro);})();</script>
 <div id="printArea"></div>
 <div id="mdl" class="mdl hidden" role="dialog" aria-modal="true"><div class="box"><p id="mdlTxt" style="white-space:pre-line"></p><div class="row"><button id="mdlNo" class="btn">Cancelar</button><button id="mdlYes" class="btn" style="background:var(--charcoal);color:#fff">OK</button></div></div></div>
 <script data-goatcounter="https://simuladorcnai.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>

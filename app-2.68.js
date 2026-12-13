@@ -54,33 +54,38 @@ function filtered(){
 function edsSum(){ const a = [...document.querySelectorAll('.fEd')].filter(x => !x.parentNode.classList.contains('hidden')), c = [...a].filter(x => x.checked).length; $('sEds').textContent = 'Edições oficiais: ' + (c === a.length ? 'todas' : c + ' de ' + a.length); }
 function pool(){ edsSum(); const f = filtered(); const ia = f.filter(k => BANK[k].origem === 'inedita').length; $('pool').textContent = `${f.length} questões disponíveis com esses filtros (${f.length - ia} oficiais, ${ia} inéditas).`; }
 document.querySelectorAll('.side input, #fTema, #fDisc').forEach(el => el.addEventListener('change', pool));
-// (v2.67) simulado rápido (todas as provas) ou por prova (QTG geral, SUSEP, CVM, Suficiência)
-const SP_NOME = {QTG: 'QTG geral', SUSEP: 'SUSEP', CVM: 'CVM', SUF: 'Exame de Suficiência'}, SP_DESC = {QTG: 'prova comum do EQT', SUSEP: 'seguros e previdência', CVM: 'mercado de capitais', SUF: 'Bacharel em Ciências Contábeis'};
+// (v2.68) primeiro o exame (EQT do CNAI ou Exame de Suficiência do CFC); no EQT, simulado rápido (provas juntas) ou por prova
+const SP_NOME = {QTG: 'QTG geral', SUSEP: 'SUSEP', CVM: 'CVM', SUF: 'Exame de Suficiência'}, SP_DESC = {QTG: 'prova comum do EQT', SUSEP: 'seguros e previdência', CVM: 'mercado de capitais'};
 const SP_LS = 'simEQT_simtipo';
 let SP = (() => { try { return JSON.parse(localStorage.getItem(SP_LS)) || {}; } catch(e){ return {}; } })();
-$('pGrid').innerHTML = ['QTG', 'SUSEP', 'CVM', 'SUF'].map(o => `<button type="button" class="pbtn" data-o="${o}" aria-pressed="false" title="${SP_DESC[o]}"><b>${SP_NOME[o]}</b><small>${DATA.bank.filter(q => q.orgao === o).length} questões</small></button>`).join('');
-function orgsChange(){ fillTema(); pool(); }
+$('pGrid').innerHTML = ['QTG', 'SUSEP', 'CVM'].map(o => `<button type="button" class="pbtn" data-o="${o}" aria-pressed="false" title="${SP_DESC[o]}"><b>${SP_NOME[o]}</b><small>${DATA.bank.filter(q => q.orgao === o).length} questões</small></button>`).join('');
+function edsVis(){
+  const orgs = [...document.querySelectorAll('.fOrg:checked')].map(x => x.value);
+  document.querySelectorAll('#fEds label').forEach(l => { const vis = l.dataset.o.split(' ').some(o => orgs.includes(o)); if (vis && l.classList.contains('hidden')) l.querySelector('input').checked = true; l.classList.toggle('hidden', !vis); });
+}
+function orgsChange(){ edsVis(); fillTema(); pool(); }
 document.querySelectorAll('.fOrg').forEach(x => x.addEventListener('change', orgsChange));
+function spSave(){ try { localStorage.setItem(SP_LS, JSON.stringify(SP)); } catch(e){} }
 function spRender(){
-  const pr = SP.tipo === 'prova', o = pr ? SP.org : '';
-  document.querySelectorAll('#sTipo button').forEach(b => { const on = (b.dataset.t === 'prova') === pr; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
-  $('sProvas').classList.toggle('hidden', !pr); $('sOrgRow').classList.toggle('hidden', pr);
+  if (SP.exame !== 'SUF' && SP.tipo === 'prova' && !SP_DESC[SP.org]) SP.org = 'QTG';
+  const suf = SP.exame === 'SUF', pr = !suf && SP.tipo === 'prova', o = suf ? 'SUF' : pr ? SP.org : '';
+  const seg = (id, at, val) => document.querySelectorAll(`#${id} button`).forEach(b => { const on = b.dataset[at] === val; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
+  seg('sExame', 'e', suf ? 'SUF' : 'EQT'); seg('sTipo', 't', pr ? 'prova' : 'rapido');
+  $('sEqt').classList.toggle('hidden', suf); $('sProvas').classList.toggle('hidden', !pr); $('sOrgRow').classList.toggle('hidden', suf || pr);
   document.querySelectorAll('.pbtn').forEach(b => { const on = b.dataset.o === o; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
-  $('sTipoN').textContent = pr ? (o ? `Só ${SP_NOME[o]}: edições e temas desta prova.` : 'Escolha a prova para ver as edições e os temas dela.') : 'Todas as provas juntas, com todos os filtros.';
-  if (pr && o) document.querySelectorAll('.fOrg').forEach(x => x.checked = x.value === o);
-  if (pr && !o) document.querySelectorAll('.fOrg').forEach(x => x.checked = false);
-  document.querySelectorAll('#fEds label').forEach(l => { const vis = !o || l.dataset.o.split(' ').includes(o); l.classList.toggle('hidden', !vis); if (pr && o) l.querySelector('input').checked = vis; });
-  $('sPc').classList.toggle('hidden', !(pr && o));
-  if (pr && o) { $('pcOrg').value = o; pcEds(); $('spEd').innerHTML = $('pcEd').innerHTML; }
+  $('sTipoN').textContent = suf ? 'Exame de Suficiência do CFC, de 2011 a 2026: filtre por disciplina ou por tema.' : pr ? (o ? `Só ${SP_NOME[o]}: edições e temas desta prova.` : 'Escolha a prova para ver as edições e os temas dela.') : 'Provas do EQT juntas: marque quais entram.';
+  if (suf || o) document.querySelectorAll('.fOrg').forEach(x => x.checked = x.value === o);
+  else if (pr) document.querySelectorAll('.fOrg').forEach(x => x.checked = false);
+  else { const eq = [...document.querySelectorAll('.fOrg')].filter(x => x.value !== 'SUF'); if (document.querySelector('.fOrg[value=SUF]').checked || !eq.some(x => x.checked)) { $('fDisc').value = ''; document.querySelectorAll('.fOrg').forEach(x => x.checked = x.value === 'SUSEP' || x.value === 'CVM'); } }
+  $('sPc').classList.toggle('hidden', !o);
+  if (o) { $('pcOrg').value = o; pcEds(); $('spEd').innerHTML = $('pcEd').innerHTML; $('sPcT').textContent = `⏱️ Prova completa · ${o === 'SUF' ? '50 questões · ' : ''}4 h`; }
   orgsChange();
 }
-function spSet(tipo, org){
-  if (tipo === 'rapido' && SP.tipo === 'prova') { document.querySelectorAll('.fOrg').forEach(x => x.checked = x.value === 'SUSEP' || x.value === 'CVM'); document.querySelectorAll('.fEd').forEach(x => x.checked = true); }
-  SP.tipo = tipo; if (org !== undefined) SP.org = org; try { localStorage.setItem(SP_LS, JSON.stringify(SP)); } catch(e){} spRender();
-}
-$('sTipo').onclick = e => { const b = e.target.closest('button'); if (b) spSet(b.dataset.t); };
-$('pGrid').onclick = e => { const b = e.target.closest('.pbtn'); if (b) spSet('prova', b.dataset.o); };
-$('spGo').onclick = () => { $('pcOrg').value = SP.org; pcEds(); $('pcEd').value = $('spEd').value; pcStart(); };
+function spSet(k, v){ SP[k] = v; spSave(); spRender(); }
+$('sExame').onclick = e => { const b = e.target.closest('button'); if (b) spSet('exame', b.dataset.e); };
+$('sTipo').onclick = e => { const b = e.target.closest('button'); if (b) spSet('tipo', b.dataset.t); };
+$('pGrid').onclick = e => { const b = e.target.closest('.pbtn'); if (b) { SP.exame = 'EQT'; SP.tipo = 'prova'; spSet('org', b.dataset.o); } };
+$('spGo').onclick = () => { $('pcOrg').value = SP.exame === 'SUF' ? 'SUF' : SP.org; pcEds(); $('pcEd').value = $('spEd').value; pcStart(); };
 
 function start(ids){
   if (!ids) {
@@ -735,7 +740,7 @@ function autoAlt(q, L){
     if (p.length) { const s = p.join(', e '); return s.charAt(0).toUpperCase() + s.slice(1) + `. Resposta correta: ${A[g].replace(/\.$/, '')}.`; } }
   return '';
 }
-const VERSAO = '2.67';
+const VERSAO = '2.68';
 const VIEWS = {inicio: 'tabHome', simulado: 'tabSim', discursivas: 'tabDisc', progresso: 'tabHist', historico: 'tabHist', vigencia: 'tabVig', sobre: 'tabSobre', erros: 'tabErr', novidades: 'tabNov', marcadas: 'tabMarc', busca: 'tabBus', estudar: 'tabEst', cartoes: 'tabCart', config: 'tabConf', glossario: 'tabGlo', raiox: 'tabRx', contato: 'tabCont', privacidade: 'tabPriv'};
 function go(v, push){
   if (!VIEWS[v]) v = 'inicio';
@@ -836,7 +841,7 @@ function tick(){
 }
 function quick(org){
   const run = () => {
-    SP.tipo = 'prova'; SP.org = org; try { localStorage.setItem(SP_LS, JSON.stringify(SP)); } catch(e){} spRender();
+    if (org === 'SUF') SP.exame = 'SUF'; else { SP.exame = 'EQT'; SP.tipo = 'prova'; SP.org = org; } spSave(); spRender();
     document.querySelectorAll('.fOri').forEach(x => x.checked = x.value === 'oficial');
     document.querySelectorAll('.fEd').forEach(x => x.checked = true);
     $('fTema').value = ''; $('fDisc').value = ''; $('fQtd').value = '10'; $('fShuffle').checked = true;
@@ -1033,8 +1038,8 @@ $('sVer').textContent = `Versão ${VERSAO} · quadro de vigência verificado em 
 
 if (S && S.ids && S.ids.length && S.ids.every(k => BANK[k])) { if (S.done) { render(); result(...(() => { const sc = scored(), ac = sc.filter(k => S.resp[k] === BANK[k].gabarito).length; return [ac, sc.length, sc.length ? Math.round(100 * ac / sc.length) : 0]; })()); } else render(); }
 else { S = S && S.hist ? {hist: S.hist} : null; start(); }
-$('eAll').onclick = () => { document.querySelectorAll('.fEd').forEach(x => x.checked = true); pool(); };
-$('eNone').onclick = () => { document.querySelectorAll('.fEd').forEach(x => x.checked = false); pool(); };
+$('eAll').onclick = () => { document.querySelectorAll('#fEds label:not(.hidden) .fEd').forEach(x => x.checked = true); pool(); };
+$('eNone').onclick = () => { document.querySelectorAll('#fEds label:not(.hidden) .fEd').forEach(x => x.checked = false); pool(); };
 cqNovas(); home();
 go(location.hash.slice(1) || 'inicio', false);
 setInterval(tick, 1000);
