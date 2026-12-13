@@ -15,8 +15,9 @@ const orgLabel = q => q.orgao;
 
 // ---------- filtros ----------
 const eds = [...new Set(DATA.bank.filter(q => q.num).map(q => q.num))].sort((a, b) => a - b);
-$('fEds').innerHTML = eds.map(n => `<label class="opt"><input type="checkbox" class="fEd" value="${n}" checked> ${n > 1000 ? String(n).slice(0, 4) + '/' + String(n).slice(4) : n + 'º'}</label>`).join('');
-const temaCount = {}; DATA.bank.forEach(q => q.tags.forEach(t => { if (t) temaCount[t] = (temaCount[t] || 0) + 1; }));
+const edOrg = {}; DATA.bank.forEach(q => { if (q.num) (edOrg[q.num] = edOrg[q.num] || new Set()).add(q.orgao); });
+$('fEds').innerHTML = eds.map(n => `<label class="opt" data-o="${[...edOrg[n]].join(' ')}"><input type="checkbox" class="fEd" value="${n}" checked> ${n > 1000 ? String(n).slice(0, 4) + '/' + String(n).slice(4) : n + 'º'}</label>`).join('');
+let temaCount = {};
 // (v2.52) temas agrupados por área, em ordem numérica (NBC TA 200 antes de NBC TA 1000)
 function temaGrupo(t){
   if (/^NBC (TA|TR|TO|TSC|PA|PO)\b|^CTA|^CTO|^CTR|^CTSC|asseguração/.test(t)) return 'Auditoria e asseguração';
@@ -26,11 +27,19 @@ function temaGrupo(t){
   if (/CVM|Lei 6\.404/.test(t)) return 'Mercado de capitais e sociedades';
   return 'Outros';
 }
-{ const G = {}, ord = ['Auditoria e asseguração', 'Normas contábeis (NBC TG / CPC)', 'Ética e exercício profissional', 'Seguros, previdência e capitalização', 'Mercado de capitais e sociedades', 'Outros'];
+// (v2.67) lista de temas refeita conforme as provas marcadas, com a contagem só dessas provas
+function fillTema(){
+  const orgs = [...document.querySelectorAll('.fOrg:checked')].map(x => x.value), cur = $('fTema').value;
+  temaCount = {}; DATA.bank.forEach(q => { if (!orgs.length || orgs.includes(q.orgao)) q.tags.forEach(t => { if (t) temaCount[t] = (temaCount[t] || 0) + 1; }); });
+  $('fTema').innerHTML = '<option value="">Todos os temas</option>';
+  const G = {}, ord = ['Auditoria e asseguração', 'Normas contábeis (NBC TG / CPC)', 'Ética e exercício profissional', 'Seguros, previdência e capitalização', 'Mercado de capitais e sociedades', 'Outros'];
   Object.keys(temaCount).forEach(t => (G[temaGrupo(t)] = G[temaGrupo(t)] || []).push(t));
   ord.filter(g => G[g]).forEach(g => { const og = document.createElement('optgroup'); og.label = g;
     G[g].sort((a, b) => a.localeCompare(b, 'pt', {numeric: true})).forEach(t => { const o = document.createElement('option'); o.value = t; o.textContent = `${t} (${temaCount[t]})`; og.appendChild(o); });
-    $('fTema').appendChild(og); }); }
+    $('fTema').appendChild(og); });
+  $('fTema').value = temaCount[cur] ? cur : '';
+  const suf = orgs.includes('SUF'); $('lDisc').classList.toggle('hidden', !suf); $('fDisc').classList.toggle('hidden', !suf); if (!suf) $('fDisc').value = '';
+}
 const discCount = {}; DATA.bank.forEach(q => { if (q.disc) discCount[q.disc] = (discCount[q.disc] || 0) + 1; });
 Object.keys(discCount).sort((a, b) => a.localeCompare(b, 'pt')).forEach(t => { const o = document.createElement('option'); o.value = t; o.textContent = `${t} (${discCount[t]})`; $('fDisc').appendChild(o); });
 function filtered(){
@@ -42,9 +51,36 @@ function filtered(){
   return DATA.bank.filter(q => orgs.includes(q.orgao) && oris.includes(q.origem) && (q.origem !== 'oficial' || ed.includes(q.num))
     && (!tema || q.tags.includes(tema)) && (!disc || q.disc === disc) && ($('fAnul').checked || !isAnul(q)) && (!$('fJust').checked || q.comentario) && (!$('fRev').checked || (q.comentario && q.revisar))).map(q => q.key);
 }
-function edsSum(){ const a = document.querySelectorAll('.fEd'), c = [...a].filter(x => x.checked).length; $('sEds').textContent = 'Edições oficiais: ' + (c === a.length ? 'todas' : c + ' de ' + a.length); }
+function edsSum(){ const a = [...document.querySelectorAll('.fEd')].filter(x => !x.parentNode.classList.contains('hidden')), c = [...a].filter(x => x.checked).length; $('sEds').textContent = 'Edições oficiais: ' + (c === a.length ? 'todas' : c + ' de ' + a.length); }
 function pool(){ edsSum(); const f = filtered(); const ia = f.filter(k => BANK[k].origem === 'inedita').length; $('pool').textContent = `${f.length} questões disponíveis com esses filtros (${f.length - ia} oficiais, ${ia} inéditas).`; }
 document.querySelectorAll('.side input, #fTema, #fDisc').forEach(el => el.addEventListener('change', pool));
+// (v2.67) simulado rápido (todas as provas) ou por prova (QTG geral, SUSEP, CVM, Suficiência)
+const SP_NOME = {QTG: 'QTG geral', SUSEP: 'SUSEP', CVM: 'CVM', SUF: 'Exame de Suficiência'}, SP_DESC = {QTG: 'prova comum do EQT', SUSEP: 'seguros e previdência', CVM: 'mercado de capitais', SUF: 'Bacharel em Ciências Contábeis'};
+const SP_LS = 'simEQT_simtipo';
+let SP = (() => { try { return JSON.parse(localStorage.getItem(SP_LS)) || {}; } catch(e){ return {}; } })();
+$('pGrid').innerHTML = ['QTG', 'SUSEP', 'CVM', 'SUF'].map(o => `<button type="button" class="pbtn" data-o="${o}" aria-pressed="false" title="${SP_DESC[o]}"><b>${SP_NOME[o]}</b><small>${DATA.bank.filter(q => q.orgao === o).length} questões</small></button>`).join('');
+function orgsChange(){ fillTema(); pool(); }
+document.querySelectorAll('.fOrg').forEach(x => x.addEventListener('change', orgsChange));
+function spRender(){
+  const pr = SP.tipo === 'prova', o = pr ? SP.org : '';
+  document.querySelectorAll('#sTipo button').forEach(b => { const on = (b.dataset.t === 'prova') === pr; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
+  $('sProvas').classList.toggle('hidden', !pr); $('sOrgRow').classList.toggle('hidden', pr);
+  document.querySelectorAll('.pbtn').forEach(b => { const on = b.dataset.o === o; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
+  $('sTipoN').textContent = pr ? (o ? `Só ${SP_NOME[o]}: edições e temas desta prova.` : 'Escolha a prova para ver as edições e os temas dela.') : 'Todas as provas juntas, com todos os filtros.';
+  if (pr && o) document.querySelectorAll('.fOrg').forEach(x => x.checked = x.value === o);
+  if (pr && !o) document.querySelectorAll('.fOrg').forEach(x => x.checked = false);
+  document.querySelectorAll('#fEds label').forEach(l => { const vis = !o || l.dataset.o.split(' ').includes(o); l.classList.toggle('hidden', !vis); if (pr && o) l.querySelector('input').checked = vis; });
+  $('sPc').classList.toggle('hidden', !(pr && o));
+  if (pr && o) { $('pcOrg').value = o; pcEds(); $('spEd').innerHTML = $('pcEd').innerHTML; }
+  orgsChange();
+}
+function spSet(tipo, org){
+  if (tipo === 'rapido' && SP.tipo === 'prova') { document.querySelectorAll('.fOrg').forEach(x => x.checked = x.value === 'SUSEP' || x.value === 'CVM'); document.querySelectorAll('.fEd').forEach(x => x.checked = true); }
+  SP.tipo = tipo; if (org !== undefined) SP.org = org; try { localStorage.setItem(SP_LS, JSON.stringify(SP)); } catch(e){} spRender();
+}
+$('sTipo').onclick = e => { const b = e.target.closest('button'); if (b) spSet(b.dataset.t); };
+$('pGrid').onclick = e => { const b = e.target.closest('.pbtn'); if (b) spSet('prova', b.dataset.o); };
+$('spGo').onclick = () => { $('pcOrg').value = SP.org; pcEds(); $('pcEd').value = $('spEd').value; pcStart(); };
 
 function start(ids){
   if (!ids) {
@@ -699,7 +735,7 @@ function autoAlt(q, L){
     if (p.length) { const s = p.join(', e '); return s.charAt(0).toUpperCase() + s.slice(1) + `. Resposta correta: ${A[g].replace(/\.$/, '')}.`; } }
   return '';
 }
-const VERSAO = '2.66';
+const VERSAO = '2.67';
 const VIEWS = {inicio: 'tabHome', simulado: 'tabSim', discursivas: 'tabDisc', progresso: 'tabHist', historico: 'tabHist', vigencia: 'tabVig', sobre: 'tabSobre', erros: 'tabErr', novidades: 'tabNov', marcadas: 'tabMarc', busca: 'tabBus', estudar: 'tabEst', cartoes: 'tabCart', config: 'tabConf', glossario: 'tabGlo', raiox: 'tabRx', contato: 'tabCont', privacidade: 'tabPriv'};
 function go(v, push){
   if (!VIEWS[v]) v = 'inicio';
@@ -785,7 +821,7 @@ function pcStart(){
   if (S && S.ids && !S.done && Object.keys(S.resp || {}).length) ask('Descartar o simulado em andamento?', run); else run();
 }
 $('pcOrg').onchange = pcEds; $('pcEd').onchange = pcNote; $('pcGo').onclick = pcStart;
-pcEds();
+pcEds(); spRender(); pool();
 function tick(){
   if (!S || !S.t0) return;
   const el = (S.tEnd || Date.now()) - S.t0;
@@ -800,7 +836,7 @@ function tick(){
 }
 function quick(org){
   const run = () => {
-    document.querySelectorAll('.fOrg').forEach(x => x.checked = x.value === org);
+    SP.tipo = 'prova'; SP.org = org; try { localStorage.setItem(SP_LS, JSON.stringify(SP)); } catch(e){} spRender();
     document.querySelectorAll('.fOri').forEach(x => x.checked = x.value === 'oficial');
     document.querySelectorAll('.fEd').forEach(x => x.checked = true);
     $('fTema').value = ''; $('fDisc').value = ''; $('fQtd').value = '10'; $('fShuffle').checked = true;
