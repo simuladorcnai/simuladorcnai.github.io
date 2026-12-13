@@ -65,6 +65,7 @@
   .alert{border-radius:8px;padding:8px 12px;margin:0 0 10px;font-size:13px}
   .alert.revogada{background:var(--err-bg);color:#8E2A20;border-left:4px solid var(--err)}
   .alert.muda,.alert.conferir{background:var(--warn-bg);color:var(--warn);border-left:4px solid #E0B000}
+  .alert.discut{background:#EFF0F8;color:#363F72;border-left:4px solid #6B76B8} html[data-tema=escuro] .alert.discut{background:#22263D;color:#C9CDF0}
   .alert.ia{background:var(--info-bg);color:#0D5E5B;border-left:4px solid var(--aqua)}
   .stem{white-space:pre-line;margin-bottom:14px}
   table.qt{white-space:normal;margin:8px 0;font-size:13px}table.qt th,table.qt td{border:1px solid var(--line,#ccc);padding:4px 8px;vertical-align:top}table.qt td.n{text-align:right;white-space:nowrap}
@@ -282,7 +283,7 @@
   html[data-tema=escuro]{--aqua:#3E6A7A;--aqua-txt:#93BBC9;--aqua-hv:#4D7E8F;--aqua-dk:#30596A;--accent:#93BBC9;--info-bg:#16262D;--cell-ans:#1F3640;--alt-sel:#16262D;--ia-dk:#B5D3DD;--link-dk:#93BBC9;--bg:#12171B}
 </style>
   <style>.mdl{position:fixed;inset:0;background:rgba(43,48,58,.55);display:flex;align-items:center;justify-content:center;z-index:99;padding:16px}.mdl.hidden{display:none}.mdl .box{background:#fff;border-radius:10px;padding:20px;max-width:420px;width:100%}.mdl p{margin:0 0 16px;white-space:pre-line}.mdl .row{display:flex;gap:8px;justify-content:flex-end}</style>
-<link rel="preload" href="app-2.79.js" as="script">
+<link rel="preload" href="app-2.80.js" as="script">
 </head>
 <body>
 <header>
@@ -354,7 +355,7 @@
         <div class="lbl">Outros filtros</div>
         <label class="opt"><input type="checkbox" id="fAnul"> Incluir questões anuladas</label>
         <label class="opt"><input type="checkbox" id="fJust"> Só questões com justificativa</label>
-        <label class="opt" title="Justificativas em que o gabarito oficial ou a redação da norma são discutíveis"><input type="checkbox" id="fRev"> Só questões “a conferir”</label>
+        <label class="opt" title="Justificativas em que o gabarito oficial ou a redação da norma são discutíveis"><input type="checkbox" id="fRev"> Só questões “a conferir” ou com gabarito discutível</label>
         <label class="opt"><input type="checkbox" id="fShuffle" checked> Sortear a ordem</label>
         <label class="opt" title="Desmarque para simulados de teste: o resultado não entra no histórico."><input type="checkbox" id="fConta" checked> Contar no histórico</label>
         </details>
@@ -629,7 +630,7 @@
     <p>Simulador de estudo para o Exame de Qualificação Técnica (EQT) do CNAI, provas SUSEP, CVM, BCB, PREVIC e Qualificação Técnica Geral, e para o Exame de Suficiência do CFC.</p>
     <p><b>Fontes:</b> provas oficiais SUSEP e CVM do 27º ao 31º EQT, QTG do 16º ao 31º e Exame de Suficiência de 2011 a 2026 (CFC/FGV), além de questões inéditas criadas com IA.</p>
     <p id="sNum"></p><h3 style="font-size:15px;margin:14px 0 6px">Banco de questões</h3><div id="hBanco" style="max-width:520px"></div>
-    <p><b>Atenção:</b> as justificativas, as respostas-modelo das discursivas e as questões inéditas foram elaboradas com apoio de IA a partir do texto das normas. São material de estudo, sem caráter normativo, e devem ser conferidas na fonte oficial antes de qualquer uso profissional. Justificativas marcadas “a conferir” têm divergência entre a banca e a norma, ou dispositivo ainda não confirmado.</p>
+    <p><b>Atenção:</b> as justificativas, as respostas-modelo das discursivas e as questões inéditas foram elaboradas com apoio de IA a partir do texto das normas. São material de estudo, sem caráter normativo, e devem ser conferidas na fonte oficial antes de qualquer uso profissional. Justificativas marcadas “gabarito discutível” já foram conferidas e mostram divergência entre a banca e a norma; as marcadas “a conferir” ainda têm dispositivo a confirmar.</p>
     <p><b>Seus dados:</b> o site não tem login e não coleta dados pessoais. Há só uma contagem anônima de acessos (GoatCounter), sem cookies e sem identificar quem visita. O histórico, as discursivas e o simulado em andamento ficam salvos só no navegador deste aparelho; limpar os dados do navegador apaga o histórico. Use “Backup do progresso” na tela Progresso para guardar uma cópia ou levar a outro aparelho. Detalhes na página <button class="lnk" data-go="privacidade" style="padding:0;font-size:inherit">Privacidade</button>.</p><p><b>Sem vínculo oficial:</b> material independente e não oficial, sem relação com o Conselho Federal de Contabilidade (CFC), a Fundação Getulio Vargas (FGV) ou qualquer empresa. As questões oficiais são reproduzidas de provas públicas, com a edição indicada em cada uma, para fins exclusivamente educacionais e sem fins lucrativos. Para pedir correção ou remoção de conteúdo: simuladorcnai@gmail.com.</p><p class="note syncst"></p>
     <p class="note" id="sVer"></p>
   </div>
@@ -649,7 +650,7 @@
   <div class="row"><button class="btn" id="repNo" type="button">Cancelar</button><button class="btn ghost" id="repCopy" type="button">Copiar texto</button><button class="btn primary" id="repGo" type="button">Abrir e-mail</button></div>
 </div></div>
 <div id="carregando" role="status" style="position:fixed;top:0;left:0;right:0;z-index:100;background:#3E6A7A;color:#fff;text-align:center;padding:7px 10px;font:600 14px Arial,sans-serif">Carregando as questões…</div>
-<script>(function(){var V='2.79',DN='dados-003f9c745033.json',el=document.getElementById('carregando');function erro(){el.innerHTML='Não foi possível carregar as questões. Confira a internet e <a href="" style="color:#fff;text-decoration:underline">recarregue a página</a>.';el.style.background='#b3261e';}fetch(DN).then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(d){window.__DADOS=d;var s=document.createElement('script');s.src='app-'+V+'.js';s.onload=function(){el.remove();};s.onerror=erro;document.body.appendChild(s);}).catch(erro);})();</script>
+<script>(function(){var V='2.80',DN='dados-ae2b3735828d.json',el=document.getElementById('carregando');function erro(){el.innerHTML='Não foi possível carregar as questões. Confira a internet e <a href="" style="color:#fff;text-decoration:underline">recarregue a página</a>.';el.style.background='#b3261e';}fetch(DN).then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(d){window.__DADOS=d;var s=document.createElement('script');s.src='app-'+V+'.js';s.onload=function(){el.remove();};s.onerror=erro;document.body.appendChild(s);}).catch(erro);})();</script>
 <div id="printArea"></div>
 <div id="mdl" class="mdl hidden" role="dialog" aria-modal="true"><div class="box"><p id="mdlTxt" style="white-space:pre-line"></p><div class="row"><button id="mdlNo" class="btn">Cancelar</button><button id="mdlYes" class="btn" style="background:var(--charcoal);color:#fff">OK</button></div></div></div>
 <script data-goatcounter="https://simuladorcnai.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
