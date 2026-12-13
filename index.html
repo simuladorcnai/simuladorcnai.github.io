@@ -203,6 +203,22 @@
   #tabSim.setup .kpis,#tabSim.setup .simrun,#tabSim.setup .layout>section{display:none}
   #tabSim.setup .layout{grid-template-columns:minmax(0,640px);justify-content:center}
   #tabSim:not(.setup) #cfgCard{display:none}
+  /* (v2.73) Mais filtros recolhido; botões da questão; quadros compactos no celular */
+  details.mfil{margin-top:12px;border:1px solid var(--line);border-radius:10px;padding:8px 12px}
+  details.mfil>summary{cursor:pointer;font-weight:600;font-size:14px}
+  details.mfil[open]>summary{margin-bottom:4px}
+  .qnavw{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap;align-items:center}.qnavw .sp{flex:1}
+  .qnav,.qnav2{display:flex;gap:8px;flex-wrap:wrap}
+  .kpi .ks{display:none}
+  /* (v2.73) cabeçalho, mapa e aviso */
+  .qhead .ks{display:none}
+  button.qnum{border:0;background:none;font:inherit;color:var(--muted);cursor:pointer;margin-left:auto;padding:4px 2px}button.qnum:hover{color:var(--charcoal);text-decoration:underline}
+  .qpa{display:none}.mapx{display:none;float:right;font-size:13px}
+  .scb{display:flex;gap:8px;flex-wrap:wrap}
+  details.avs>summary{cursor:pointer;list-style:none}details.avs>summary::-webkit-details-marker{display:none}details.avs[open] .lnk{display:none}
+  .qnav #bCheck{order:3}
+  .ngrp{display:block;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);padding:12px 12px 4px}
+  .hsec{font-size:15px;margin:4px 2px 10px;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.05em}
   .scont{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;background:var(--info-bg);border:1px solid var(--aqua);border-radius:10px;padding:10px 12px;margin-bottom:14px;font-weight:600}
   @media(max-width:760px){
     .app{grid-template-columns:minmax(0,1fr)}
@@ -222,20 +238,39 @@
     header h1{font-size:17px;flex:1;min-width:0} .tema .tt{display:none}
     body{padding-bottom:76px} header{padding:10px 16px} main{padding:12px}
     .kpis{gap:8px}.kpi{padding:8px 12px}.kpi .v{font-size:20px}.kpi .s{display:none}
+    #tabSim .kpis{grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin-bottom:10px}#tabSim .kpi{padding:5px 8px;border-top-width:3px;border-radius:8px;min-width:0}
+    #tabSim .kpi .l{font-size:10.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#tabSim .kpi .v{font-size:15px;line-height:1.25}
+    .qhead{flex-wrap:nowrap;gap:6px}.qhead .pill{flex:none}
+    #qRot{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:0 1 auto}.qhead .kl{display:none}.qhead .ks{display:inline}
+    #qOri.ofi{display:none}.qhead .star{flex:none;padding:3px 9px}.qhead .star .tl{display:none}
+    button.qnum{flex:none;font-weight:600;color:var(--aqua-txt)}.qpa{display:inline}
+    #tabSim.mapa #mapCard{display:block!important;position:fixed;left:8px;right:8px;bottom:calc(64px + env(safe-area-inset-bottom));z-index:60;margin:0;box-shadow:0 -6px 24px rgba(0,0,0,.25);max-height:60vh;overflow:auto}
+    #tabSim.mapa .mapx{display:inline}
+    body.mapa-aberto::before{content:'';position:fixed;inset:0;background:rgba(20,23,28,.45);z-index:55}
+    .qnav #bNext.primary{flex:2 1 0}.qnav #bNext.primary .tl{display:inline}
+    .khint{display:none}#tabSim .kpi .kl{display:none}#tabSim .kpi .ks{display:inline}
+    .qnavw{display:contents}.qnavw .sp{display:none}
+    .qnav{margin-top:14px!important;position:sticky;bottom:calc(60px + env(safe-area-inset-bottom));z-index:5;flex-wrap:nowrap;background:var(--card);margin:0 -10px;padding:8px 10px;border-top:1px solid var(--line);box-shadow:0 -4px 10px rgba(43,48,58,.06)}
+    .qnav .btn{flex:1 1 0;min-width:0;min-height:44px}.qnav #bCheck{order:0;flex:2 1 0}.qnav #bNext{order:4}
+    .qnav .tl{display:none}
+    .qnav2{margin-top:10px}.qnav2 .btn{flex:1 1 0}
+    body:has(#tabSim:not(.hidden):not(.setup)) .fab{bottom:calc(128px + env(safe-area-inset-bottom))}
+    .snav:not(.aberto) .ngrp{display:none}
+    .snav.aberto .ngrp{grid-column:1/-1;padding:6px 4px 0}
   }
 </style>
   <style>.mdl{position:fixed;inset:0;background:rgba(43,48,58,.55);display:flex;align-items:center;justify-content:center;z-index:99;padding:16px}.mdl.hidden{display:none}.mdl .box{background:#fff;border-radius:10px;padding:20px;max-width:420px;width:100%}.mdl p{margin:0 0 16px;white-space:pre-line}.mdl .row{display:flex;gap:8px;justify-content:flex-end}</style>
-<link rel="preload" href="app-2.72.js" as="script">
+<link rel="preload" href="app-2.73.js" as="script">
 </head>
 <body>
 <header>
   <h1>Simulador CNAI – Estudo Aberto</h1><button id="tTema" class="tema" type="button" aria-label="Alternar modo escuro"><span class="ti">🌙</span><span class="tt"> Escuro</span></button>
 </header>
 <div class="app">
-<nav class="snav" id="snav" aria-label="Menu"><button data-go="inicio" class="pri"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span>Início</span></button><button data-go="estudar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h6a2 2 0 0 1 2 2v13a2 2 0 0 0-2-2H4zM20 5h-6a2 2 0 0 0-2 2v13a2 2 0 0 1 2-2h6z"/></svg><span>Como estudar</span></button><button data-go="simulado" class="pri"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11l2 2 4-4M4 4h16v16H4z"/></svg><span>Simulado</span></button><button data-go="discursivas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16zM13 7l4 4"/></svg><span>Discursivas</span></button><button data-go="progresso" class="pri"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V4M4 20h16M7 15l4-4 3 3 5-6"/></svg><span>Progresso</span></button><button data-go="erros" class="pri"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h11l3 3v13H5zM9 9l6 6M15 9l-6 6"/></svg><span class="tl">Caderno de erros</span><span class="ts">Erros</span></button><button data-go="marcadas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4z"/></svg><span>Marcadas</span></button><button data-go="busca"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM20 20l-4-4"/></svg><span>Busca</span></button><button data-go="raiox"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span>Raio-X da prova</span></button><button data-go="cartoes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h13v12H4zM7 4h13v12"/></svg><span>Cartões</span></button><button data-go="glossario"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5a2 2 0 0 1 2-2h12v15H7a2 2 0 0 0-2 2zM5 20V5M9 7h6M9 11h4"/></svg><span>Glossário</span></button><span class="sep"></span><button data-go="vigencia"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h10l4 4v12H5zM14 4v5h5M8 13h8M8 17h6"/></svg><span>Normas</span></button><button data-go="config"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg><span>Configurações</span></button><button data-go="sobre"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 11v6M12 7.5v.5"/></svg><span>Sobre</span></button><button data-go="novidades"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.5 5.5L20 9l-4 4 1 6-5-3-5 3 1-6-4-4 5.5-.5z"/></svg><span>Novidades</span></button><button data-go="contato"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v12H3zM3 7l9 6 9-6"/></svg><span>Contato</span></button><button class="mais" id="nMais" type="button" aria-expanded="false" aria-label="Abrir o menu com todas as telas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span>Mais</span></button></nav>
+<nav class="snav" id="snav" aria-label="Menu"><button data-go="inicio" class="pri"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span>Início</span></button><span class="ngrp">Estudar</span><button data-go="simulado" class="pri"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11l2 2 4-4M4 4h16v16H4z"/></svg><span>Simulado</span></button><button data-go="discursivas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16zM13 7l4 4"/></svg><span>Discursivas</span></button><button data-go="cartoes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h13v12H4zM7 4h13v12"/></svg><span>Cartões</span></button><button data-go="busca"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM20 20l-4-4"/></svg><span>Busca</span></button><button data-go="raiox"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span>Raio-X da prova</span></button><button data-go="glossario"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5a2 2 0 0 1 2-2h12v15H7a2 2 0 0 0-2 2zM5 20V5M9 7h6M9 11h4"/></svg><span>Glossário</span></button><button data-go="vigencia"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h10l4 4v12H5zM14 4v5h5M8 13h8M8 17h6"/></svg><span>Normas</span></button><span class="ngrp">Acompanhar</span><button data-go="progresso" class="pri"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V4M4 20h16M7 15l4-4 3 3 5-6"/></svg><span>Progresso</span></button><button data-go="erros" class="pri"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h11l3 3v13H5zM9 9l6 6M15 9l-6 6"/></svg><span class="tl">Caderno de erros</span><span class="ts">Erros</span></button><button data-go="marcadas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4z"/></svg><span>Marcadas</span></button><span class="ngrp">Ajuda</span><button data-go="estudar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h6a2 2 0 0 1 2 2v13a2 2 0 0 0-2-2H4zM20 5h-6a2 2 0 0 0-2 2v13a2 2 0 0 1 2-2h6z"/></svg><span>Como estudar</span></button><button data-go="novidades"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.5 5.5L20 9l-4 4 1 6-5-3-5 3 1-6-4-4 5.5-.5z"/></svg><span>Novidades</span></button><button data-go="sobre"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 11v6M12 7.5v.5"/></svg><span>Sobre</span></button><button data-go="config"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg><span>Configurações</span></button><button data-go="contato"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v12H3zM3 7l9 6 9-6"/></svg><span>Contato</span></button><button class="mais" id="nMais" type="button" aria-expanded="false" aria-label="Abrir o menu com todas as telas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span>Mais</span></button></nav>
 <main>
 <section id="tabHome">
-<div class="alert conferir" style="margin-bottom:14px">Projeto educacional gratuito e independente, sem fins lucrativos e sem vínculo com o CFC, a FGV ou qualquer empresa. As questões vêm de provas oficiais públicas, com a fonte indicada; as justificativas foram feitas com apoio de IA e podem conter erros. <b>Site em construção:</b> algumas justificativas ainda estão em revisão e aparecem com o aviso “a conferir”. Veja “Sobre”.</div>
+<details class="alert conferir avs" style="margin-bottom:14px"><summary>Projeto gratuito e independente, sem vínculo com o CFC ou a FGV; justificativas feitas com apoio de IA. <span class="lnk">Saiba mais</span></summary><div style="margin-top:6px">Projeto educacional gratuito e independente, sem fins lucrativos e sem vínculo com o CFC, a FGV ou qualquer empresa. As questões vêm de provas oficiais públicas, com a fonte indicada; as justificativas foram feitas com apoio de IA e podem conter erros. <b>Site em construção:</b> algumas justificativas ainda estão em revisão e aparecem com o aviso “a conferir”. Veja “Sobre”.</div></details>
   <div class="card hero" style="margin-bottom:14px"><div><h2 style="font-size:24px">Seu estudo para o EQT</h2><p id="hSub"></p></div><div id="hCta"></div></div>
   <div class="kpis">
     <div class="kpi"><div class="l">Simulados concluídos</div><div class="v" id="hN">0</div><div class="s" id="hNs">&nbsp;</div></div>
@@ -243,15 +278,19 @@
     <div class="kpi"><div class="l">Questões corrigidas</div><div class="v" id="hQ">0</div><div class="s">soma dos simulados do histórico</div></div>
     <div class="kpi"><div class="l">Discursivas treinadas</div><div class="v" id="hD">0</div><div class="s" id="hDs">&nbsp;</div></div>
   </div>
+  <h2 class="hsec">Começar</h2>
+  <div class="hgrid">
+    <div class="card"><h3>Começar rápido · 10 questões</h3><div class="quick" id="hQuick"></div><p class="note" style="margin-top:8px">Provas oficiais de todas as edições, ordem sorteada, modo treino.</p></div>
+    <div class="card"><h3>Simulado inteligente · 20 questões</h3><p id="smNote" style="font-size:14px;margin:0 0 10px"></p><button class="btn primary" id="smGo">Começar simulado inteligente</button><p class="note" style="margin-top:8px">Junta as revisões do dia do Caderno de erros, questões dos temas em que você mais erra e questões que você ainda não fez, em modo treino.</p></div>
+    <div class="card"><h3>Prova completa · 4 h</h3><p style="font-size:14px;margin:0 0 10px">Uma edição inteira, com o tempo do exame real (4 h) e correção só no final.</p><button class="btn primary" id="hPc" type="button">Escolher a prova</button><div class="hidden">
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin:6px 0"><select id="pcOrg"><option value="SUSEP">SUSEP</option><option value="CVM">CVM</option><option value="BCB">BCB</option><option value="PREVIC">PREVIC</option><option value="QTG">QTG geral</option><option value="SUF">Suficiência</option></select><select id="pcEd"></select></div>
+      <button class="btn primary" id="pcGo">Iniciar prova completa</button>
+      <p class="note" style="margin-top:8px" id="pcNote"></p></div></div>
+  </div>
+  <h2 class="hsec">Acompanhar</h2>
   <div class="hgrid">
     <div class="card"><h3>Seu plano</h3><label class="note" for="dProva">Data da sua prova</label><input type="date" id="dProva" style="display:block;margin:4px 0 8px;padding:7px;border:1px solid var(--line);border-radius:6px"><p id="dTxt" style="font-size:14px;margin:0"></p><div id="dOf" style="font-size:13px;margin-top:12px;border-top:1px solid var(--line);padding-top:10px"></div></div>
     <div class="card"><h3>Questão do dia</h3><div id="qdTxt"></div><p class="note" style="margin-top:8px">Uma questão oficial por dia, a mesma para todos.</p></div>
-    <div class="card"><h3>Simulado inteligente · 20 questões</h3><p id="smNote" style="font-size:14px;margin:0 0 10px"></p><button class="btn primary" id="smGo">Começar simulado inteligente</button><p class="note" style="margin-top:8px">Junta as revisões do dia do Caderno de erros, questões dos temas em que você mais erra e questões que você ainda não fez, em modo treino.</p></div>
-    <div class="card"><h3>Começar rápido · 10 questões</h3><div class="quick" id="hQuick"></div><p class="note" style="margin-top:8px">Provas oficiais de todas as edições, ordem sorteada, modo treino.</p></div>
-    <div class="card"><h3>Prova completa · 4 h</h3>
-      <div style="display:flex;gap:8px;flex-wrap:wrap;margin:6px 0"><select id="pcOrg"><option value="SUSEP">SUSEP</option><option value="CVM">CVM</option><option value="BCB">BCB</option><option value="PREVIC">PREVIC</option><option value="QTG">QTG geral</option><option value="SUF">Suficiência</option></select><select id="pcEd"></select></div>
-      <button class="btn primary" id="pcGo">Iniciar prova completa</button>
-      <p class="note" style="margin-top:8px" id="pcNote"></p></div>
     <div class="card"><h3>Últimos simulados</h3><div id="hEvo"></div></div>
     <div class="card"><h3>Aproveitamento por prova</h3><div id="hPorProva"></div></div>
   </div>
@@ -260,13 +299,13 @@
   <div class="kpis">
     <div class="kpi"><div class="l">Respondidas</div><div class="v" id="kResp">0/0</div><div class="s" id="kRespS">&nbsp;</div></div>
     <div class="kpi hl"><div class="l">Acertos</div><div class="v" id="kAc">0</div><div class="s" id="kAcS">&nbsp;</div></div>
-    <div class="kpi"><div class="l">Aproveitamento</div><div class="v" id="kPct">–</div><div class="s">sobre as questões corrigidas</div></div>
+    <div class="kpi"><div class="l"><span class="kl">Aproveitamento</span><span class="ks">% acertos</span></div><div class="v" id="kPct">–</div><div class="s">sobre as questões corrigidas</div></div>
     <div class="kpi"><div class="l" id="kTimeL">Tempo</div><div class="v" id="kTime">00:00:00</div><div class="s" id="kTimeS">a prova real tem 4 h (objetivas + discursivas)</div></div>
   </div>
   <div class="layout">
     <aside class="side">
       <div class="card" id="cfgCard">
-        <div id="sCont" class="scont hidden"><span id="sContT"></span><button class="btn primary" id="sContGo">Continuar simulado</button></div>
+        <div id="sCont" class="scont hidden"><span id="sContT"></span><span class="scb"><button class="btn ghost" id="sContDel" type="button">Descartar</button><button class="btn primary" id="sContGo">Continuar simulado</button></span></div>
         <h3>Configurar simulado</h3>
         <div class="seg stipo" id="sExame" role="group" aria-label="Exame"><button type="button" data-e="EQT" class="on" aria-pressed="true">EQT (CNAI)</button><button type="button" data-e="SUF" aria-pressed="false">Exame de Suficiência</button></div>
         <div id="sEqt"><div class="seg stipo" id="sTipo" role="group" aria-label="Tipo de simulado" style="margin-top:8px"><button type="button" data-t="rapido" class="on" aria-pressed="true">Rápido</button><button type="button" data-t="prova" aria-pressed="false">Por prova</button></div></div>
@@ -277,27 +316,30 @@
         <div class="spc hidden" id="sPc"><b style="font-size:13px" id="sPcT">⏱️ Prova completa · 4 h</b><select id="spEd" style="margin:6px 0;width:100%"></select><button class="btn ghost full" id="spGo" type="button">Iniciar prova completa</button></div>
         <div class="lbl" id="lDisc">Disciplina</div>
         <select id="fDisc" title="Disciplinas do Exame de Suficiência"><option value="">Todas as disciplinas</option></select>
-        <div class="lbl">Origem das questões</div>
-        <label class="opt"><input type="checkbox" class="fOri" value="oficial" checked> Provas oficiais</label>
-        <label class="opt"><input type="checkbox" class="fOri" value="inedita" checked> Inéditas (criadas com IA)</label>
-        <details class="eds"><summary id="sEds">Edições oficiais: todas</summary><div class="row" style="margin:6px 0"><button class="lnk" id="eAll" type="button">Marcar todas</button><button class="lnk" id="eNone" type="button">Limpar</button></div><div class="row" id="fEds"></div></details>
         <div class="lbl">Tema / norma</div>
         <select id="fTema"><option value="">Todos os temas</option></select>
-        <label class="opt" style="margin-top:8px"><input type="checkbox" id="fAnul"> Incluir questões anuladas</label>
-        <label class="opt"><input type="checkbox" id="fJust"> Só questões com justificativa</label>
-        <label class="opt" title="Justificativas em que o gabarito oficial ou a redação da norma são discutíveis"><input type="checkbox" id="fRev"> Só questões “a conferir”</label>
         <div class="lbl">Modo</div>
         <label class="opt"><input type="radio" name="modo" value="treino" checked> Treino (correção a cada questão)</label>
         <label class="opt"><input type="radio" name="modo" value="prova"> Prova (correção só no final)</label>
         <div class="lbl">Quantidade de questões</div>
         <select id="fQtd"><option value="5">5 questões</option><option value="10" selected>10 questões</option><option value="25">25 questões</option><option value="0">Todas do filtro</option></select>
-        <label class="opt" style="margin-top:8px"><input type="checkbox" id="fShuffle" checked> Sortear a ordem</label>
+        <details class="mfil" id="mFil"><summary id="mFilS">Mais filtros</summary>
+        <div class="lbl">Origem das questões</div>
+        <label class="opt"><input type="checkbox" class="fOri" value="oficial" checked> Provas oficiais</label>
+        <label class="opt"><input type="checkbox" class="fOri" value="inedita" checked> Inéditas (criadas com IA)</label>
+        <details class="eds"><summary id="sEds">Edições oficiais: todas</summary><div class="row" style="margin:6px 0"><button class="lnk" id="eAll" type="button">Marcar todas</button><button class="lnk" id="eNone" type="button">Limpar</button></div><div class="row" id="fEds"></div></details>
+        <div class="lbl">Outros filtros</div>
+        <label class="opt"><input type="checkbox" id="fAnul"> Incluir questões anuladas</label>
+        <label class="opt"><input type="checkbox" id="fJust"> Só questões com justificativa</label>
+        <label class="opt" title="Justificativas em que o gabarito oficial ou a redação da norma são discutíveis"><input type="checkbox" id="fRev"> Só questões “a conferir”</label>
+        <label class="opt"><input type="checkbox" id="fShuffle" checked> Sortear a ordem</label>
         <label class="opt" title="Desmarque para simulados de teste: o resultado não entra no histórico."><input type="checkbox" id="fConta" checked> Contar no histórico</label>
+        </details>
         <div class="pool" id="pool"></div>
         <button class="btn primary full" id="bStart" style="margin-top:10px">Iniciar novo simulado</button>
       </div>
-      <div class="card simrun">
-        <h3>Mapa de questões</h3>
+      <div class="card simrun" id="mapCard">
+        <h3>Mapa de questões <button class="lnk mapx" id="mapX" type="button">Fechar</button></h3>
         <div class="grid" id="grid"></div>
         <div class="legend">
           <span><i style="background:#E9F7F6;border:1px solid var(--aqua)"></i>respondida</span>
@@ -315,26 +357,26 @@
     </aside>
     <section>
       <div class="card" id="qCard">
-        <div class="qhead"><span class="pill" id="qOrg">–</span><span class="pill aqua" id="qOri">–</span><span class="pill line" id="qRot">–</span><span class="pill grey hidden" id="qAnul">ANULADA</span><button class="star" id="qStar" title="Marcar para rever depois">☆ Marcar</button><button class="star" id="qOuvir" title="Ouvir a questão em voz alta">🔊 Ouvir</button><span class="qnum" id="qPos"></span></div>
-        <div class="tags" id="qTags"></div>
+        <div class="qhead"><span class="pill" id="qOrg">–</span><span class="pill aqua" id="qOri">–</span><span class="pill line" id="qRot">–</span><span class="pill grey hidden" id="qAnul">ANULADA</span><button class="star" id="qStar" title="Marcar para rever depois">☆<span class="tl"> Marcar</span></button><button class="star" id="qOuvir" title="Ouvir a questão em voz alta">🔊<span class="tl"> Ouvir</span></button><button class="qnum" id="qPos" type="button" title="Abrir o mapa de questões" aria-label="Abrir o mapa de questões"></button></div>
         <div id="qAlerts"></div>
         <div class="stem" id="qStem"></div>
         <div id="qAlts"></div>
+        <div class="tags" id="qTags"></div>
         <div id="qFb"></div>
         <details id="qNotaBox" class="nota"><summary id="qNotaSum">📝 Minha anotação</summary><textarea id="qNota" rows="3" placeholder="Escreva o seu macete ou o que quer lembrar desta questão. Fica salvo e vai no backup."></textarea></details>
         <p class="note" id="qRep" style="margin-top:10px"></p>
-        <div class="nav">
-          <button class="btn ghost" id="bPrev">← Anterior</button><button class="btn ghost" id="bNext">Próxima →</button>
+        <div class="qnavw">
+          <div class="qnav"><button class="btn ghost" id="bPrev" aria-label="Questão anterior">← <span class="tl">Anterior</span></button><button class="btn primary" id="bCheck">Corrigir<span class="tl"> questão</span></button><button class="btn ghost" id="bNext" aria-label="Próxima questão"><span class="tl">Próxima </span>→</button></div>
           <span class="sp"></span>
-          <button class="btn primary" id="bCheck">Corrigir questão</button><button class="btn dark" id="bFinish">Finalizar simulado</button><button class="btn ghost" id="bSetup" title="Volta à configuração. Este simulado fica salvo e pode ser continuado.">Novo simulado</button>
+          <div class="qnav2"><button class="btn dark" id="bFinish">Finalizar simulado</button><button class="btn ghost" id="bSetup" title="Volta à configuração. Este simulado fica salvo e pode ser continuado.">Novo simulado</button></div>
         </div>
-        <p class="note" style="margin-top:12px">Clique em “riscar” para eliminar alternativas. Atalhos: teclas A–E marcam, ← → navegam, Enter corrige; Tab percorre as alternativas e a grade, Enter ou Espaço seleciona.</p>
+        <p class="note khint" style="margin-top:12px">Clique em “riscar” para eliminar alternativas. Atalhos: teclas A–E marcam, ← → navegam, Enter corrige; Tab percorre as alternativas e a grade, Enter ou Espaço seleciona.</p>
       </div>
       <div class="card hidden" id="rCard">
         <h2 id="rTitle"></h2><div id="rSub" class="note"></div>
         <div id="rBars"></div>
         <div class="tscroll"><table><thead><tr><th>#</th><th>Prova</th><th>Origem</th><th>Questão</th><th>Sua resposta</th><th>Gabarito</th><th></th></tr></thead><tbody id="rBody"></tbody></table></div>
-        <div class="nav"><button class="btn ghost" id="bReview">Revisar questões</button><button class="btn ghost" id="bRedoErr">Refazer só as erradas</button><button class="btn ghost" id="bShare">Compartilhar resultado</button><span class="sp"></span><button class="btn primary" id="bNew">Novo simulado</button></div>
+        <div class="nav"><button class="btn ghost" id="bReview">Revisar questões</button><button class="btn ghost" id="bRedoErr">Refazer só as erradas</button><button class="btn ghost" id="bTemas" title="Novo simulado com outras questões dos temas em que você errou">Estudar esses temas</button><button class="btn ghost" id="bShare">Compartilhar resultado</button><span class="sp"></span><button class="btn primary" id="bNew">Novo simulado</button></div>
       </div>
     </section>
   </div>
@@ -583,7 +625,7 @@
   <div class="row"><button class="btn" id="repNo" type="button">Cancelar</button><button class="btn ghost" id="repCopy" type="button">Copiar texto</button><button class="btn primary" id="repGo" type="button">Abrir e-mail</button></div>
 </div></div>
 <div id="carregando" role="status" style="position:fixed;top:0;left:0;right:0;z-index:100;background:#1a7f86;color:#fff;text-align:center;padding:7px 10px;font:600 14px Arial,sans-serif">Carregando as questões…</div>
-<script>(function(){var V='2.72',DN='dados-ed5011c276dc.json',el=document.getElementById('carregando');function erro(){el.innerHTML='Não foi possível carregar as questões. Confira a internet e <a href="" style="color:#fff;text-decoration:underline">recarregue a página</a>.';el.style.background='#b3261e';}fetch(DN).then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(d){window.__DADOS=d;var s=document.createElement('script');s.src='app-'+V+'.js';s.onload=function(){el.remove();};s.onerror=erro;document.body.appendChild(s);}).catch(erro);})();</script>
+<script>(function(){var V='2.73',DN='dados-ed5011c276dc.json',el=document.getElementById('carregando');function erro(){el.innerHTML='Não foi possível carregar as questões. Confira a internet e <a href="" style="color:#fff;text-decoration:underline">recarregue a página</a>.';el.style.background='#b3261e';}fetch(DN).then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(d){window.__DADOS=d;var s=document.createElement('script');s.src='app-'+V+'.js';s.onload=function(){el.remove();};s.onerror=erro;document.body.appendChild(s);}).catch(erro);})();</script>
 <div id="printArea"></div>
 <div id="mdl" class="mdl hidden" role="dialog" aria-modal="true"><div class="box"><p id="mdlTxt" style="white-space:pre-line"></p><div class="row"><button id="mdlNo" class="btn">Cancelar</button><button id="mdlYes" class="btn" style="background:var(--charcoal);color:#fff">OK</button></div></div></div>
 <script data-goatcounter="https://simuladorcnai.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
