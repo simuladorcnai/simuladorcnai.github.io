@@ -1,6 +1,6 @@
 # Simulador CNAI – Estudo Aberto
 
-Simulador gratuito para estudo do Exame de Qualificação Técnica (EQT) do CNAI – provas SUSEP, CVM e Qualificação Técnica Geral – e do Exame de Suficiência do CFC.
+Simulador gratuito para estudo do Exame de Qualificação Técnica (EQT) do CNAI – provas SUSEP, CVM, BCB, PREVIC e Qualificação Técnica Geral – e do Exame de Suficiência do CFC.
 
 **Acesse:** https://simuladorcnai.github.io/
 
