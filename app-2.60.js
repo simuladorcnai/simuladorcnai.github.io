@@ -549,7 +549,7 @@ function ouvir(){
   if (!TTS) { ask('Este navegador não oferece leitura em voz alta. Isso acontece quando o site é aberto de dentro de outro aplicativo, como WhatsApp ou Instagram. Abra o site direto no Chrome (Android) ou no Safari (iPhone) para ouvir as questões.', null, true); return; }
   if (OUV) { ouvirParar(); return; }
   const k = S.ids[S.i], q = BANK[k];
-  let txt = q.enunciado + '\n' + Object.entries(q.alternativas).map(([l, a]) => `Alternativa ${l}. ${a}`).join('\n');
+  let txt = q.enunciado.replace(/\|/g, ', ') + '\n' + Object.entries(q.alternativas).map(([l, a]) => `Alternativa ${l}. ${a}`).join('\n');
   if (S.checked[k] || S.done) txt += `\nGabarito: alternativa ${q.gabarito}.\n` + (q.comentario || '');
   const partes = txt.replace(/•/g, '').split(/(?<=[.;:!?])\s+|\n+/).reduce((a, s) => { s = s.trim(); if (!s) return a; if (a.length && (a[a.length - 1] + ' ' + s).length < 220) a[a.length - 1] += ' ' + s; else a.push(s); return a; }, []);
   const cf = vozCfg(), voz = vozEscolhida();
@@ -660,8 +660,13 @@ function quebra(t) {
   return (t.slice(0, i).trim() + '\n' + L.join('\n')).trim();
 }
 // (v2.49) destaca os "( )" como caixinhas e os números dos itens (I., II., 1., 2.) no início das linhas
+// (v2.60) linhas "| a | b |" do enunciado viram tabela (1ª linha = cabeçalho; números alinhados à direita)
+function tabHtml(h) {
+  return h.replace(/(?:^\|[^\n]*\|[ \t]*(?:\n|$))+/gm, blk => '<div class="tscroll"><table class="qt">' + blk.trim().split('\n').map((r, i) =>
+    '<tr>' + r.trim().slice(1, -1).split('|').map(c => { c = c.trim(); return i === 0 ? `<th>${c}</th>` : `<td${/^[-−–(]?\s*(?:R\$\s*)?[\d.,]+\)?%?$/.test(c) ? ' class="n"' : ''}>${c}</td>`; }).join('') + '</tr>').join('') + '</table></div>');
+}
 function quebraHtml(t) {
-  return esc(quebra(t)).replace(/\(\s*\)/g, '<span class="vf" aria-label="item a julgar">&nbsp;</span>').replace(/^((?:I|II|III|IV|V|VI|VII|VIII|[1-9])\.)(?=\s)/gm, '<span class="it">$1</span>');
+  return tabHtml(esc(quebra(t))).replace(/\(\s*\)/g, '<span class="vf" aria-label="item a julgar">&nbsp;</span>').replace(/^((?:I|II|III|IV|V|VI|VII|VIII|[1-9])\.)(?=\s)/gm, '<span class="it">$1</span>');
 }
 // (v2.51) explicação da alternativa marcada: campo próprio (porAlt) ou o item "• X: …" da justificativa (aceita "• A e C:", "• A, B e D:")
 function porAltDe(q, L) {
@@ -694,7 +699,7 @@ function autoAlt(q, L){
     if (p.length) { const s = p.join(', e '); return s.charAt(0).toUpperCase() + s.slice(1) + `. Resposta correta: ${A[g].replace(/\.$/, '')}.`; } }
   return '';
 }
-const VERSAO = '2.59';
+const VERSAO = '2.60';
 const VIEWS = {inicio: 'tabHome', simulado: 'tabSim', discursivas: 'tabDisc', progresso: 'tabHist', historico: 'tabHist', vigencia: 'tabVig', sobre: 'tabSobre', erros: 'tabErr', novidades: 'tabNov', marcadas: 'tabMarc', busca: 'tabBus', estudar: 'tabEst', cartoes: 'tabCart', config: 'tabConf', glossario: 'tabGlo', raiox: 'tabRx', contato: 'tabCont', privacidade: 'tabPriv'};
 function go(v, push){
   if (!VIEWS[v]) v = 'inicio';
