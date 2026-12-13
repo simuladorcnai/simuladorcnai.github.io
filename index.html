@@ -223,6 +223,10 @@
   .qnavw{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap;align-items:center}.qnavw .sp{flex:1}
   .qnav,.qnav2{display:flex;gap:8px;flex-wrap:wrap}
   .kpi .ks{display:none}
+  .rtab tbody tr{cursor:pointer}.rtab tbody tr:hover{background:var(--info-bg)}.rtab .ks{display:none}
+  ol.passos{margin:4px 0 12px;padding-left:22px}ol.passos li{margin:6px 0}ol.passos b{display:block}ol.passos span{font-size:13.5px;color:var(--muted)}
+  .dica{border-left:4px solid var(--aqua)}
+  @media(max-width:760px){.rtab th:nth-child(3),.rtab td:nth-child(3),.rtab th:nth-child(4),.rtab td:nth-child(4){display:none}.rtab .kl{display:none}.rtab .ks{display:inline}.rtab{font-size:14px}}
   .khint-m{display:none}@media(max-width:760px){.khint-m{display:block}}
   /* (v2.73) cabeçalho, mapa e aviso */
   .qhead .ks{display:none}
@@ -274,7 +278,7 @@
   }
 </style>
   <style>.mdl{position:fixed;inset:0;background:rgba(43,48,58,.55);display:flex;align-items:center;justify-content:center;z-index:99;padding:16px}.mdl.hidden{display:none}.mdl .box{background:#fff;border-radius:10px;padding:20px;max-width:420px;width:100%}.mdl p{margin:0 0 16px;white-space:pre-line}.mdl .row{display:flex;gap:8px;justify-content:flex-end}</style>
-<link rel="preload" href="app-2.74.js" as="script">
+<link rel="preload" href="app-2.75.js" as="script">
 </head>
 <body>
 <header>
@@ -286,6 +290,7 @@
 <section id="tabHome">
 <details class="alert conferir avs" style="margin-bottom:14px"><summary>Projeto gratuito e independente, sem vínculo com o CFC ou a FGV; justificativas feitas com apoio de IA. <span class="lnk">Saiba mais</span></summary><div style="margin-top:6px">Projeto educacional gratuito e independente, sem fins lucrativos e sem vínculo com o CFC, a FGV ou qualquer empresa. As questões vêm de provas oficiais públicas, com a fonte indicada; as justificativas foram feitas com apoio de IA e podem conter erros. <b>Site em construção:</b> algumas justificativas ainda estão em revisão e aparecem com o aviso “a conferir”. Veja “Sobre”.</div></details>
   <div class="card hero" style="margin-bottom:14px"><div><h2 style="font-size:24px">Seu estudo para o EQT</h2><p id="hSub"></p></div><div id="hCta"></div></div>
+  <div class="card dica hidden" id="hDica" style="margin-bottom:14px"><h3>Como funciona</h3><ol class="passos"><li><b>Escolha a prova</b><span>SUSEP, CVM, BCB, PREVIC, QTG ou Suficiência: rápido (10 questões) ou a prova completa.</span></li><li><b>Responda e corrija</b><span>No modo treino, cada questão é corrigida na hora, com a justificativa e a norma.</span></li><li><b>Veja o resultado</b><span>Compare com a referência de aprovação e estude os temas em que errou.</span></li></ol><div class="row" style="gap:8px"><button class="btn primary" data-go="simulado" id="hDicaGo">Montar meu primeiro simulado</button><button class="btn ghost" id="hDicaX" type="button">Entendi</button></div></div>
   <div class="kpis">
     <div class="kpi"><div class="l">Simulados concluídos</div><div class="v" id="hN">0</div><div class="s" id="hNs">&nbsp;</div></div>
     <div class="kpi hl"><div class="l">Média de acertos</div><div class="v" id="hMed">–</div><div class="s" id="hMeds">&nbsp;</div></div>
@@ -390,7 +395,7 @@
       <div class="card hidden" id="rCard">
         <h2 id="rTitle"></h2><div id="rSub" class="note"></div>
         <div id="rBars"></div>
-        <div class="tscroll"><table><thead><tr><th>#</th><th>Prova</th><th>Origem</th><th>Questão</th><th>Sua resposta</th><th>Gabarito</th><th></th></tr></thead><tbody id="rBody"></tbody></table></div>
+        <p class="note" style="margin:10px 0 4px">Toque numa linha para rever a questão.</p><div class="tscroll"><table class="rtab"><thead><tr><th>#</th><th>Prova</th><th>Origem</th><th>Questão</th><th><span class="kl">Sua resposta</span><span class="ks">Sua</span></th><th><span class="kl">Gabarito</span><span class="ks">Gab.</span></th><th></th></tr></thead><tbody id="rBody"></tbody></table></div>
         <div class="nav"><button class="btn ghost" id="bReview">Revisar questões</button><button class="btn ghost" id="bRedoErr">Refazer só as erradas</button><button class="btn ghost" id="bTemas" title="Novo simulado com outras questões dos temas em que você errou">Estudar esses temas</button><button class="btn ghost" id="bShare">Compartilhar resultado</button><span class="sp"></span><button class="btn primary" id="bNew">Novo simulado</button></div>
       </div>
     </section>
@@ -640,7 +645,7 @@
   <div class="row"><button class="btn" id="repNo" type="button">Cancelar</button><button class="btn ghost" id="repCopy" type="button">Copiar texto</button><button class="btn primary" id="repGo" type="button">Abrir e-mail</button></div>
 </div></div>
 <div id="carregando" role="status" style="position:fixed;top:0;left:0;right:0;z-index:100;background:#1a7f86;color:#fff;text-align:center;padding:7px 10px;font:600 14px Arial,sans-serif">Carregando as questões…</div>
-<script>(function(){var V='2.74',DN='dados-ed5011c276dc.json',el=document.getElementById('carregando');function erro(){el.innerHTML='Não foi possível carregar as questões. Confira a internet e <a href="" style="color:#fff;text-decoration:underline">recarregue a página</a>.';el.style.background='#b3261e';}fetch(DN).then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(d){window.__DADOS=d;var s=document.createElement('script');s.src='app-'+V+'.js';s.onload=function(){el.remove();};s.onerror=erro;document.body.appendChild(s);}).catch(erro);})();</script>
+<script>(function(){var V='2.75',DN='dados-ed5011c276dc.json',el=document.getElementById('carregando');function erro(){el.innerHTML='Não foi possível carregar as questões. Confira a internet e <a href="" style="color:#fff;text-decoration:underline">recarregue a página</a>.';el.style.background='#b3261e';}fetch(DN).then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(d){window.__DADOS=d;var s=document.createElement('script');s.src='app-'+V+'.js';s.onload=function(){el.remove();};s.onerror=erro;document.body.appendChild(s);}).catch(erro);})();</script>
 <div id="printArea"></div>
 <div id="mdl" class="mdl hidden" role="dialog" aria-modal="true"><div class="box"><p id="mdlTxt" style="white-space:pre-line"></p><div class="row"><button id="mdlNo" class="btn">Cancelar</button><button id="mdlYes" class="btn" style="background:var(--charcoal);color:#fff">OK</button></div></div></div>
 <script data-goatcounter="https://simuladorcnai.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
