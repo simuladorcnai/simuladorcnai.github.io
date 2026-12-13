@@ -93,6 +93,12 @@
   .bar{margin:8px 0}.bar .lb{display:flex;justify-content:space-between;font-size:13px}
   .bar .tr{height:10px;background:#E8EAEE;border-radius:5px;overflow:hidden;margin-top:3px}
   .bar .fl{height:100%;background:var(--aqua)}.bar .fl.g{background:var(--green)}
+  .bar .tr{position:relative}.bar .m60{position:absolute;top:0;bottom:0;width:2px;margin-left:-1px;background:var(--charcoal);opacity:.55}
+  @keyframes swl{from{opacity:.3;transform:translateX(24px)}to{opacity:1;transform:none}}@keyframes swr{from{opacity:.3;transform:translateX(-24px)}to{opacity:1;transform:none}}
+  #qCard.sw-l{animation:swl .18s ease-out}#qCard.sw-r{animation:swr .18s ease-out}
+  @media(prefers-reduced-motion:reduce){#qCard.sw-l,#qCard.sw-r{animation:none}}
+  .p-ok{color:var(--aqua-txt);font-weight:600}.p-no{color:var(--err);font-weight:600}
+  .nota{display:inline-block;margin:0 0 8px;padding:4px 10px;border-radius:8px;font-weight:600;font-size:14px}.nota.ok{background:var(--ok-bg);color:var(--ok)}.nota.no{background:var(--err-bg);color:var(--err)}
   .note{font-size:12px;color:var(--muted)}
   table{width:100%;border-collapse:collapse;font-size:13px;margin-top:10px}
   th,td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
@@ -165,6 +171,13 @@
   html[data-tema=escuro] .btn.ghost{color:#E4E7EC}
   html[data-tema=escuro] .pill.green{color:#2B303A}
   html[data-tema=escuro] .alt.cut .t{color:#6E7480}
+  /* (v2.74) modo escuro: novidades das v2.72–2.74 */
+  html[data-tema=escuro] .bar .m60{background:#E4E7EC}
+  html[data-tema=escuro] #pgSvg polyline[stroke="#2B303A"]{stroke:#C9CED6}html[data-tema=escuro] #pgSvg line[stroke="#DADDE3"]{stroke:#373D49}html[data-tema=escuro] #pgSvg text[fill="#5E6573"]{fill:#A9B0BC}html[data-tema=escuro] #pgSvg circle{stroke:#1E222A}
+  html[data-tema=escuro] #pgSvg [stroke="#C0392B"]{stroke:#F08C80}html[data-tema=escuro] #pgSvg text[fill="#C0392B"]{fill:#F08C80}
+  html[data-tema=escuro] :is(.p-no,.nota.no){color:#F2B8B0}html[data-tema=escuro] .nota.ok{color:#8FE0B5}
+  html[data-tema=escuro] .qnav{box-shadow:0 -4px 12px rgba(0,0,0,.4)}
+  html[data-tema=escuro] .ngrp,html[data-tema=escuro] .hsec{color:#A9B0BC}
   .lnk{border:0;background:none;color:var(--aqua-txt);cursor:pointer;font-size:12px;padding:6px 0 0;text-decoration:underline}
   @media(max-width:900px){.layout{grid-template-columns:1fr}.kpis{grid-template-columns:repeat(2,1fr)}.tabs{margin-left:0}}
 
@@ -210,6 +223,7 @@
   .qnavw{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap;align-items:center}.qnavw .sp{flex:1}
   .qnav,.qnav2{display:flex;gap:8px;flex-wrap:wrap}
   .kpi .ks{display:none}
+  .khint-m{display:none}@media(max-width:760px){.khint-m{display:block}}
   /* (v2.73) cabeçalho, mapa e aviso */
   .qhead .ks{display:none}
   button.qnum{border:0;background:none;font:inherit;color:var(--muted);cursor:pointer;margin-left:auto;padding:4px 2px}button.qnum:hover{color:var(--charcoal);text-decoration:underline}
@@ -260,7 +274,7 @@
   }
 </style>
   <style>.mdl{position:fixed;inset:0;background:rgba(43,48,58,.55);display:flex;align-items:center;justify-content:center;z-index:99;padding:16px}.mdl.hidden{display:none}.mdl .box{background:#fff;border-radius:10px;padding:20px;max-width:420px;width:100%}.mdl p{margin:0 0 16px;white-space:pre-line}.mdl .row{display:flex;gap:8px;justify-content:flex-end}</style>
-<link rel="preload" href="app-2.73.js" as="script">
+<link rel="preload" href="app-2.74.js" as="script">
 </head>
 <body>
 <header>
@@ -370,6 +384,7 @@
           <span class="sp"></span>
           <div class="qnav2"><button class="btn dark" id="bFinish">Finalizar simulado</button><button class="btn ghost" id="bSetup" title="Volta à configuração. Este simulado fica salvo e pode ser continuado.">Novo simulado</button></div>
         </div>
+        <p class="note khint-m" style="margin:8px 0 0">No celular: arraste a questão para o lado para ir à próxima ou voltar.</p>
         <p class="note khint" style="margin-top:12px">Clique em “riscar” para eliminar alternativas. Atalhos: teclas A–E marcam, ← → navegam, Enter corrige; Tab percorre as alternativas e a grade, Enter ou Espaço seleciona.</p>
       </div>
       <div class="card hidden" id="rCard">
@@ -625,7 +640,7 @@
   <div class="row"><button class="btn" id="repNo" type="button">Cancelar</button><button class="btn ghost" id="repCopy" type="button">Copiar texto</button><button class="btn primary" id="repGo" type="button">Abrir e-mail</button></div>
 </div></div>
 <div id="carregando" role="status" style="position:fixed;top:0;left:0;right:0;z-index:100;background:#1a7f86;color:#fff;text-align:center;padding:7px 10px;font:600 14px Arial,sans-serif">Carregando as questões…</div>
-<script>(function(){var V='2.73',DN='dados-ed5011c276dc.json',el=document.getElementById('carregando');function erro(){el.innerHTML='Não foi possível carregar as questões. Confira a internet e <a href="" style="color:#fff;text-decoration:underline">recarregue a página</a>.';el.style.background='#b3261e';}fetch(DN).then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(d){window.__DADOS=d;var s=document.createElement('script');s.src='app-'+V+'.js';s.onload=function(){el.remove();};s.onerror=erro;document.body.appendChild(s);}).catch(erro);})();</script>
+<script>(function(){var V='2.74',DN='dados-ed5011c276dc.json',el=document.getElementById('carregando');function erro(){el.innerHTML='Não foi possível carregar as questões. Confira a internet e <a href="" style="color:#fff;text-decoration:underline">recarregue a página</a>.';el.style.background='#b3261e';}fetch(DN).then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(d){window.__DADOS=d;var s=document.createElement('script');s.src='app-'+V+'.js';s.onload=function(){el.remove();};s.onerror=erro;document.body.appendChild(s);}).catch(erro);})();</script>
 <div id="printArea"></div>
 <div id="mdl" class="mdl hidden" role="dialog" aria-modal="true"><div class="box"><p id="mdlTxt" style="white-space:pre-line"></p><div class="row"><button id="mdlNo" class="btn">Cancelar</button><button id="mdlYes" class="btn" style="background:var(--charcoal);color:#fff">OK</button></div></div></div>
 <script data-goatcounter="https://simuladorcnai.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
