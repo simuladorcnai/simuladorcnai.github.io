@@ -673,9 +673,28 @@ function porAltDe(q, L) {
     if (/[A-E]\s+a\s+[A-E]/.test(m[1])) { const [x, y] = ls; ls = 'ABCDE'.slice('ABCDE'.indexOf(x), 'ABCDE'.indexOf(y) + 1).split(''); }
     if (ls.includes(L)) { const s = m[2].replace(/;$/, '.'); return s.charAt(0).toUpperCase() + s.slice(1); }
   }
+  return autoAlt(q, L);
+}
+// (v2.53) alternativas de combinação (I e II / V – F – F / 3 – 1 – 2): explicação gerada pela comparação com o gabarito
+function autoAlt(q, L){
+  const A = q.alternativas || {}, g = q.gabarito; if (!A[g] || !A[L] || L === g) return '';
+  const lst = a => a.length > 1 ? a.slice(0, -1).join(', ') + ' e ' + a[a.length - 1] : a[0] || '';
+  const seq = (s, rx) => { const m = String(s).replace(/\s/g, '').replace(/\.$/, ''); return rx.test(m) ? m.split(/[–—-]/) : null; };
+  let a = seq(A[L], /^[VF](?:[–—-][VF])+$/), c = seq(A[g], /^[VF](?:[–—-][VF])+$/);
+  if (a && c && a.length === c.length) { const e = c.map((x, i) => x !== a[i] ? `a ${i + 1}ª${i === c.findIndex((y, j) => y !== a[j]) ? ' afirmativa' : ''} (é ${x === 'V' ? 'verdadeira' : 'falsa'})` : '').filter(Boolean);
+    return `Erra ${lst(e)}. Sequência correta: ${c.join(' – ')}.`; }
+  a = seq(A[L], /^(?:\d|[IVX]+)(?:[–—-](?:\d|[IVX]+))+$/); c = seq(A[g], /^(?:\d|[IVX]+)(?:[–—-](?:\d|[IVX]+))+$/);
+  if (a && c && a.length === c.length) { const e = c.map((x, i) => x !== a[i] ? `o ${i + 1}º${i === c.findIndex((y, j) => y !== a[j]) ? ' parêntese' : ''} (é ${x}, e não ${a[i]})` : '').filter(Boolean);
+    return `Erra ${lst(e)}. Sequência correta: ${c.join(' – ')}.`; }
+  const rs = s => /^\s*(?:[Aa]penas |[Ss]omente )?[IVX]+(?:\s*(?:,|e)\s*[IVX]+)*(?:,?\s*(?:apenas|somente))?\.?\s*$/.test(String(s)) ? String(s).match(/\b[IVX]+\b/g) : null;
+  a = rs(A[L]); c = rs(A[g]);
+  if (a && c) { const sob = a.filter(x => !c.includes(x)), fal = c.filter(x => !a.includes(x)), p = [];
+    if (sob.length) p.push(`inclui ${sob.length > 1 ? 'os itens' : 'o item'} ${lst(sob)}, que não ${sob.length > 1 ? 'fazem' : 'faz'} parte da resposta`);
+    if (fal.length) p.push(`deixa de fora ${fal.length > 1 ? 'os itens' : 'o item'} ${lst(fal)}, que também ${fal.length > 1 ? 'fazem' : 'faz'} parte da resposta`);
+    if (p.length) { const s = p.join(', e '); return s.charAt(0).toUpperCase() + s.slice(1) + `. Resposta correta: ${A[g].replace(/\.$/, '')}.`; } }
   return '';
 }
-const VERSAO = '2.52';
+const VERSAO = '2.53';
 const VIEWS = {inicio: 'tabHome', simulado: 'tabSim', discursivas: 'tabDisc', progresso: 'tabHist', historico: 'tabHist', vigencia: 'tabVig', sobre: 'tabSobre', erros: 'tabErr', novidades: 'tabNov', marcadas: 'tabMarc', busca: 'tabBus', estudar: 'tabEst', cartoes: 'tabCart', config: 'tabConf', glossario: 'tabGlo', raiox: 'tabRx', contato: 'tabCont', privacidade: 'tabPriv'};
 function go(v, push){
   if (!VIEWS[v]) v = 'inicio';
