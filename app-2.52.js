@@ -17,7 +17,20 @@ const orgLabel = q => q.orgao;
 const eds = [...new Set(DATA.bank.filter(q => q.num).map(q => q.num))].sort((a, b) => a - b);
 $('fEds').innerHTML = eds.map(n => `<label class="opt"><input type="checkbox" class="fEd" value="${n}" checked> ${n > 1000 ? String(n).slice(0, 4) + '/' + String(n).slice(4) : n + 'º'}</label>`).join('');
 const temaCount = {}; DATA.bank.forEach(q => q.tags.forEach(t => { if (t) temaCount[t] = (temaCount[t] || 0) + 1; }));
-Object.keys(temaCount).sort((a, b) => a.localeCompare(b, 'pt')).forEach(t => { const o = document.createElement('option'); o.value = t; o.textContent = `${t} (${temaCount[t]})`; $('fTema').appendChild(o); });
+// (v2.52) temas agrupados por área, em ordem numérica (NBC TA 200 antes de NBC TA 1000)
+function temaGrupo(t){
+  if (/^NBC (TA|TR|TO|TSC|PA|PO)\b|^CTA|^CTO|^CTR|^CTSC|asseguração/.test(t)) return 'Auditoria e asseguração';
+  if (/^NBC TG|^ICPC|^OCPC|^CTG|contábil\)/.test(t)) return 'Normas contábeis (NBC TG / CPC)';
+  if (/^NBC PG|CNAI/.test(t)) return 'Ética e exercício profissional';
+  if (/Susep|CNSP|DL |LC 1|Lei 4\.594|Lei 7\.492/.test(t)) return 'Seguros, previdência e capitalização';
+  if (/CVM|Lei 6\.404/.test(t)) return 'Mercado de capitais e sociedades';
+  return 'Outros';
+}
+{ const G = {}, ord = ['Auditoria e asseguração', 'Normas contábeis (NBC TG / CPC)', 'Ética e exercício profissional', 'Seguros, previdência e capitalização', 'Mercado de capitais e sociedades', 'Outros'];
+  Object.keys(temaCount).forEach(t => (G[temaGrupo(t)] = G[temaGrupo(t)] || []).push(t));
+  ord.filter(g => G[g]).forEach(g => { const og = document.createElement('optgroup'); og.label = g;
+    G[g].sort((a, b) => a.localeCompare(b, 'pt', {numeric: true})).forEach(t => { const o = document.createElement('option'); o.value = t; o.textContent = `${t} (${temaCount[t]})`; og.appendChild(o); });
+    $('fTema').appendChild(og); }); }
 const discCount = {}; DATA.bank.forEach(q => { if (q.disc) discCount[q.disc] = (discCount[q.disc] || 0) + 1; });
 Object.keys(discCount).sort((a, b) => a.localeCompare(b, 'pt')).forEach(t => { const o = document.createElement('option'); o.value = t; o.textContent = `${t} (${discCount[t]})`; $('fDisc').appendChild(o); });
 function filtered(){
@@ -662,7 +675,7 @@ function porAltDe(q, L) {
   }
   return '';
 }
-const VERSAO = '2.51';
+const VERSAO = '2.52';
 const VIEWS = {inicio: 'tabHome', simulado: 'tabSim', discursivas: 'tabDisc', progresso: 'tabHist', historico: 'tabHist', vigencia: 'tabVig', sobre: 'tabSobre', erros: 'tabErr', novidades: 'tabNov', marcadas: 'tabMarc', busca: 'tabBus', estudar: 'tabEst', cartoes: 'tabCart', config: 'tabConf', glossario: 'tabGlo', raiox: 'tabRx', contato: 'tabCont', privacidade: 'tabPriv'};
 function go(v, push){
   if (!VIEWS[v]) v = 'inicio';
