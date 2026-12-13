@@ -8,7 +8,7 @@
 <meta name="description" content="Simulador gratuito para o Exame de Qualificação Técnica (EQT/CNAI) e o Exame de Suficiência: questões oficiais com gabarito, justificativas com a norma, provas completas com cronômetro e discursivas. Sem cadastro.">
 <link rel="canonical" href="https://simuladorcnai.github.io/">
 <meta property="og:type" content="website"><meta property="og:url" content="https://simuladorcnai.github.io/"><meta property="og:site_name" content="Simulador CNAI – Estudo Aberto"><meta property="og:title" content="Simulador CNAI – Estudo Aberto"><meta property="og:description" content="Questões oficiais do EQT (QTG, SUSEP, CVM, BCB, PREVIC) e da Suficiência, com justificativas e normas. Gratuito e sem cadastro."><meta property="og:image" content="https://simuladorcnai.github.io/og-image.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:locale" content="pt_BR"><meta name="twitter:card" content="summary_large_image">
-<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#2B303A"><link rel="icon" type="image/png" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0D1B24"><link rel="icon" type="image/png" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
 
 <style>
   :root{--aqua-txt:#00756F;--green:#D1EC51;--charcoal:#2B303A;--aqua:#00BAB3;--bg:#F4F5F7;--card:#FFF;--line:#DADDE3;--muted:#5E6573;
@@ -40,7 +40,7 @@
   select,button,input{font-family:inherit;font-size:14px}
   select{width:100%;padding:7px;border:1px solid var(--line);border-radius:6px;background:#fff}
   .btn{border:0;border-radius:6px;padding:9px 14px;cursor:pointer;font-weight:600}
-  .btn.primary{background:var(--aqua);color:#fff}.btn.primary:hover{background:#009A94}
+  .btn.primary{background:var(--aqua);color:#fff}.btn.primary:hover{background:var(--aqua-hv,#009A94)}
   .btn.dark{background:var(--charcoal);color:#fff}
   .btn.ghost{background:#fff;border:1px solid var(--line);color:var(--charcoal)}.btn.ghost:hover{border-color:var(--aqua)}
   .btn:disabled{opacity:.45;cursor:default}
@@ -49,7 +49,7 @@
   .grid{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
   .cell{border:1px solid var(--line);background:#fff;border-radius:5px;text-align:center;font-size:12px;padding:5px 0;cursor:pointer;font-weight:600}
   .cell.cur{outline:2px solid var(--charcoal)}
-  .cell.ans{background:#E9F7F6;border-color:var(--aqua)}
+  .cell.ans{background:var(--cell-ans,#E9F7F6);border-color:var(--aqua)}
   .cell.ok{background:var(--ok-bg);border-color:var(--ok);color:var(--ok)}
   .cell.err{background:var(--err-bg);border-color:var(--err);color:var(--err)}
   .cell.anul{background:#EEE;color:#888}
@@ -76,7 +76,7 @@
   .alt:hover{border-color:var(--aqua)}
   .alt .k{flex:0 0 28px;height:28px;border-radius:50%;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px}
   .alt .t{white-space:pre-line}
-  .alt.sel{border-color:var(--aqua);background:#EEF9F8}.alt.sel .k{background:var(--aqua);color:#fff;border-color:var(--aqua)}
+  .alt.sel{border-color:var(--aqua);background:var(--alt-sel,#EEF9F8)}.alt.sel .k{background:var(--aqua);color:#fff;border-color:var(--aqua)}
   .alt.right{border-color:var(--ok);background:var(--ok-bg)}.alt.right .k{background:var(--ok);color:#fff;border-color:var(--ok)}
   .alt.wrong{border-color:var(--err);background:var(--err-bg)}.alt.wrong .k{background:var(--err);color:#fff;border-color:var(--err)}
   .alt.locked{cursor:default}
@@ -137,14 +137,14 @@
   .seg button.on{background:var(--charcoal);color:#fff}
   .seg button{font-size:13px}
   .plw{border-top:1px solid var(--line);padding:10px 0}.plw>div{margin-top:6px}
-  .pltag{display:inline-block;margin:0 6px 6px 0;padding:5px 10px;border:1px solid var(--line);border-radius:16px;background:transparent;color:inherit;font:inherit;font-size:13px;cursor:pointer;text-align:left}.pltag:hover{border-color:#1a7f86}.pltag small{opacity:.7}
+  .pltag{display:inline-block;margin:0 6px 6px 0;padding:5px 10px;border:1px solid var(--line);border-radius:16px;background:transparent;color:inherit;font:inherit;font-size:13px;cursor:pointer;text-align:left}.pltag:hover{border-color:var(--aqua-dk,#1a7f86)}.pltag small{opacity:.7}
   .gl{border-top:1px solid var(--line);padding:10px 0}.gl>div{margin-top:3px;font-size:14px}
   .nota{margin-top:10px}.nota summary{cursor:pointer;font-size:13px;opacity:.85}.nota textarea{width:100%;margin-top:6px;font:inherit;font-size:14px;padding:8px;border:1px solid var(--line);border-radius:6px;background:transparent;color:inherit;resize:vertical}
   .cq{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin-top:8px}.cq>div{border:1px solid var(--line);border-radius:8px;padding:10px;text-align:center;font-size:13px}.cq .i{font-size:26px;line-height:1.2}.cq .off{opacity:.45;filter:grayscale(1)}
   #printArea{display:none}
-  .fab{position:fixed;right:18px;bottom:18px;z-index:40;display:flex;align-items:center;gap:6px;padding:9px 14px;border:0;border-radius:22px;background:#2b303a;color:#fff;font:inherit;font-size:14px;font-weight:600;cursor:pointer;box-shadow:0 3px 12px rgba(0,0,0,.25)}
-  .fab:hover{background:#1a7f86}
-  html[data-tema=escuro] .fab{background:#1a7f86}
+  .fab{position:fixed;right:18px;bottom:18px;z-index:40;display:flex;align-items:center;gap:6px;padding:9px 14px;border:0;border-radius:22px;background:var(--charcoal);color:#fff;font:inherit;font-size:14px;font-weight:600;cursor:pointer;box-shadow:0 3px 12px rgba(0,0,0,.25)}
+  .fab:hover{background:var(--aqua-dk,#1a7f86)}
+  html[data-tema=escuro] .fab{background:var(--aqua-dk,#1a7f86)}
   #repMdl .box{max-width:480px}#repMdl label{display:block;font-size:13px;font-weight:600;margin:10px 0 4px}#repMdl select,#repMdl textarea{width:100%;font:inherit;font-size:14px;padding:8px;border:1px solid var(--line);border-radius:6px;background:transparent;color:inherit}#repMdl .row{flex-wrap:wrap;margin-top:14px}
   @media(max-width:760px){.fab{right:10px;bottom:calc(64px + env(safe-area-inset-bottom));padding:0;width:44px;height:44px;justify-content:center;border-radius:50%;font-size:20px}.fab .tt{display:none}body.menu-aberto .fab{display:none}}
   @media print{.fab{display:none!important}}
@@ -164,10 +164,10 @@
   html[data-tema=escuro] .expl{background:#1A1E25} html[data-tema=escuro] .expl q{color:#C9CED6}
   html[data-tema=escuro] .cell.ans,html[data-tema=escuro] .alt.sel{background:#163B3A}
   html[data-tema=escuro] .cell.anul{background:#2A2F3A;color:#888}
-  html[data-tema=escuro] .alert.revogada{color:#F2B8B0} html[data-tema=escuro] .alert.ia{color:#9FE3DF}
+  html[data-tema=escuro] .alert.revogada{color:#F2B8B0} html[data-tema=escuro] .alert.ia{color:var(--ia-dk,#9FE3DF)}
   html[data-tema=escuro] .star.on{background:#3A3117;border-color:#B89000;color:#E9C46A}
   html[data-tema=escuro] mark{background:#6B5A00;color:#fff}
-  html[data-tema=escuro] a{color:#6FD6D1}
+  html[data-tema=escuro] a{color:var(--link-dk,#6FD6D1)}
   html[data-tema=escuro] .btn.ghost{color:#E4E7EC}
   html[data-tema=escuro] .pill.green{color:#2B303A}
   html[data-tema=escuro] .alt.cut .t{color:#6E7480}
@@ -277,8 +277,12 @@
     .snav.aberto .ngrp{grid-column:1/-1;padding:6px 4px 0}
   }
 </style>
+<style>/* (v2.77) paleta própria da edição aberta: noite, aço-esverdeado e âmbar */
+  :root{--charcoal:#0D1B24;--aqua:#3E6A7A;--aqua-txt:#30596A;--aqua-hv:#30596A;--aqua-dk:#30596A;--accent:#30596A;--green:#F5B700;--info-bg:#EBF2F4;--cell-ans:#E1ECEF;--alt-sel:#EBF2F4;--bg:#F4F6F7}
+  html[data-tema=escuro]{--aqua:#3E6A7A;--aqua-txt:#93BBC9;--aqua-hv:#4D7E8F;--aqua-dk:#30596A;--accent:#93BBC9;--info-bg:#16262D;--cell-ans:#1F3640;--alt-sel:#16262D;--ia-dk:#B5D3DD;--link-dk:#93BBC9;--bg:#12171B}
+</style>
   <style>.mdl{position:fixed;inset:0;background:rgba(43,48,58,.55);display:flex;align-items:center;justify-content:center;z-index:99;padding:16px}.mdl.hidden{display:none}.mdl .box{background:#fff;border-radius:10px;padding:20px;max-width:420px;width:100%}.mdl p{margin:0 0 16px;white-space:pre-line}.mdl .row{display:flex;gap:8px;justify-content:flex-end}</style>
-<link rel="preload" href="app-2.76.js" as="script">
+<link rel="preload" href="app-2.77.js" as="script">
 </head>
 <body>
 <header>
@@ -361,7 +365,7 @@
         <h3>Mapa de questões <button class="lnk mapx" id="mapX" type="button">Fechar</button></h3>
         <div class="grid" id="grid"></div>
         <div class="legend">
-          <span><i style="background:#E9F7F6;border:1px solid var(--aqua)"></i>respondida</span>
+          <span><i style="background:var(--cell-ans,#E9F7F6);border:1px solid var(--aqua)"></i>respondida</span>
           <span><i style="background:var(--ok-bg);border:1px solid var(--ok)"></i>acerto</span>
           <span><i style="background:var(--err-bg);border:1px solid var(--err)"></i>erro</span>
           <span><i style="background:#EEE"></i>anulada</span>
@@ -450,7 +454,7 @@
     <div class="hero"><div><h2 style="font-size:22px">Progresso</h2><p class="syncst">Conectando à sua conta…</p></div>
       <div class="row" style="gap:8px;align-items:center"><button class="btn primary" id="bXls">Exportar Excel</button><select id="pgOrg" style="width:auto"><option value="">Todas as provas</option><option value="SUSEP">SUSEP</option><option value="CVM">CVM</option><option value="BCB">BCB</option><option value="PREVIC">PREVIC</option><option value="QTG">QTG geral</option><option value="SUF">Suficiência</option></select></div></div>
     <div class="fig"><svg id="pgSvg" role="img" aria-label="Percentual de acerto por simulado"></svg></div>
-    <p class="note">Eixo horizontal: número do simulado. Linha verde-água: acerto de cada simulado. Linha tracejada: média dos últimos 3. Toque num ponto para ver a data.</p>
+    <p class="note">Eixo horizontal: número do simulado. Linha contínua: acerto de cada simulado. Linha tracejada: média dos últimos 3. Toque num ponto para ver a data.</p>
   </div>
   <div class="hgrid">
     <div class="card"><h3>Aproveitamento por prova</h3><div id="pgOrgBars"></div></div>
@@ -645,7 +649,7 @@
   <div class="row"><button class="btn" id="repNo" type="button">Cancelar</button><button class="btn ghost" id="repCopy" type="button">Copiar texto</button><button class="btn primary" id="repGo" type="button">Abrir e-mail</button></div>
 </div></div>
 <div id="carregando" role="status" style="position:fixed;top:0;left:0;right:0;z-index:100;background:#1a7f86;color:#fff;text-align:center;padding:7px 10px;font:600 14px Arial,sans-serif">Carregando as questões…</div>
-<script>(function(){var V='2.76',DN='dados-553bd649dfac.json',el=document.getElementById('carregando');function erro(){el.innerHTML='Não foi possível carregar as questões. Confira a internet e <a href="" style="color:#fff;text-decoration:underline">recarregue a página</a>.';el.style.background='#b3261e';}fetch(DN).then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(d){window.__DADOS=d;var s=document.createElement('script');s.src='app-'+V+'.js';s.onload=function(){el.remove();};s.onerror=erro;document.body.appendChild(s);}).catch(erro);})();</script>
+<script>(function(){var V='2.77',DN='dados-553bd649dfac.json',el=document.getElementById('carregando');function erro(){el.innerHTML='Não foi possível carregar as questões. Confira a internet e <a href="" style="color:#fff;text-decoration:underline">recarregue a página</a>.';el.style.background='#b3261e';}fetch(DN).then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(d){window.__DADOS=d;var s=document.createElement('script');s.src='app-'+V+'.js';s.onload=function(){el.remove();};s.onerror=erro;document.body.appendChild(s);}).catch(erro);})();</script>
 <div id="printArea"></div>
 <div id="mdl" class="mdl hidden" role="dialog" aria-modal="true"><div class="box"><p id="mdlTxt" style="white-space:pre-line"></p><div class="row"><button id="mdlNo" class="btn">Cancelar</button><button id="mdlYes" class="btn" style="background:var(--charcoal);color:#fff">OK</button></div></div></div>
 <script data-goatcounter="https://simuladorcnai.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
