@@ -694,7 +694,7 @@ function autoAlt(q, L){
     if (p.length) { const s = p.join(', e '); return s.charAt(0).toUpperCase() + s.slice(1) + `. Resposta correta: ${A[g].replace(/\.$/, '')}.`; } }
   return '';
 }
-const VERSAO = '2.56';
+const VERSAO = '2.57';
 const VIEWS = {inicio: 'tabHome', simulado: 'tabSim', discursivas: 'tabDisc', progresso: 'tabHist', historico: 'tabHist', vigencia: 'tabVig', sobre: 'tabSobre', erros: 'tabErr', novidades: 'tabNov', marcadas: 'tabMarc', busca: 'tabBus', estudar: 'tabEst', cartoes: 'tabCart', config: 'tabConf', glossario: 'tabGlo', raiox: 'tabRx', contato: 'tabCont', privacidade: 'tabPriv'};
 function go(v, push){
   if (!VIEWS[v]) v = 'inicio';
