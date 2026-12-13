@@ -1,7 +1,7 @@
-// Simulador CNAI – funcionamento sem internet e carregamento rápido (v2.64)
+// Simulador CNAI – funcionamento sem internet e carregamento rápido (v2.65)
 // Página: rede primeiro, sem a cópia do navegador (sempre confere a versão nova) e, sem internet, a cópia guardada.
 // Banco e código (dados-X.json e app-X.js, com a versão no nome): cópia guardada primeiro; versões antigas são apagadas.
-const VER = '2.64';
+const VER = '2.65';
 const CACHE = 'simcnai-v' + VER;
 const ARQ = ['./', 'index.html', 'dados-' + VER + '.json', 'app-' + VER + '.js', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(ARQ)).then(() => self.skipWaiting())); });
