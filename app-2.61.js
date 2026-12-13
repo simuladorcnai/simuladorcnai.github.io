@@ -699,7 +699,7 @@ function autoAlt(q, L){
     if (p.length) { const s = p.join(', e '); return s.charAt(0).toUpperCase() + s.slice(1) + `. Resposta correta: ${A[g].replace(/\.$/, '')}.`; } }
   return '';
 }
-const VERSAO = '2.60';
+const VERSAO = '2.61';
 const VIEWS = {inicio: 'tabHome', simulado: 'tabSim', discursivas: 'tabDisc', progresso: 'tabHist', historico: 'tabHist', vigencia: 'tabVig', sobre: 'tabSobre', erros: 'tabErr', novidades: 'tabNov', marcadas: 'tabMarc', busca: 'tabBus', estudar: 'tabEst', cartoes: 'tabCart', config: 'tabConf', glossario: 'tabGlo', raiox: 'tabRx', contato: 'tabCont', privacidade: 'tabPriv'};
 function go(v, push){
   if (!VIEWS[v]) v = 'inicio';
@@ -745,6 +745,21 @@ function errStart(ids){ document.querySelector('input[name=modo][value=treino]')
 $('eOrg').onchange = errList;
 $('eHoje').onclick = () => { const o = $('eOrg').value, ids = errDue().filter(([k]) => !o || BANK[k].orgao === o).map(([k]) => k); if (ids.length) errStart(ids); };
 $('eGo').onclick = () => { const o = $('eOrg').value, ids = errData().filter(([k]) => !o || BANK[k].orgao === o).map(([k]) => k); if (ids.length) errStart(ids); };
+// (v2.60) revisão de véspera: até 15 questões do caderno (mais erradas e mais recentes) + 5 de cada um dos 3 temas mais fracos (ou mais cobrados, sem histórico)
+function vespera(o){
+  const err = errData().filter(([k]) => !o || BANK[k].orgao === o).sort((a, b) => b[1].n - a[1].n || b[1].t - a[1].t).slice(0, 15).map(([k]) => k);
+  const me = {}, visto = new Set();
+  ((S && S.hist) || []).forEach(h => [['err', 0], ['ok', 1]].forEach(([fl, v]) => (h[fl] || []).forEach(k => { const b = BANK[k]; visto.add(k); if (!b || (o && b.orgao !== o)) return; (b.tags || []).forEach(tg => { const x = me[tg] = me[tg] || [0, 0]; x[0] += v; x[1]++; }); })));
+  const pool = DATA.bank.filter(q => q.origem === 'oficial' && (!o || q.orgao === o) && !isAnul(q));
+  let temas = Object.entries(me).filter(([, x]) => x[1] >= 3).sort((a, b) => a[1][0] / a[1][1] - b[1][0] / b[1][1]).slice(0, 3).map(([tg, x]) => [tg, Math.round(100 * x[0] / x[1]) + '% de acerto']);
+  if (!temas.length) { const c = {}; pool.forEach(q => (q.tags || []).forEach(tg => { if (tg) c[tg] = (c[tg] || 0) + 1; })); temas = Object.entries(c).sort((a, b) => b[1] - a[1]).slice(0, 3).map(([tg, n]) => [tg, n + ' questões no banco']); }
+  const ids = [...err];
+  temas.forEach(([tg]) => { const cand = pool.filter(q => q.tags.includes(tg) && !ids.includes(q.key)).sort(() => Math.random() - .5).sort((a, b) => visto.has(a.key) - visto.has(b.key)); ids.push(...cand.slice(0, 5).map(q => q.key)); });
+  return {ids: ids.slice(0, 30).sort(() => Math.random() - .5), nErr: err.length, temas};
+}
+$('eVesp').onclick = () => { const v = vespera($('eOrg').value);
+  if (!v.ids.length) { ask('Ainda não há questões para a revisão de véspera com esse filtro.', null, true); return; }
+  ask(`Revisão de véspera: ${v.ids.length} questões em modo treino.\n• ${v.nErr ? v.nErr + ' do seu caderno de erros (as mais erradas e mais recentes)' : 'caderno de erros vazio: entram só os temas'};\n• temas: ${v.temas.map(([tg, d]) => tg + ' (' + d + ')').join('; ')}.\nComeçar?`, () => errStart(v.ids)); };
 $('eList').addEventListener('click', e => { const b = e.target.closest('[data-erk]'); if (b) errStart([b.dataset.erk]); });
 // ---------- novidades (v2.26) ----------
 function novList(){ $('nList').innerHTML = (DATA.novidades || []).map(n => `<div style="border-top:1px solid var(--line);padding:10px 0"><b>Versão ${esc(n.v)}</b> <span class="note">· ${esc(n.d)}</span><div style="font-weight:600;margin-top:2px">${esc(n.t)}</div><div class="note" style="margin-top:2px">${esc(n.r)}</div></div>`).join('') || '<p class="note">Sem registros.</p>'; }
