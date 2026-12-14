@@ -284,7 +284,7 @@
   html[data-tema=escuro]{--aqua:#3E6A7A;--aqua-txt:#93BBC9;--aqua-hv:#4D7E8F;--aqua-dk:#30596A;--accent:#93BBC9;--info-bg:#16262D;--cell-ans:#1F3640;--alt-sel:#16262D;--ia-dk:#B5D3DD;--link-dk:#93BBC9;--bg:#12171B}
 </style>
   <style>.mdl{position:fixed;inset:0;background:rgba(43,48,58,.55);display:flex;align-items:center;justify-content:center;z-index:99;padding:16px}.mdl.hidden{display:none}.mdl .box{background:#fff;border-radius:10px;padding:20px;max-width:420px;width:100%}.mdl p{margin:0 0 16px;white-space:pre-line}.mdl .row{display:flex;gap:8px;justify-content:flex-end}</style>
-<link rel="preload" href="app-2.92.js" as="script">
+<link rel="preload" href="app-2.93.js" as="script">
 </head>
 <body>
 <header>
@@ -651,7 +651,7 @@
   <div class="row"><button class="btn" id="repNo" type="button">Cancelar</button><button class="btn ghost" id="repCopy" type="button">Copiar texto</button><button class="btn primary" id="repGo" type="button">Abrir e-mail</button></div>
 </div></div>
 <div id="carregando" role="status" style="position:fixed;top:0;left:0;right:0;z-index:100;background:#3E6A7A;color:#fff;text-align:center;padding:7px 10px;font:600 14px Arial,sans-serif">Carregando as questões…</div>
-<script>(function(){var V='2.92',DN='dados-666840f19fc8.json',el=document.getElementById('carregando');function erro(){el.innerHTML=(navigator.onLine===false?'Sem internet e sem cópia guardada neste aparelho. Abra o simulador uma vez com internet (ele fica guardado para uso offline) e <a href="" style="color:#fff;text-decoration:underline">recarregue a página</a>.':'Não foi possível carregar as questões. Confira a internet e <a href="" style="color:#fff;text-decoration:underline">recarregue a página</a>.');el.style.background='#b3261e';}fetch(DN).then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(d){window.__DADOS=d;var s=document.createElement('script');s.src='app-'+V+'.js';s.onload=function(){el.remove();};s.onerror=erro;document.body.appendChild(s);}).catch(erro);})();</script>
+<script>(function(){var V='2.93',DN='dados-fbd610066918.json',el=document.getElementById('carregando');function erro(){el.innerHTML=(navigator.onLine===false?'Sem internet e sem cópia guardada neste aparelho. Abra o simulador uma vez com internet (ele fica guardado para uso offline) e <a href="" style="color:#fff;text-decoration:underline">recarregue a página</a>.':'Não foi possível carregar as questões. Confira a internet e <a href="" style="color:#fff;text-decoration:underline">recarregue a página</a>.');el.style.background='#b3261e';}fetch(DN).then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(d){window.__DADOS=d;var s=document.createElement('script');s.src='app-'+V+'.js';s.onload=function(){el.remove();};s.onerror=erro;document.body.appendChild(s);}).catch(erro);})();</script>
 <div id="printArea"></div>
 <div id="mdl" class="mdl hidden" role="dialog" aria-modal="true"><div class="box"><p id="mdlTxt" style="white-space:pre-line"></p><div class="row"><button id="mdlNo" class="btn">Cancelar</button><button id="mdlYes" class="btn" style="background:var(--charcoal);color:#fff">OK</button></div></div></div>
 <script data-goatcounter="https://simuladorcnai.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
