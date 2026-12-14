@@ -1,11 +1,11 @@
-// Simulador CNAI – funcionamento sem internet e carregamento rápido (v2.88)
+// Simulador CNAI – funcionamento sem internet e carregamento rápido (v2.89)
 // Página: rede primeiro, sem a cópia do navegador (sempre confere a versão nova) e, sem internet, a cópia guardada.
 // Código (app-X.js, com a versão no nome): cópia guardada primeiro; versões antigas são apagadas.
 // Desde a v2.70, banco (dados-HASH.json, com um resumo do conteúdo no nome): guardado à parte e mantido entre versões;
 // só é baixado de novo quando as questões mudam. O build.py escreve o nome atual em DADOS.
-const VER = '2.88';
+const VER = '2.89';
 const CACHE = 'simcnai-v' + VER, CACHE_D = 'simcnai-dados';
-const DADOS = 'dados-fe852c3affa7.json';
+const DADOS = 'dados-0fb874b17f66.json';
 const ARQ = ['./', 'index.html', 'app-' + VER + '.js', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png'];
 self.addEventListener('install', e => { e.waitUntil(Promise.all([
   caches.open(CACHE).then(c => c.addAll(ARQ)),
