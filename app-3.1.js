@@ -1,4 +1,4 @@
-const DATA = Object.assign(window.__DADOS, {"novidades":[{"v":"3.0","d":"15/12/2026","t":"Selo no cabeçalho","r":"O selo ao lado do nome segue igual (círculo âmbar com ✓)."},{"v":"2.99","d":"15/12/2026","t":"Selo no cabeçalho","r":"O selo do site (círculo âmbar com ✓) agora aparece ao lado do nome “Simulador CNAI – Estudo Aberto”, no alto de todas as telas."},{"v":"2.98","d":"15/12/2026","t":"Modo daltônico mais claro","r":"Ao ligar ou desligar o modo daltônico, aparece um aviso rápido mostrando as cores (acerto em azul ✓, erro em laranja ✗) e lembrando que a diferença aparece ao corrigir as questões. O botão fica destacado e com ✓ enquanto o modo está ligado."},{"v":"2.97","d":"15/12/2026","t":"Modo daltônico","r":"Novo botão 👁️ Daltônico no alto da tela, logo abaixo do Escuro/Claro, e a mesma opção nas Configurações. Ligado, ele troca o verde e o vermelho de acerto e erro por azul e laranja, cores fáceis de distinguir nos tipos mais comuns de daltonismo, e acrescenta os sinais ✓ e ✗ nas alternativas, no quadro de questões e nos avisos. Funciona no modo claro e no escuro, e a escolha fica guardada no aparelho."},{"v":"2.96","d":"14/12/2026","t":"Leitura mais rápida e simulado que não se perde","r":"A leitura em voz alta ganhou as velocidades 1,5x e 2x, com um botão ao lado do “Ouvir” para trocar na hora. Ao abrir o link com um simulado em andamento, mesmo sem nenhuma resposta, o site volta direto para a questão em que você parou. E, quando o site é aberto por dentro de outro aplicativo (WhatsApp, Instagram etc.), aparece um aviso para abrir no navegador, onde o progresso fica salvo."},{"v":"2.95","d":"14/12/2026","t":"Questões inéditas revisadas","r":"As 212 questões inéditas foram conferidas, uma a uma, com o texto oficial das normas (Res. CVM 23 e 175, Lei 6.404, NBC TA, NBC TG 50, Res. CNSP 432 e Circular Susep 648). Nenhum gabarito mudou. Foram corrigidas citações de itens e artigos em 12 questões CVM e a terminologia da NBC TG 50 nas questões SUSEP (por exemplo, \"margem contratual de seguro\" e \"carteira\", como no texto brasileiro)."},{"v":"2.94","d":"14/12/2026","t":"Mais questões inéditas SUSEP e CVM","r":"Entraram mais 102 questões inéditas no estilo da banca FGV, e o total chega a 212: 110 da prova CVM (Res. CVM 23, Lei 6.404, Res. CVM 175 e NBC TA) e 102 da prova SUSEP (Res. CNSP 432, Circular Susep 648 e NBC TG 50). Foram criadas com IA a partir do texto oficial das normas, trazem justificativa e fundamentação e aparecem marcadas como inéditas. Precisam de revisão crítica, inclusive do gabarito."},{"v":"2.93","d":"14/12/2026","t":"Questões inéditas SUSEP e CVM","r":"Entraram 110 questões inéditas no estilo da banca FGV: 57 da prova CVM (Res. CVM 23, Lei 6.404, Res. CVM 175 e NBC TA) e 53 da prova SUSEP (Res. CNSP 432, Circular Susep 648 e NBC TG 50). Foram criadas com IA a partir do texto oficial das normas, trazem justificativa e fundamentação e aparecem marcadas como inéditas. Precisam de revisão crítica, inclusive do gabarito."},{"v":"2.92","d":"13/12/2026","t":"Tabelas legíveis no Suficiência e uso sem internet","r":"As questões do Suficiência 2015.2 a 2017.2 que tinham tabela (balancetes, fichas de estoque, quadros de custos) agora mostram a tabela como na prova, com todas as colunas. O Suficiência 2017 ganhou a questão 47 e teve corrigidas as questões 30, 46 e 49. O uso sem internet ficou mais confiável no celular."},{"v":"2.91","d":"13/12/2026","t":"Textos de português do Suficiência e últimas conferências BCB/PREVIC","r":"As questões de interpretação de texto do Suficiência 2011 a 2013 agora mostram o texto-base, com as linhas numeradas como na prova, e foram justificadas. Entrou a questão 49 do Suficiência 2011.2, que faltava. Mais seis questões BCB e PREVIC foram conferidas na norma."},{"v":"2.90","d":"13/12/2026","t":"BCB e PREVIC: justificativas conferidas na norma","r":"As questões BCB e PREVIC marcadas \"a conferir\" foram verificadas no texto oficial das normas. A maioria foi confirmada e perdeu a marca; em três o gabarito oficial passou a \"discutível\". A questão 16 do BCB 28º teve enunciado e alternativas corrigidos pela prova oficial."},{"v":"2.89","d":"13/12/2026","t":"BCB e PREVIC: todas as provas com justificativas","r":"As provas BCB e PREVIC do 21º ao 27º exame ganharam justificativa. Com isso, todas as provas dessas duas áreas (21º ao 31º) explicam a resposta e o erro das demais alternativas com a norma aplicável."},{"v":"2.88","d":"13/12/2026","t":"BCB e PREVIC 28º com justificativas","r":"As provas BCB e PREVIC do 28º exame ganharam justificativa, explicando a resposta e o erro das demais alternativas com a norma aplicável."},{"v":"2.87","d":"13/12/2026","t":"BCB e PREVIC 29º com justificativas; menu completo no computador","r":"As provas BCB e PREVIC do 29º exame ganharam justificativa. No computador, o menu lateral agora rola quando a tela é baixa, deixando visíveis todos os itens, como Sobre, Configurações e Contato."},{"v":"2.86","d":"13/12/2026","t":"BCB e PREVIC 30º com justificativas","r":"As provas específicas BCB e PREVIC do 30º exame ganharam justificativa, explicando a resposta e o erro das demais alternativas com a norma aplicável."},{"v":"2.85","d":"13/12/2026","t":"Suficiência 2011 com justificativas","r":"As questões dos Exames de Suficiência 2011.2 e 2011.1 ganharam justificativa. Com isso, todas as edições da Suficiência no simulador têm explicação de cada alternativa."},{"v":"2.84","d":"13/12/2026","t":"Suficiência 2012 com justificativas","r":"As questões dos Exames de Suficiência 2012.2 e 2012.1 ganharam justificativa, com o motivo de cada alternativa errada e a indicação de quando a norma ou a lei mudou depois da prova."},{"v":"2.83","d":"13/12/2026","t":"Suficiência 2013.1 com justificativas","r":"As questões do Exame de Suficiência 2013.1 ganharam justificativa, com o motivo de cada alternativa errada e a indicação de quando a norma ou a lei mudou depois da prova."},{"v":"2.82","d":"13/12/2026","t":"Suficiência 2013.2 com justificativas","r":"As 48 questões do Exame de Suficiência 2013.2 ganharam justificativa, com o motivo de cada alternativa errada e a indicação de quando a norma mudou depois da prova."},{"v":"2.81","d":"13/12/2026","t":"Mais questões conferidas na norma","r":"Mais 9 questões do QTG tiveram o item confirmado no texto oficial e perderam o aviso \"a conferir\". Restam 6, que dependem do PDF da prova ou de comunicado do CFC não localizado."},{"v":"2.80","d":"13/12/2026","t":"Questões revisadas e aviso de gabarito discutível","r":"Das 87 questões que estavam \"a conferir\", 33 foram confirmadas na norma e perderam o aviso, e 39 passaram a ter um aviso próprio, lilás: \"Gabarito oficial discutível\". Nelas a resposta da banca diverge da norma ou da norma hoje em vigor, e a justificativa explica a diferença. Restam 15 \"a conferir\"."},{"v":"2.79","d":"13/12/2026","t":"Texto das questões mais limpo","r":"Cerca de 450 questões ficaram mais fáceis de ler: as afirmativas \"( )\" aparecem uma por linha e o comando (\"A sequência correta é\", \"Está correto o que se afirma em\") fica separado da última afirmativa. Também foram corrigidas palavras partidas e acentos quebrados."},{"v":"2.78","d":"13/12/2026","t":"Imagem de compartilhamento com o selo","r":"A imagem que aparece ao compartilhar o link (WhatsApp, redes sociais) agora traz o selo âmbar do ícone."},{"v":"2.77","d":"13/12/2026","t":"Visual novo","r":"O simulador ganhou cores próprias: cabeçalho escuro, botões em aço-esverdeado e destaques em âmbar, também no modo escuro, na planilha Excel e no novo ícone do app."},{"v":"2.76","d":"13/12/2026","t":"BCB e PREVIC com justificativas (31º EQT)","r":"As 50 questões de BCB e PREVIC do 31º EQT agora têm justificativa, com a norma e o dispositivo. As que dependem de conferência no texto oficial estão marcadas \"a conferir\". As demais edições de BCB e PREVIC virão em lotes."},{"v":"2.75","d":"13/12/2026","t":"Resultado mais claro e Excel completo","r":"A planilha de progresso agora traz BCB e PREVIC. No resultado, os temas aparecem do mais fraco para o mais forte (os demais ficam recolhidos) e cada linha da tabela leva direto à questão; no celular a tabela ficou mais enxuta. Na primeira visita, um quadro \"Como funciona\" explica os três passos."},{"v":"2.74","d":"13/12/2026","t":"Nota de aprovação e arrastar para o lado","r":"O resultado agora diz se você ficou acima ou abaixo da referência de aprovação (60% no EQT, 50% no Exame de Suficiência) e quantos acertos faltaram. As barras de aproveitamento têm uma marca nessa nota e o gráfico do Progresso mostra a linha de aprovação. No celular, basta arrastar a questão para o lado para ir à próxima ou voltar. O modo escuro foi ajustado às novidades."},{"v":"2.73","d":"13/12/2026","t":"Simulador mais limpo","r":"No celular a questão ganhou espaço: quadros numa faixa fina, cabeçalho numa linha e botões ← Corrigir → fixos no rodapé. As normas da questão só aparecem depois de corrigir, para não dar dica. A configuração mostra o essencial, com o resto em \"Mais filtros\". O menu foi agrupado (Estudar, Acompanhar, Ajuda) e o Início ficou mais enxuto. No resultado, o botão \"Estudar esses temas\" monta um simulado com os temas em que você errou."},{"v":"2.72","d":"13/12/2026","t":"Simulado mais organizado","r":"A tela do Simulado agora começa só com a configuração; a questão aparece depois de apertar Iniciar. O botão Novo simulado volta à configuração sem perder o simulado em andamento, que pode ser continuado. No simulado comum o tempo só conta com a tela aberta (a prova completa de 4 h segue o relógio real)."},{"v":"2.71","d":"13/12/2026","t":"Novas provas: BCB e PREVIC","r":"Entraram as provas específicas do Banco Central (BCB) e da Previc, do 21º ao 31º EQT: 550 questões oficiais com gabarito. Escolha em Simulado › Por prova, ou marque BCB e PREVIC no simulado rápido. As justificativas dessas provas virão aos poucos."}]});
+const DATA = Object.assign(window.__DADOS, {"novidades":[{"v":"3.1","d":"21/12/2026","t":"Revisão geral","r":"Revisão geral do código. Principais mudanças: a página pergunta antes de descartar um simulado em andamento, em qualquer tela; restaurar o backup recupera também o que foi excluído; Ctrl+C não marca mais alternativa; o sorteio trata todas as questões por igual; a data da prova e as anotações se atualizam corretamente; o modo escuro ficou mais legível; BCB e PREVIC entraram no plano de estudos; e os campos têm rótulo para leitor de tela. Nas questões: o enunciado da Suficiência 2011.2 nº 31, que estava cortado, foi completado, e duas questões que citavam o antigo Código de Ética (Resolução CFC 803/1996) saíram do banco. Nenhum gabarito mudou."},{"v":"3.0","d":"15/12/2026","t":"Selo no cabeçalho","r":"O selo ao lado do nome segue igual (círculo âmbar com ✓)."},{"v":"2.99","d":"15/12/2026","t":"Selo no cabeçalho","r":"O selo do site (círculo âmbar com ✓) agora aparece ao lado do nome “Simulador CNAI – Estudo Aberto”, no alto de todas as telas."},{"v":"2.98","d":"15/12/2026","t":"Modo daltônico mais claro","r":"Ao ligar ou desligar o modo daltônico, aparece um aviso rápido mostrando as cores (acerto em azul ✓, erro em laranja ✗) e lembrando que a diferença aparece ao corrigir as questões. O botão fica destacado e com ✓ enquanto o modo está ligado."},{"v":"2.97","d":"15/12/2026","t":"Modo daltônico","r":"Novo botão 👁️ Daltônico no alto da tela, logo abaixo do Escuro/Claro, e a mesma opção nas Configurações. Ligado, ele troca o verde e o vermelho de acerto e erro por azul e laranja, cores fáceis de distinguir nos tipos mais comuns de daltonismo, e acrescenta os sinais ✓ e ✗ nas alternativas, no quadro de questões e nos avisos. Funciona no modo claro e no escuro, e a escolha fica guardada no aparelho."},{"v":"2.96","d":"14/12/2026","t":"Leitura mais rápida e simulado que não se perde","r":"A leitura em voz alta ganhou as velocidades 1,5x e 2x, com um botão ao lado do “Ouvir” para trocar na hora. Ao abrir o link com um simulado em andamento, mesmo sem nenhuma resposta, o site volta direto para a questão em que você parou. E, quando o site é aberto por dentro de outro aplicativo (WhatsApp, Instagram etc.), aparece um aviso para abrir no navegador, onde o progresso fica salvo."},{"v":"2.95","d":"14/12/2026","t":"Questões inéditas revisadas","r":"As 212 questões inéditas foram conferidas, uma a uma, com o texto oficial das normas (Res. CVM 23 e 175, Lei 6.404, NBC TA, NBC TG 50, Res. CNSP 432 e Circular Susep 648). Nenhum gabarito mudou. Foram corrigidas citações de itens e artigos em 12 questões CVM e a terminologia da NBC TG 50 nas questões SUSEP (por exemplo, \"margem contratual de seguro\" e \"carteira\", como no texto brasileiro)."},{"v":"2.94","d":"14/12/2026","t":"Mais questões inéditas SUSEP e CVM","r":"Entraram mais 102 questões inéditas no estilo da banca FGV, e o total chega a 212: 110 da prova CVM (Res. CVM 23, Lei 6.404, Res. CVM 175 e NBC TA) e 102 da prova SUSEP (Res. CNSP 432, Circular Susep 648 e NBC TG 50). Foram criadas com IA a partir do texto oficial das normas, trazem justificativa e fundamentação e aparecem marcadas como inéditas. Precisam de revisão crítica, inclusive do gabarito."},{"v":"2.93","d":"14/12/2026","t":"Questões inéditas SUSEP e CVM","r":"Entraram 110 questões inéditas no estilo da banca FGV: 57 da prova CVM (Res. CVM 23, Lei 6.404, Res. CVM 175 e NBC TA) e 53 da prova SUSEP (Res. CNSP 432, Circular Susep 648 e NBC TG 50). Foram criadas com IA a partir do texto oficial das normas, trazem justificativa e fundamentação e aparecem marcadas como inéditas. Precisam de revisão crítica, inclusive do gabarito."},{"v":"2.92","d":"13/12/2026","t":"Tabelas legíveis no Suficiência e uso sem internet","r":"As questões do Suficiência 2015.2 a 2017.2 que tinham tabela (balancetes, fichas de estoque, quadros de custos) agora mostram a tabela como na prova, com todas as colunas. O Suficiência 2017 ganhou a questão 47 e teve corrigidas as questões 30, 46 e 49. O uso sem internet ficou mais confiável no celular."},{"v":"2.91","d":"13/12/2026","t":"Textos de português do Suficiência e últimas conferências BCB/PREVIC","r":"As questões de interpretação de texto do Suficiência 2011 a 2013 agora mostram o texto-base, com as linhas numeradas como na prova, e foram justificadas. Entrou a questão 49 do Suficiência 2011.2, que faltava. Mais seis questões BCB e PREVIC foram conferidas na norma."},{"v":"2.90","d":"13/12/2026","t":"BCB e PREVIC: justificativas conferidas na norma","r":"As questões BCB e PREVIC marcadas \"a conferir\" foram verificadas no texto oficial das normas. A maioria foi confirmada e perdeu a marca; em três o gabarito oficial passou a \"discutível\". A questão 16 do BCB 28º teve enunciado e alternativas corrigidos pela prova oficial."},{"v":"2.89","d":"13/12/2026","t":"BCB e PREVIC: todas as provas com justificativas","r":"As provas BCB e PREVIC do 21º ao 27º exame ganharam justificativa. Com isso, todas as provas dessas duas áreas (21º ao 31º) explicam a resposta e o erro das demais alternativas com a norma aplicável."},{"v":"2.88","d":"13/12/2026","t":"BCB e PREVIC 28º com justificativas","r":"As provas BCB e PREVIC do 28º exame ganharam justificativa, explicando a resposta e o erro das demais alternativas com a norma aplicável."},{"v":"2.87","d":"13/12/2026","t":"BCB e PREVIC 29º com justificativas; menu completo no computador","r":"As provas BCB e PREVIC do 29º exame ganharam justificativa. No computador, o menu lateral agora rola quando a tela é baixa, deixando visíveis todos os itens, como Sobre, Configurações e Contato."},{"v":"2.86","d":"13/12/2026","t":"BCB e PREVIC 30º com justificativas","r":"As provas específicas BCB e PREVIC do 30º exame ganharam justificativa, explicando a resposta e o erro das demais alternativas com a norma aplicável."},{"v":"2.85","d":"13/12/2026","t":"Suficiência 2011 com justificativas","r":"As questões dos Exames de Suficiência 2011.2 e 2011.1 ganharam justificativa. Com isso, todas as edições da Suficiência no simulador têm explicação de cada alternativa."},{"v":"2.84","d":"13/12/2026","t":"Suficiência 2012 com justificativas","r":"As questões dos Exames de Suficiência 2012.2 e 2012.1 ganharam justificativa, com o motivo de cada alternativa errada e a indicação de quando a norma ou a lei mudou depois da prova."},{"v":"2.83","d":"13/12/2026","t":"Suficiência 2013.1 com justificativas","r":"As questões do Exame de Suficiência 2013.1 ganharam justificativa, com o motivo de cada alternativa errada e a indicação de quando a norma ou a lei mudou depois da prova."},{"v":"2.82","d":"13/12/2026","t":"Suficiência 2013.2 com justificativas","r":"As 48 questões do Exame de Suficiência 2013.2 ganharam justificativa, com o motivo de cada alternativa errada e a indicação de quando a norma mudou depois da prova."},{"v":"2.81","d":"13/12/2026","t":"Mais questões conferidas na norma","r":"Mais 9 questões do QTG tiveram o item confirmado no texto oficial e perderam o aviso \"a conferir\". Restam 6, que dependem do PDF da prova ou de comunicado do CFC não localizado."},{"v":"2.80","d":"13/12/2026","t":"Questões revisadas e aviso de gabarito discutível","r":"Das 87 questões que estavam \"a conferir\", 33 foram confirmadas na norma e perderam o aviso, e 39 passaram a ter um aviso próprio, lilás: \"Gabarito oficial discutível\". Nelas a resposta da banca diverge da norma ou da norma hoje em vigor, e a justificativa explica a diferença. Restam 15 \"a conferir\"."},{"v":"2.79","d":"13/12/2026","t":"Texto das questões mais limpo","r":"Cerca de 450 questões ficaram mais fáceis de ler: as afirmativas \"( )\" aparecem uma por linha e o comando (\"A sequência correta é\", \"Está correto o que se afirma em\") fica separado da última afirmativa. Também foram corrigidas palavras partidas e acentos quebrados."},{"v":"2.78","d":"13/12/2026","t":"Imagem de compartilhamento com o selo","r":"A imagem que aparece ao compartilhar o link (WhatsApp, redes sociais) agora traz o selo âmbar do ícone."},{"v":"2.77","d":"13/12/2026","t":"Visual novo","r":"O simulador ganhou cores próprias: cabeçalho escuro, botões em aço-esverdeado e destaques em âmbar, também no modo escuro, na planilha Excel e no novo ícone do app."},{"v":"2.76","d":"13/12/2026","t":"BCB e PREVIC com justificativas (31º EQT)","r":"As 50 questões de BCB e PREVIC do 31º EQT agora têm justificativa, com a norma e o dispositivo. As que dependem de conferência no texto oficial estão marcadas \"a conferir\". As demais edições de BCB e PREVIC virão em lotes."},{"v":"2.75","d":"13/12/2026","t":"Resultado mais claro e Excel completo","r":"A planilha de progresso agora traz BCB e PREVIC. No resultado, os temas aparecem do mais fraco para o mais forte (os demais ficam recolhidos) e cada linha da tabela leva direto à questão; no celular a tabela ficou mais enxuta. Na primeira visita, um quadro \"Como funciona\" explica os três passos."},{"v":"2.74","d":"13/12/2026","t":"Nota de aprovação e arrastar para o lado","r":"O resultado agora diz se você ficou acima ou abaixo da referência de aprovação (60% no EQT, 50% no Exame de Suficiência) e quantos acertos faltaram. As barras de aproveitamento têm uma marca nessa nota e o gráfico do Progresso mostra a linha de aprovação. No celular, basta arrastar a questão para o lado para ir à próxima ou voltar. O modo escuro foi ajustado às novidades."},{"v":"2.73","d":"13/12/2026","t":"Simulador mais limpo","r":"No celular a questão ganhou espaço: quadros numa faixa fina, cabeçalho numa linha e botões ← Corrigir → fixos no rodapé. As normas da questão só aparecem depois de corrigir, para não dar dica. A configuração mostra o essencial, com o resto em \"Mais filtros\". O menu foi agrupado (Estudar, Acompanhar, Ajuda) e o Início ficou mais enxuto. No resultado, o botão \"Estudar esses temas\" monta um simulado com os temas em que você errou."},{"v":"2.72","d":"13/12/2026","t":"Simulado mais organizado","r":"A tela do Simulado agora começa só com a configuração; a questão aparece depois de apertar Iniciar. O botão Novo simulado volta à configuração sem perder o simulado em andamento, que pode ser continuado. No simulado comum o tempo só conta com a tela aberta (a prova completa de 4 h segue o relógio real)."}]});
 const ED = 'aberto';
 const XC = {a: '3E6A7A', c: '0D1B24', g: 'F5B700'};  // (v2.77) cores do Excel por edição
 const CONTATO = 'simuladorcnai@gmail.com';
@@ -8,8 +8,8 @@ let S = load();
 const $ = id => document.getElementById(id);
 function ask(msg, yes, only){ const m = document.getElementById('mdl'); document.getElementById('mdlTxt').textContent = msg; document.getElementById('mdlNo').style.display = only ? 'none' : ''; m.classList.remove('hidden'); document.getElementById('mdlYes').onclick = () => { m.classList.add('hidden'); if (yes) yes(); }; document.getElementById('mdlNo').onclick = () => m.classList.add('hidden'); document.getElementById('mdlYes').focus(); }
 function load(){ try { return JSON.parse(localStorage.getItem(LS)); } catch(e){ return null; } }
-function save(){ try { localStorage.setItem(LS, JSON.stringify(S)); } catch(e){} }
-function esc(s){ return String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
+function save(){ try { localStorage.setItem(LS, JSON.stringify(S)); } catch(e){ if (!save.av) { save.av = 1; setTimeout(() => aviso('Este navegador não está guardando o andamento: se fechar a página, o simulado aberto se perde.'), 0); } } } function hid(){ return 'sim-' + S.t0 + (S.rev ? '-' + S.rev : ''); }
+function emb(a){ for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; } function esc(s){ return String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
 const isAnul = q => q.gabarito === '*';
 const hasRev = q => q.flags.some(f => f.tipo === 'revogada');
 const orgLabel = q => q.orgao;
@@ -101,11 +101,11 @@ function start(ids){
   if (!ids) {
     let p = filtered();
     if (!p.length) { ask('Nenhuma questão com esses filtros.', null, true); return; }
-    if ($('fShuffle').checked) p.sort(() => Math.random() - .5);
+    if ($('fShuffle').checked) emb(p);
     const n = +$('fQtd').value; if (n) p = p.slice(0, n);
     ids = p;
   }
-  S = { ids, i: 0, resp: {}, checked: {}, cut: {}, modo: document.querySelector('input[name=modo]:checked').value, t0: Date.now(), el: 0, done: false, tEnd: null, logged: false, conta: $('fConta').checked, hist: (S && S.hist) || [] };
+  S = { ids, i: 0, resp: {}, checked: {}, cut: {}, modo: document.querySelector('input[name=modo]:checked').value, t0: Date.now(), el: 0, done: false, tEnd: null, logged: false, conta: $('fConta').checked, hist: (S && S.hist) || [], del: (S && S.del) || [] };
   save(); showQ(); render(); simModo('run');
 }
 const scored = () => S.ids.filter(k => (S.done || S.checked[k]) && !isAnul(BANK[k]));
@@ -136,7 +136,7 @@ function render(){
     if (show && !isAnul(q)) { if (L === q.gabarito) c += ' right'; else if (S.resp[k] === L) c += ' wrong'; }
     if (show) c += ' locked';
     if (cut.includes(L)) c += ' cut';
-    return `<div class="${c}" data-l="${L}" role="radio" tabindex="${show ? -1 : 0}" aria-checked="${S.resp[k] === L}" aria-label="Alternativa ${L}"><span class="k">${L}</span><span class="t">${esc(t)}</span>${show ? '' : `<button class="x" data-cut="${L}">${cut.includes(L) ? 'desfazer' : 'riscar'}</button>`}</div>`;
+    return `<div class="${c}" data-l="${L}" role="radio" tabindex="${show ? -1 : 0}" aria-checked="${S.resp[k] === L}" aria-label="Alternativa ${L}: ${esc(t)}"><span class="k">${L}</span><span class="t">${esc(t)}</span>${show ? '' : `<button class="x" data-cut="${L}">${cut.includes(L) ? 'desfazer' : 'riscar'}</button>`}</div>`;
   }).join('');
   let fb = '';
   if (show) {
@@ -170,12 +170,12 @@ function grid(){
   $('grid').innerHTML = S.ids.map((k, j) => { const q = BANK[k], show = S.done || S.checked[k]; let c = 'cell';
     if (j === S.i) c += ' cur'; if (q.origem === 'inedita') c += ' ia';
     if (show && isAnul(q)) c += ' anul'; else if (show) c += S.resp[k] === q.gabarito ? ' ok' : ' err'; else if (S.resp[k]) c += ' ans';
-    return `<div class="${c}" data-j="${j}" role="button" tabindex="0" aria-label="Ir para a questão ${j + 1}${j === S.i ? ' (atual)' : ''}" title="${esc(q.orgao + ' – ' + q.rotulo)}">${j + 1}</div>`; }).join('');
+    return `<div class="${c}" data-j="${j}" role="button" tabindex="0" aria-label="Ir para a questão ${j + 1}${j === S.i ? ' (atual)' : ''}${show ? (isAnul(q) ? ', anulada' : S.resp[k] === q.gabarito ? ', acerto' : ', erro') : S.resp[k] ? ', respondida' : ''}" title="${esc(q.orgao + ' – ' + q.rotulo)}">${j + 1}</div>`; }).join('');
 }
 // (v2.74) referência de aprovação: EQT 60% dos pontos; Exame de Suficiência 50%
 const NOTA_TIP = 'Referência de aprovação: o EQT exige 60% dos pontos da prova (objetivas + discursivas); o Exame de Suficiência, 50%.';
 function notaMin(o){ return o === 'SUF' ? 50 : 60; }
-function pcSpan(pc, min, txt){ return `<span class="${pc >= min ? 'p-ok' : 'p-no'}" title="${NOTA_TIP}">${txt}</span>`; }
+function pcSpan(pc, min, txt, ok){ return `<span class="${(ok == null ? pc >= min : ok) ? 'p-ok' : 'p-no'}" title="${NOTA_TIP}">${txt}</span>`; }
 function trHTML(pc, min, cls, extra){ return `<div class="tr" title="A marca indica ${min}%, a referência de aprovação"><div class="fl ${cls || ''}" style="width:${pc}%${extra || ''}"></div><i class="m60" style="left:${min}%"></i></div>`; }
 function barsHTML(groupFn, fracos){
   const sc = scored(), by = {};
@@ -183,12 +183,12 @@ function barsHTML(groupFn, fracos){
   sc.forEach(k => { const g = groupFn(BANK[k]); by[g].t++; if (S.resp[k] === BANK[k].gabarito) by[g].a++; });
   let E = Object.entries(by); if (fracos) E = E.filter(([, b]) => b.t).sort((p, q) => p[1].a / p[1].t - q[1].a / q[1].t || q[1].t - p[1].t);
   const h = E.map(([g, b], i) => { const pc = b.t ? Math.round(100 * b.a / b.t) : 0;
-    return `<div class="bar"><div class="lb"><span>${esc(g)}</span>${b.t ? pcSpan(pc, notaMin(b.o), `${b.a}/${b.t} · ${pc}%`) : '<span>–</span>'}</div>${trHTML(pc, notaMin(b.o), i % 2 ? 'g' : '')}</div>`; });
+    return `<div class="bar"><div class="lb"><span>${esc(g)}</span>${b.t ? pcSpan(pc, notaMin(b.o), `${b.a}/${b.t} · ${pc}%`, 100 * b.a >= notaMin(b.o) * b.t) : '<span>–</span>'}</div>${trHTML(pc, notaMin(b.o), i % 2 ? 'g' : '')}</div>`; });
   if (!fracos || h.length <= 6) return (fracos && h.length ? '<div class="lbl" style="margin-top:10px">Acerto por tema (mais fracos primeiro)</div>' : '') + h.join('');
   return '<div class="lbl" style="margin-top:10px">Acerto por tema (mais fracos primeiro)</div>' + h.slice(0, 5).join('') + `<details class="eds"><summary>Ver os outros ${h.length - 5} temas</summary>${h.slice(5).join('')}</details>`;
 }
 function kpis(){
-  if (!S || !S.ids) return;
+  if (!S || !S.ids) { if (S) hist(); return; }
   const answered = S.ids.filter(k => S.resp[k]).length;
   $('kResp').textContent = answered + '/' + S.ids.length;
   $('kRespS').textContent = (S.done ? 'simulado finalizado' : (S.modo === 'treino' ? 'modo treino' : 'modo prova')) + (S.conta === false ? ' · teste (fora do histórico)' : '');
@@ -200,37 +200,37 @@ function kpis(){
 }
 function hist(){
   S.hist = S.hist || [];
-  S.hist.forEach((h, i) => { if (!h.id) h.id = 'antigo-' + i; });
+  S.hist.forEach((h, i) => { if (!h.id) h.id = 'antigo-' + i + '-' + String(h.data || '').replace(/\D/g, '') + '-' + h.ac + '-' + h.tot; });
   $('bClearHist').classList.toggle('hidden', !S.hist.length);
   if (!$('tabHome').classList.contains('hidden')) home();
   if (!$('tabHist').classList.contains('hidden')) prog();
   if (!S.hist.length) { $('hiSub').textContent = 'Nenhum simulado concluído ainda.'; $('hist').innerHTML = ''; return; }
   const n = S.hist.length, ac = S.hist.reduce((a, h) => a + h.ac, 0), tot = S.hist.reduce((a, h) => a + h.tot, 0);
   $('hiSub').innerHTML = `${n} simulado(s) · média <b>${tot ? Math.round(100 * ac / tot) : 0}%</b> (${ac}/${tot})`;
-  $('hist').innerHTML = S.hist.slice().reverse().map(h => `<tr><td>${esc(h.data)}</td><td>${esc(h.provas)}</td><td class="n">${h.ac}/${h.tot}</td><td class="n">${h.pct}%</td><td class="n">${esc(h.tempo)}</td><td><button class="hdel" data-hdel="${esc(h.id)}" title="Excluir este registro do histórico" aria-label="Excluir">×</button></td></tr>`).join('');
+  $('hist').innerHTML = S.hist.slice().reverse().map(h => `<tr><td>${esc(h.data)}</td><td>${esc(h.provas)}</td><td class="n">${+h.ac || 0}/${+h.tot || 0}</td><td class="n">${+h.pct || 0}%</td><td class="n">${esc(h.tempo)}</td><td><button class="hdel" data-hdel="${esc(h.id)}" title="Excluir este registro do histórico" aria-label="Excluir">×</button></td></tr>`).join('');
 }
 // registra ou retira o simulado atual do histórico conforme a marcação "conta no histórico"
 function syncHist(){
   if (!S || !S.done) return;
-  const id = 'sim-' + S.t0, ix = S.hist.findIndex(h => h.id === id);
+  const id = hid(), ix = S.hist.findIndex(h => h.id === id);
   if (S.conta !== false && ix < 0) {
     const sc = scored(), ac = sc.filter(k => S.resp[k] === BANK[k].gabarito).length;
     const por = {}; sc.forEach(k => { const o = BANK[k].orgao; por[o] = por[o] || [0, 0]; por[o][1]++; if (S.resp[k] === BANK[k].gabarito) por[o][0]++; });
     const tem = {}; sc.forEach(k => { const g = BANK[k].tags[0] || BANK[k].orgao; tem[g] = tem[g] || [0, 0]; tem[g][1]++; if (S.resp[k] === BANK[k].gabarito) tem[g][0]++; });
     const err = sc.filter(k => S.resp[k] !== BANK[k].gabarito), okk = sc.filter(k => S.resp[k] === BANK[k].gabarito);
     S.hist.push({ por, tem, err, ok: okk, t: S.tEnd, id, data: new Date(S.tEnd).toLocaleString('pt-BR', {dateStyle: 'short', timeStyle: 'short'}), provas: [...new Set(S.ids.map(k => BANK[k].orgao))].join('+'), ac, tot: sc.length, pct: sc.length ? Math.round(100 * ac / sc.length) : 0, tempo: fmt(elS()), full: S.limite ? (S.full || 'prova completa') : undefined });
-  } else if (S.conta === false && ix >= 0) { S.hist.splice(ix, 1); S.del = S.del || []; S.del.push(id); }
+  } else if (S.conta === false && ix >= 0) { S.hist.splice(ix, 1); S.del = S.del || []; S.del.push(id); S.rev = (S.rev || 0) + 1; }
   pushSoon();
 }
 function mmss(ms){ const s = Math.round(ms / 1000); return Math.floor(s / 60) + ' min ' + String(s % 60).padStart(2, '0') + ' s'; }
 function fmt(ms){ const s = Math.floor(ms / 1000); return [s / 3600, s % 3600 / 60, s % 60].map(v => String(Math.floor(v)).padStart(2, '0')).join(':'); }
-function choose(L){ const k = S.ids[S.i]; if (S.done || S.checked[k]) return; S.resp[k] = L; save(); render(); }
+function choose(L){ const k = S.ids[S.i]; if (S.done || S.checked[k] || !(L in BANK[k].alternativas)) return; S.resp[k] = L; save(); render(); }
 function check(){ const k = S.ids[S.i]; if (S.modo !== 'treino' || !S.resp[k] || S.done) return; S.checked[k] = true; save(); render();
   const fb = $('qFb'); if (fb.firstElementChild && fb.getBoundingClientRect().top > innerHeight * .55) fb.scrollIntoView({behavior: 'smooth', block: 'start'}); }
-function finish(ok){
+function finish(ok){ if (OUV && (ok === true || S.done)) ouvirParar();
   const pend = S.ids.filter(k => !S.resp[k]).length;
   if (ok !== true && !S.done && pend) { ask(`Há ${pend} questão(ões) sem resposta. Finalizar mesmo assim?`, () => finish(true)); return; }
-  S.done = true; S.tEnd = S.tEnd || Date.now();
+  S.done = true; S.tEnd = S.tEnd || (S.limite ? Math.min(Date.now(), S.t0 + S.limite) : Date.now());
   const sc = scored(), ac = sc.filter(k => S.resp[k] === BANK[k].gabarito).length, pct = sc.length ? Math.round(100 * ac / sc.length) : 0;
   if (!S.logged) { syncHist(); S.logged = true; }
   save(); render(); result(ac, sc.length, pct);
@@ -240,7 +240,7 @@ function result(ac, tot, pct){
   $('qCard').classList.add('hidden'); $('rCard').classList.remove('hidden');
   $('rTitle').textContent = `Resultado: ${ac} de ${tot} (${pct}%)`; RES = {ac, tot, pct};
   const min = S.ids.every(k => BANK[k].orgao === 'SUF') ? 50 : 60, falta = Math.max(0, Math.ceil(min * tot / 100 - 1e-9) - ac);
-  const nota = !tot ? '' : pct >= min ? `<div class="nota ok" title="${NOTA_TIP}">✔ Acima da referência de aprovação (${min}%).</div>` : `<div class="nota no" title="${NOTA_TIP}">Abaixo da referência de aprovação (${min}%): faltaram ${falta} acerto${falta > 1 ? 's' : ''}.</div>`;
+  const nota = !tot ? '' : 100 * ac >= min * tot ? `<div class="nota ok" title="${NOTA_TIP}">✔ Acima da referência de aprovação (${min}%).</div>` : `<div class="nota no" title="${NOTA_TIP}">Abaixo da referência de aprovação (${min}%): faltaram ${falta} acerto${falta > 1 ? 's' : ''}.</div>`;
   $('rSub').innerHTML = nota + `Tempo: ${fmt(elS())} (média de ${mmss(elS() / S.ids.length)} por questão) · questões anuladas não entram na contagem.` +
     `<label class="opt" style="margin-top:8px"><input type="checkbox" id="rConta" ${S.conta !== false ? 'checked' : ''}> Este resultado conta no histórico</label>`;
   $('rConta').onchange = e => { S.conta = e.target.checked; syncHist(); save(); kpis(); };
@@ -252,9 +252,9 @@ function result(ac, tot, pct){
 }
 document.addEventListener('click', e => {
   const del = e.target.closest('[data-hdel]');
-  if (del) { ask('Excluir este registro do histórico?', () => { const id = del.dataset.hdel; S.hist = S.hist.filter(h => h.id !== id); S.del = S.del || []; S.del.push(id); pushSoon(); if (id === 'sim-' + S.t0) S.conta = false; save(); kpis(); if (S.done && $('rConta')) $('rConta').checked = S.conta !== false; }); return; }
+  if (del) { ask('Excluir este registro do histórico?', () => { const id = del.dataset.hdel; S.hist = S.hist.filter(h => h.id !== id); S.del = S.del || []; S.del.push(id); pushSoon(); if (S.t0 && id === hid()) { S.conta = false; S.rev = (S.rev || 0) + 1; } save(); kpis(); if (S.done && $('rConta')) $('rConta').checked = S.conta !== false; }); return; }
   const cb = e.target.closest('[data-cut]');
-  if (cb) { const k = S.ids[S.i], L = cb.dataset.cut, c = S.cut[k] = S.cut[k] || [], ix = c.indexOf(L); ix >= 0 ? c.splice(ix, 1) : c.push(L); save(); render(); return; }
+  if (cb) { const k = S.ids[S.i], L = cb.dataset.cut, c = S.cut[k] = S.cut[k] || [], ix = c.indexOf(L); ix >= 0 ? c.splice(ix, 1) : c.push(L); save(); render(); const fx = document.querySelector('#qAlts [data-cut="' + L + '"]'); if (fx) fx.focus(); return; }
   const a = e.target.closest('.alt'); if (a) { choose(a.dataset.l); return; }
   const c = e.target.closest('.cell'); if (c && S) { S.i = +c.dataset.j; save(); showQ(); render(); return; }
   const cr = e.target.closest('[data-run]'); if (cr) { go('simulado'); simModo('run'); showQ(); render(); return; }
@@ -287,12 +287,12 @@ function simModo(m){
   else tick();
   window.scrollTo(0, 0);
 }
-$('bClearHist').onclick = () => { ask('Apagar todo o histórico de simulados? Não dá para desfazer.', () => { S.del = (S.del || []).concat(S.hist.map(h => h.id)); S.hist = []; pushSoon(); if (S.done) S.conta = false; save(); kpis(); if ($('rConta')) $('rConta').checked = false; }); };
+$('bClearHist').onclick = () => { ask('Apagar todo o histórico de simulados? Não dá para desfazer.', () => { S.del = (S.del || []).concat(S.hist.map(h => h.id)); S.hist = []; pushSoon(); if (S.done) { S.conta = false; S.rev = (S.rev || 0) + 1; } save(); kpis(); if ($('rConta')) $('rConta').checked = false; }); };
 $('bReview').onclick = () => { S.i = 0; showQ(); render(); };
 // (v2.73) temas das questões erradas → simulado de até 10 questões desses temas, sem repetir as do simulado
 function temasErr(){
   const t = [...new Set(S.ids.filter(k => !isAnul(BANK[k]) && S.resp[k] !== BANK[k].gabarito).flatMap(k => BANK[k].tags.filter(g => !/: temas gerais$/.test(g)).slice(0, 1)))];
-  const ja = new Set(S.ids), ids = DATA.bank.filter(q => BANK[q.key] && !ja.has(q.key) && !isAnul(q) && (q.tags || []).some(g => t.includes(g))).map(q => q.key).sort(() => Math.random() - .5).slice(0, 10);
+  const ja = new Set(S.ids), ids = emb(DATA.bank.filter(q => BANK[q.key] && !ja.has(q.key) && !isAnul(q) && (q.tags || []).some(g => t.includes(g))).map(q => q.key)).slice(0, 10);
   return {t, ids};
 }
 // (v2.74) celular: arrastar a questão para o lado → próxima / anterior
@@ -315,15 +315,15 @@ document.addEventListener('keydown', e => {
   el.click(); if (sel) setTimeout(() => { const n = document.querySelector('#qAlts ' + sel + ', #grid ' + sel); if (n) n.focus(); }, 0);
 }, true);
 document.addEventListener('keydown', e => {
-  if (!S || !S.ids || SIMM === 'setup' || $('qCard').classList.contains('hidden') || $('tabSim').classList.contains('hidden') || ['SELECT', 'INPUT', 'TEXTAREA'].includes(e.target.tagName)) return;
+  if (e.ctrlKey || e.metaKey || e.altKey || !$('mdl').classList.contains('hidden') || !S || !S.ids || SIMM === 'setup' || $('qCard').classList.contains('hidden') || $('tabSim').classList.contains('hidden') || ['SELECT', 'INPUT', 'TEXTAREA'].includes(e.target.tagName)) return;
   const K = e.key.toUpperCase();
-  if (K.length === 1 && 'ABCDE'.includes(K)) choose(K); else if (e.key === 'ArrowRight') $('bNext').click(); else if (e.key === 'ArrowLeft') $('bPrev').click(); else if (e.key === 'Enter') check();
+  if (K.length === 1 && 'ABCDE'.includes(K)) choose(K); else if (e.key === 'ArrowRight') $('bNext').click(); else if (e.key === 'ArrowLeft') $('bPrev').click(); else if (e.key === 'Enter' && !e.target.closest('button,a,summary')) check();
 });
 
 // ---------- aba discursivas ----------
 const LSD = 'simEQT_v2_disc';
 let DS = (() => { try { return JSON.parse(localStorage.getItem(LSD)) || {}; } catch(e){ return {}; } })(), DCUR = null;
-function dSave(){ try { localStorage.setItem(LSD, JSON.stringify(DS)); } catch(e){} if (DCUR && DS[DCUR]) DS[DCUR].at = Date.now(); pushSoon(); }
+function dSave(){ if (DCUR && DS[DCUR]) DS[DCUR].at = Date.now(); try { localStorage.setItem(LSD, JSON.stringify(DS)); } catch(e){} pushSoon(); }
 const DISC = {}; (DATA.disc || []).forEach(d => DISC[d.id] = d);
 // ---------- questões marcadas (v2.28) ----------
 const LSM = 'simEQT_v2_marc';
@@ -352,7 +352,7 @@ if ($('cMail')) { $('cMail').textContent = CONTATO; $('cMail').href = 'mailto:' 
 const norm = s => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 const BIDX = DATA.bank.map(q => [q.key, norm([q.rotulo, q.enunciado, Object.values(q.alternativas).join(' '), q.comentario, (q.tags || []).join(' '), (q.fund || []).map(f => f.norma + ' ' + (f.dispositivo || '')).join(' ')].join(' \n '))]);
 let BRES = [];
-function hl(txt, terms){ let h = esc(txt); terms.forEach(w => { if (w.length < 2) return; const re = new RegExp('(' + w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').split('').map(c => c === 'a' ? '[aáàâã]' : c === 'e' ? '[eéê]' : c === 'i' ? '[ií]' : c === 'o' ? '[oóôõ]' : c === 'u' ? '[uúü]' : c === 'c' ? '[cç]' : c).join('') + ')', 'gi'); h = h.replace(re, '<mark>$1</mark>'); }); return h; }
+function hl(txt, terms){ const T = terms.filter(w => w.length > 1).sort((a, b) => b.length - a.length); if (!T.length) return esc(txt); const re = new RegExp('(' + T.map(w => w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').split('').map(c => c === 'a' ? '[aáàâã]' : c === 'e' ? '[eéê]' : c === 'i' ? '[ií]' : c === 'o' ? '[oóôõ]' : c === 'u' ? '[uúü]' : c === 'c' ? '[cç]' : c).join('')).join('|') + ')', 'gi'); return String(txt).split(re).map((p, i) => i % 2 ? '<mark>' + esc(p) + '</mark>' : esc(p)).join(''); }
 function busca(){
   const raw = $('bQ').value.trim(), q = norm(raw), o = $('bOrg').value;
   if (q.length < 3) { BRES = []; $('bCnt').textContent = raw ? 'Digite pelo menos 3 letras.' : ''; $('bList').innerHTML = ''; $('bGo').disabled = true; return; }
@@ -378,9 +378,9 @@ function estSug(){
   const pct = v => Math.round(v * 100) + '%';
   $('eSug').innerHTML = `<b>Seu próximo passo</b> (com base em ${nq} questões corrigidas): ` + orgs.map(([o, p, n]) => `${esc(o)} ${pct(p)} (${n})`).join(' · ') + '.'
     + (fr.length ? `<br>Temas com menor aproveitamento: ` + fr.map(([tg, p, n]) => `<button class="lnk" data-etema="${esc(tg)}" style="padding:0">${esc(tg)}</button> (${pct(p)} em ${n})`).join(', ') + '. Clique num tema para treinar até 20 questões dele.' : '')
-    + (orgs[0][1] < .6 ? `<br>A meta é chegar a 60% em cada prova; comece por ${esc(orgs[0][0])}.` : '<br>Você já está acima de 60% em todas as provas feitas: mantenha o ritmo com provas completas.');
+    + (ab => ab.length ? `<br>A referência é ${notaMin(ab[0][0])}% nesta prova; comece por ${esc(ab[0][0])}.` : '<br>Você já está acima da referência em todas as provas feitas: mantenha o ritmo com provas completas.')(orgs.filter(([o, p]) => p * 100 < notaMin(o)));
 }
-$('eSug').addEventListener('click', e => { const b = e.target.closest('[data-etema]'); if (!b) return; const ids = DATA.bank.filter(q => q.origem === 'oficial' && !isAnul(q) && (q.tags || []).includes(b.dataset.etema)).map(q => q.key).sort(() => Math.random() - .5).slice(0, 20); if (ids.length) errStart(ids); });
+$('eSug').addEventListener('click', e => { const b = e.target.closest('[data-etema]'); if (!b) return; const ids = emb(DATA.bank.filter(q => q.origem === 'oficial' && !isAnul(q) && (q.tags || []).includes(b.dataset.etema)).map(q => q.key)).slice(0, 20); if (ids.length) errStart(ids); });
 // ---------- modo escuro (v2.33) ----------
 function temaSet(tm){ document.documentElement.dataset.tema = tm; try { localStorage.setItem(LST, tm); } catch(e){} temaTxt(); }
 $('tTema').onclick = () => temaSet(document.documentElement.dataset.tema === 'escuro' ? 'claro' : 'escuro');
@@ -401,7 +401,7 @@ daltTxt();
 function menuMais(abrir){ const n = $('snav'); n.classList.toggle('aberto', abrir); document.body.classList.toggle('menu-aberto', abrir); $('nMais').setAttribute('aria-expanded', abrir); $('nMais').querySelector('span').textContent = abrir ? 'Fechar' : 'Mais'; }
 $('nMais').onclick = e => { e.stopPropagation(); menuMais(!$('snav').classList.contains('aberto')); };
 document.addEventListener('click', e => { if ($('snav').classList.contains('aberto') && !e.target.closest('#snav')) menuMais(false); });
-document.addEventListener('keydown', e => { if (e.key === 'Escape' && $('snav').classList.contains('aberto')) menuMais(false); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('mdl').classList.contains('hidden')) { $('mdl').classList.add('hidden'); return; } if (e.key === 'Escape' && $('snav').classList.contains('aberto')) menuMais(false); });
 // ---------- seu plano: contagem regressiva e revisões do dia (v2.33) ----------
 function planoRender(){
   let v = ''; try { v = localStorage.getItem(LSP) || ''; } catch(e){}
@@ -426,14 +426,14 @@ function ofRender(v){
     return `<div style="margin-top:6px">${esc(n)}: <b>${dt.toLocaleDateString('pt-BR')}</b> (${dias === 0 ? 'hoje' : dias === 1 ? 'amanhã' : 'em ' + dias + ' dias'}; ${st})${v === d ? ' ✓ sua data' : ` · <button class="lnk" type="button" data-of="${d}" style="padding:0;font-size:inherit">usar esta data</button>`}</div>`; }).join('')
     + `<div class="note" style="margin-top:6px">${EQT_OF} Confira sempre no site do CFC.</div>`;
 }
-$('dOf').addEventListener('click', e => { const b = e.target.closest('[data-of]'); if (!b) return; try { localStorage.setItem(LSP, b.dataset.of); } catch(_){} planoRender(); pushSoon(); });
-$('dProva').onchange = () => { try { $('dProva').value ? localStorage.setItem(LSP, $('dProva').value) : localStorage.removeItem(LSP); } catch(e){} planoRender(); pushSoon(); };
+$('dOf').addEventListener('click', e => { const b = e.target.closest('[data-of]'); if (!b) return; try { prvSet(b.dataset.of); } catch(_){} planoRender(); pushSoon(); });
+$('dProva').onchange = () => { try { prvSet($('dProva').value); } catch(e){} planoRender(); pushSoon(); };
 // ---------- backup (v2.33) ----------
 function bkSay(s){ $('bkMsg').textContent = s; $('cfBkMsg').textContent = s; }
-function bkData(){ let p = ''; try { p = localStorage.getItem(LSP) || ''; } catch(e){} return {app: 'simulador-cnai', tipo: 'backup', v: 1, versao: VERSAO, at: new Date().toISOString(), hist: S.hist || [], del: S.del || [], disc: DS, marc: MK, cart: CS, prova: p, meta: metaVal(), nota: NT}; }
+function prvT(){ try { return +localStorage.getItem(LSP + '_t') || 0; } catch(e){ return 0; } } function prvSet(v, t){ try { v ? localStorage.setItem(LSP, v) : localStorage.removeItem(LSP); localStorage.setItem(LSP + '_t', t || Date.now()); } catch(e){} } function bkData(){ let p = ''; try { p = localStorage.getItem(LSP) || ''; } catch(e){} return {app: 'simulador-cnai', tipo: 'backup', v: 1, versao: VERSAO, at: new Date().toISOString(), hist: S.hist || [], del: S.del || [], disc: DS, marc: MK, cart: CS, prova: p, provaT: prvT(), meta: metaVal(), nota: NT}; }
 $('bkExp').onclick = async () => {
   let dl = null; try { if (window.claude && window.claude.use) dl = await window.claude.use('downloads'); } catch(e) {}
-  if (!dl) dl = {save: async ({filename, data}) => { const u = URL.createObjectURL(data), a = document.createElement('a'); a.href = u; a.download = filename; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 4000); }};
+  if (!dl && window.claude) { bkSay('Este acesso não permite salvar arquivos. Abra o link no navegador ou no computador para baixar o backup.'); return; } if (!dl) dl = {save: async ({filename, data}) => { const u = URL.createObjectURL(data), a = document.createElement('a'); a.href = u; a.download = filename; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 4000); }};
   const hoje = new Date().toLocaleDateString('pt-BR').replace(/\//g, '-');
   try { await dl.save({filename: 'Backup simulador ' + hoje + '.json', data: new Blob([JSON.stringify(bkData())], {type: 'application/json'})}); bkSay('Backup gerado. Guarde o arquivo para restaurar em outro aparelho ou navegador.'); }
   catch(e) { bkSay('Não foi possível gerar o arquivo agora.'); }
@@ -445,7 +445,7 @@ $('bkFile').onchange = async e => {
   if (!d || d.app !== 'simulador-cnai' || !Array.isArray(d.hist)) { ask('Este arquivo não é um backup do simulador.', null, true); return; }
   const ids = new Set((S.hist || []).map(h => h.id)), novos = d.hist.filter(h => h && h.id && !ids.has(h.id)).length;
   ask(`Restaurar o backup de ${d.at ? new Date(d.at).toLocaleDateString('pt-BR') : 'data desconhecida'}? Ele traz ${d.hist.length} simulado(s), ${novos} novo(s) para este aparelho. Nada do que já está aqui é apagado.`, () => {
-    mergeIn({hist: d.hist, del: d.del || [], disc: d.disc || {}, marc: d.marc || {}, prova: d.prova || '', nota: d.nota || {}});
+    const dd = new Set(d.del || []), dx = new Set([...(S.del || []), ...dd]), hs = d.hist.filter(h => h && h.id && !dd.has(h.id)).map(h => { let id = String(h.id); while (dx.has(id)) id += '-r'; return Object.assign({}, h, {id, t: tsH(h)}); }); mergeIn({hist: hs, del: [], disc: d.disc || {}, marc: d.marc || {}, prova: d.prova || '', provaT: d.provaT || 0, nota: d.nota || {}});
     Object.entries(d.cart || {}).forEach(([k, v]) => { if (v && (!CS[k] || (v.t || 0) > (CS[k].t || 0))) CS[k] = v; }); cSave();
     try { if (d.meta && !localStorage.getItem(LSMETA)) localStorage.setItem(LSMETA, d.meta); } catch(e){}
     pushSoon(); prog(); bkSay(`Backup restaurado: ${novos} simulado(s) novo(s) juntado(s) ao histórico.`);
@@ -483,7 +483,7 @@ function letraSet(l){ const d = document.documentElement; if (l) d.dataset.letra
 function cfgRender(){ temaTxt(); vozRender(); const mt = String(metaVal()); document.querySelectorAll('#cfMeta button').forEach(b => b.classList.toggle('on', b.dataset.m === mt)); const l = document.documentElement.dataset.letra || ''; document.querySelectorAll('#cfLetra button').forEach(b => b.classList.toggle('on', b.dataset.l === l)); let v = ''; try { v = localStorage.getItem(LSP) || ''; } catch(e){} $('cfProva').value = v; }
 $('cfTema').onchange = () => temaSet($('cfTema').checked ? 'escuro' : 'claro');
 $('cfLetra').addEventListener('click', e => { const b = e.target.closest('[data-l]'); if (b) letraSet(b.dataset.l); });
-$('cfProva').onchange = () => { try { $('cfProva').value ? localStorage.setItem(LSP, $('cfProva').value) : localStorage.removeItem(LSP); } catch(e){} planoRender(); pushSoon(); };
+$('cfProva').onchange = () => { try { prvSet($('cfProva').value); } catch(e){} planoRender(); pushSoon(); };
 $('cfBkExp').onclick = () => $('bkExp').click();
 $('cfBkImp').onclick = () => $('bkFile').click();
 $('cfDel').onclick = () => $('pDel').click();
@@ -530,7 +530,7 @@ $('gBusca').oninput = gloRender; $('gGr').onchange = gloRender;
 // ---------- anotações pessoais (v2.39) ----------
 function ntSave(){ try { localStorage.setItem(LSN, JSON.stringify(NT)); } catch(e){} pushSoon(); }
 function ntSum(){ $('qNotaSum').textContent = $('qNota').value.trim() ? '📝 Minha anotação (salva)' : '📝 Minha anotação'; }
-function ntBox(k){ const n = (NT[k] && NT[k].x) || ''; if ($('qNota').dataset.k !== k) { $('qNota').value = n; $('qNota').dataset.k = k; $('qNotaBox').open = !!n.trim(); } ntSum(); }
+function ntBox(k){ const n = (NT[k] && NT[k].x) || ''; const el = $('qNota'), mudou = el.dataset.k !== k; if (mudou || el.value !== n) { el.value = n; el.dataset.k = k; if (mudou) $('qNotaBox').open = !!n.trim(); } ntSum(); }
 $('qNota').addEventListener('input', () => { const k = $('qNota').dataset.k; if (!k) return; NT[k] = {x: $('qNota').value, t: Date.now()}; clearTimeout(NTT); NTT = setTimeout(() => { ntSave(); ntSum(); }, 500); });
 function ntRender(){
   const L = Object.entries(NT).filter(([k, v]) => v && v.x && v.x.trim() && BANK[k]).sort((a, b) => b[1].t - a[1].t);
@@ -600,16 +600,16 @@ function plRender(){
   itens.sort((a, b) => b.pr - a.pr);
   const sem = Array.from({length: Wst}, () => []); itens.forEach((it, i) => sem[i % Wst].push(it));
   const fd = d => d.toLocaleDateString('pt-BR', {day: '2-digit', month: '2-digit'}), nm = {SUF: 'Suficiência'}, on = o => nm[o] || o;
-  let html = `<p class="note">${dias} dia(s) até a prova: ${W} semana(s)${W > 1 ? ', a última para revisão' : ''}. Toque em um tema para treinar até 20 questões dele.</p>`;
+  let html = `<p class="note">${dias} dia(s) até a prova: ${dias > 182 ? 'plano das próximas 25 semanas e da semana final de revisão' : W + ' semana(s)' + (W > 1 ? ', a última para revisão' : '')}. Toque em um tema para treinar até 20 questões dele.</p>`;
   sem.forEach((L, i) => { const ini = new Date(hoje.getTime() + i * 7 * 864e5), fim = new Date(Math.min(ini.getTime() + 6 * 864e5, dP.getTime()));
     html += `<div class="plw"><b>Semana ${i + 1}</b> <span class="note">${fd(ini)} a ${fd(fim)}</span>` + (L.length ? `<div>${L.map(it => `<button class="pltag" data-pt="${esc(it.o + '|' + it.tg)}">${esc(on(it.o))} · ${esc(it.tg)} <small>${it.n} q.${it.pc !== null ? ' · você ' + Math.round(it.pc * 100) + '%' : ''}</small></button>`).join('')}</div>` : '')
       + `<div class="note">${semTema.length ? 'Um simulado de 20 questões de ' + semTema.map(on).join(', ') + ' (a maior parte do banco dessa prova ainda não tem tema classificado) · ' : ''}revisões do dia e um simulado inteligente.</div></div>`; });
-  if (W > 1) html += `<div class="plw"><b>Semana ${W} · revisão</b> <span class="note">${fd(new Date(hoje.getTime() + Wst * 7 * 864e5))} a ${fd(dP)}</span><div class="note">Uma prova completa (4 h) de ${orgs.map(on).join(', ')}, o caderno de erros e as questões marcadas. Na véspera, só revisão leve.</div></div>`;
+  if (W > 1) html += `<div class="plw"><b>${dias > 182 ? 'Semana final' : 'Semana ' + W} · revisão</b> <span class="note">${fd(new Date(Math.max(hoje.getTime() + Wst * 7 * 864e5, dias > 182 ? dP.getTime() - 7 * 864e5 : 0)))} a ${fd(dP)}</span><div class="note">Uma prova completa (4 h) de ${orgs.map(on).join(', ')}, o caderno de erros e as questões marcadas. Na véspera, só revisão leve.</div></div>`;
   $('plOut').innerHTML = html;
 }
-$('plData').onchange = () => { try { $('plData').value ? localStorage.setItem(LSP, $('plData').value) : localStorage.removeItem(LSP); } catch(e){} plRender(); planoRender(); pushSoon(); };
+$('plData').onchange = () => { try { prvSet($('plData').value); } catch(e){} plRender(); planoRender(); pushSoon(); };
 $('plOrgs').addEventListener('change', () => { const a = [...document.querySelectorAll('#plOrgs input:checked')].map(x => x.value); try { a.length ? localStorage.setItem(LSPL, JSON.stringify(a)) : localStorage.removeItem(LSPL); } catch(e){} plRender(); });
-$('plOut').addEventListener('click', e => { const b = e.target.closest('[data-pt]'); if (!b) return; const [o, tg] = b.dataset.pt.split('|'); const ids = DATA.bank.filter(q => q.origem === 'oficial' && q.orgao === o && !isAnul(q) && (q.tags || []).includes(tg)).map(q => q.key).sort(() => Math.random() - .5).slice(0, 20); if (ids.length) errStart(ids); });
+$('plOut').addEventListener('click', e => { const b = e.target.closest('[data-pt]'); if (!b) return; const [o, tg] = b.dataset.pt.split('|'); const ids = emb(DATA.bank.filter(q => q.origem === 'oficial' && q.orgao === o && !isAnul(q) && (q.tags || []).includes(tg)).map(q => q.key)).slice(0, 20); if (ids.length) errStart(ids); });
 // ---------- questão do dia (v2.36) ----------
 function qDia(){
   const pool = DATA.bank.filter(q => q.origem === 'oficial' && !isAnul(q) && q.comentario && !hasRev(q));
@@ -626,7 +626,7 @@ $('qdTxt').addEventListener('click', e => { const b = e.target.closest('[data-qd
 // ---------- simulado inteligente (v2.36) ----------
 function smMontar(n){
   n = n || 20; const out = [], add = k => { if (out.length < n && !out.includes(k) && BANK[k] && !isAnul(BANK[k])) { out.push(k); return true; } return false; };
-  const sh = a => a.sort(() => Math.random() - .5);
+  const sh = a => emb(a);
   let nRev = 0; errDue().forEach(([k]) => { if (nRev < 8 && add(k)) nRev++; });
   const tem = {}, vist = new Set(), orgs = new Set();
   ((S && S.hist) || []).forEach(h => { Object.keys(h.por || {}).forEach(o => orgs.add(o)); [['err', 0], ['ok', 1]].forEach(([fl, v]) => (h[fl] || []).forEach(k => { vist.add(k); const b = BANK[k]; if (!b) return; (b.tags || []).forEach(tg => { if (!tg) return; const x = tem[tg] = tem[tg] || [0, 0]; x[0] += v; x[1]++; }); })); });
@@ -643,7 +643,7 @@ function smRender(){
   const m = smMontar();
   $('smNote').innerHTML = `Hoje: <b>${m.nRev}</b> revisão(ões) do dia` + (m.fracos.length ? `, questões dos temas mais fracos (<b>${m.fracos.map(esc).join(', ')}</b>)` : '') + ` e questões novas${m.orgs.length ? ' de ' + m.orgs.map(esc).join(', ') : ''}.`;
 }
-$('smGo').onclick = () => { const m = smMontar(); if (!m.ids.length) return; const run = () => errStart(m.ids); if (S && S.ids && !S.done && Object.keys(S.resp || {}).length) ask('Descartar o simulado em andamento?', run); else run(); };
+$('smGo').onclick = () => { const m = smMontar(); if (!m.ids.length) return; const run = () => errStart(m.ids, true); if (S && S.ids && !S.done && Object.keys(S.resp || {}).length) ask('Descartar o simulado em andamento?', run); else run(); };
 // ---------- raio-x da prova (v2.36) ----------
 function rxRender(){
   const o = $('rxOrg').value, nEd = +$('rxEd').value;
@@ -653,35 +653,35 @@ function rxRender(){
   const me = {}; ((S && S.hist) || []).forEach(h => [['err', 0], ['ok', 1]].forEach(([fl, v]) => (h[fl] || []).forEach(k => { const b = BANK[k]; if (!b || b.orgao !== o) return; (b.tags || []).forEach(tg => { const x = me[tg] = me[tg] || [0, 0]; x[0] += v; x[1]++; }); })));
   const tm = {}; qs.forEach(q => (q.tags || []).forEach(tg => { if (!tg) return; const x = tm[tg] = tm[tg] || {n: 0, ed: new Set(), ks: []}; x.n++; x.ed.add(q.num); x.ks.push(q.key); }));
   const L = Object.entries(tm).sort((a, b) => b[1].n - a[1].n), mx = L.length ? L[0][1].n : 1;
-  $('rxCnt').textContent = `${qs.length} questões oficiais de ${usar.length} edição(ões): ${usar.join(', ')}.`;
+  const edTxt = n => +n > 1000 ? String(n).slice(0, 4) + '/' + String(n).slice(4) : String(n);  $('rxCnt').textContent = `${qs.length} questões oficiais de ${usar.length} edição(ões): ${usar.map(edTxt).join(', ')}.`;
   $('rxList').innerHTML = L.map(([tg, x]) => { const m = me[tg], ed = [...x.ed].sort((a, b) => parseFloat(a) - parseFloat(b));
-    return `<tr><td>${esc(tg)}${TEMA_DESC[tg] ? `<br><span class="note">${esc(TEMA_DESC[tg])}</span>` : ''}</td><td class="n">${x.n}</td><td><div class="bar" style="margin:0"><div class="tr" style="margin:0"><div class="fl" style="width:${Math.round(100 * x.n / mx)}%"></div></div></div><span class="note">${Math.round(100 * x.n / qs.length)}% das questões</span></td><td class="note">${esc(ed.join(', '))}</td><td class="n">${m && m[1] >= 3 ? Math.round(100 * m[0] / m[1]) + '%' : '–'}</td><td><button class="lnk" data-rx="${esc(tg)}">treinar</button></td></tr>`; }).join('') || '<tr><td colspan="6" class="note">Sem questões para esta seleção.</td></tr>';
+    return `<tr><td>${esc(tg)}${TEMA_DESC[tg] ? `<br><span class="note">${esc(TEMA_DESC[tg])}</span>` : ''}</td><td class="n">${x.n}</td><td><div class="bar" style="margin:0"><div class="tr" style="margin:0"><div class="fl" style="width:${Math.round(100 * x.n / mx)}%"></div></div></div><span class="note">${Math.round(100 * x.n / qs.length)}% das questões</span></td><td class="note">${esc(ed.map(edTxt).join(', '))}</td><td class="n">${m && m[1] >= 3 ? Math.round(100 * m[0] / m[1]) + '%' : '–'}</td><td><button class="lnk" data-rx="${esc(tg)}">treinar</button></td></tr>`; }).join('') || '<tr><td colspan="6" class="note">Sem questões para esta seleção.</td></tr>';
 }
 $('rxOrg').onchange = rxRender; $('rxEd').onchange = rxRender;
-$('rxList').addEventListener('click', e => { const b = e.target.closest('[data-rx]'); if (!b) return; const o = $('rxOrg').value, ids = DATA.bank.filter(q => q.origem === 'oficial' && q.orgao === o && !isAnul(q) && q.tags.includes(b.dataset.rx)).map(q => q.key).sort(() => Math.random() - .5).slice(0, 20); if (ids.length) errStart(ids); });
+$('rxList').addEventListener('click', e => { const b = e.target.closest('[data-rx]'); if (!b) return; const o = $('rxOrg').value, ids = emb(DATA.bank.filter(q => q.origem === 'oficial' && q.orgao === o && !isAnul(q) && q.tags.includes(b.dataset.rx)).map(q => q.key)).slice(0, 20); if (ids.length) errStart(ids); });
 // ---------- ouvir a questão (v2.36) ----------
 const TTS = 'speechSynthesis' in window && typeof SpeechSynthesisUtterance !== 'undefined';
 
 let OUVI = 0, OUVN = 0;  // (v2.96) parte em leitura, para retomar ao trocar a velocidade
-function ouvirParar(){ OUV = null; if (TTS) speechSynthesis.cancel(); $('qOuvir').innerHTML = '🔊<span class="tl"> Ouvir</span>'; }
+function ouvirParar(){ OUV = null; OUVN++; if (TTS) speechSynthesis.cancel(); $('qOuvir').innerHTML = '🔊<span class="tl"> Ouvir</span>'; }
 function ouvir(desde){
   if (!TTS) { ask('Este navegador não oferece leitura em voz alta. Isso acontece quando o site é aberto de dentro de outro aplicativo, como WhatsApp ou Instagram. Abra o site direto no Chrome (Android) ou no Safari (iPhone) para ouvir as questões.', null, true); return; }
   if (OUV && desde == null) { ouvirParar(); return; }
   const k = S.ids[S.i], q = BANK[k];
   let txt = q.enunciado.replace(/\|/g, ', ') + '\n' + Object.entries(q.alternativas).map(([l, a]) => `Alternativa ${l}. ${a}`).join('\n');
   if (S.checked[k] || S.done) txt += `\nGabarito: alternativa ${q.gabarito}.\n` + (q.comentario || '');
-  const partes = txt.replace(/•/g, '').split(/(?<=[.;:!?])\s+|\n+/).reduce((a, s) => { s = s.trim(); if (!s) return a; if (a.length && (a[a.length - 1] + ' ' + s).length < 220) a[a.length - 1] += ' ' + s; else a.push(s); return a; }, []);
+  const partes = txt.replace(/•/g, '').replace(/([.;:!?])\s+/g, '$1\n').split(/\n+/).reduce((a, s) => { s = s.trim(); if (!s) return a; if (a.length && (a[a.length - 1] + ' ' + s).length < 220) a[a.length - 1] += ' ' + s; else a.push(s); return a; }, []);
   const cf = vozCfg(), voz = vozEscolhida();
   speechSynthesis.cancel(); OUV = k; OUVI = desde || 0; const n = ++OUVN; $('qOuvir').innerHTML = '⏹<span class="tl"> Parar</span>';
   partes.forEach((p, i) => { if (i < OUVI) return; const u = new SpeechSynthesisUtterance(p); u.onstart = () => { if (OUVN === n) OUVI = i; }; u.lang = voz ? voz.lang : 'pt-BR'; if (voz) u.voice = voz; u.rate = cf.r; u.pitch = cf.p; if (i === partes.length - 1) u.onend = () => { if (OUVN === n) ouvirParar(); }; u.onerror = () => { if (OUVN === n) ouvirParar(); }; speechSynthesis.speak(u); });
 }
 $('qOuvir').onclick = () => ouvir();
 // (v2.96) botão de velocidade ao lado do Ouvir: 1x → 1,25x → 1,5x → 2x; durante a leitura, continua do trecho atual
-const VELS = [1, 1.25, 1.5, 2], velTxt = r => String(r).replace('.', ',') + 'x';
+const LSV = 'simEQT_voz'; const VELS = [1, 1.25, 1.5, 2], velTxt = r => String(r).replace('.', ',') + 'x';
 $('qVel').onclick = () => { const c = vozCfg(), i = VELS.indexOf(c.r); c.r = VELS[(i + 1) % VELS.length]; vozSalvar(c); if (OUV) { const d = OUVI; speechSynthesis.cancel(); ouvir(d); } };
 $('qVel').textContent = velTxt(vozCfg().r); $('qVel').classList.toggle('hidden', !TTS);
 // ---------- voz, velocidade e tom (v2.37) ----------
-const LSV = 'simEQT_voz';
+// (LSV declarada na linha 1357)
 function vozCfg(){ let c = {}; try { c = JSON.parse(localStorage.getItem(LSV)) || {}; } catch(e){} return {v: c.v || '', r: +c.r || 1, p: +c.p || 1}; }
 function vozSalvar(c){ try { localStorage.setItem(LSV, JSON.stringify(c)); } catch(e){} vozRender(); }
 function vozesPt(){ if (!TTS) return []; return speechSynthesis.getVoices().filter(v => /^pt/i.test(v.lang)).sort((a, b) => (/BR/i.test(b.lang) - /BR/i.test(a.lang)) || a.name.localeCompare(b.name)); }
@@ -695,11 +695,11 @@ function vozRender(){
   document.querySelectorAll('#cfVel button').forEach(b => b.classList.toggle('on', +b.dataset.r === c.r));
   document.querySelectorAll('#cfTom button').forEach(b => b.classList.toggle('on', +b.dataset.p === c.p));
 }
-if (TTS) speechSynthesis.addEventListener('voiceschanged', vozRender);
+if (TTS && speechSynthesis.addEventListener) speechSynthesis.addEventListener('voiceschanged', vozRender);
 $('cfVoz').onchange = () => { const c = vozCfg(); c.v = $('cfVoz').value; vozSalvar(c); };
 $('cfVel').addEventListener('click', e => { const b = e.target.closest('[data-r]'); if (!b) return; const c = vozCfg(); c.r = +b.dataset.r; vozSalvar(c); });
 $('cfTom').addEventListener('click', e => { const b = e.target.closest('[data-p]'); if (!b) return; const c = vozCfg(); c.p = +b.dataset.p; vozSalvar(c); });
-$('cfTeste').onclick = () => { if (!TTS) return; speechSynthesis.cancel(); const c = vozCfg(), v = vozEscolhida(), u = new SpeechSynthesisUtterance('Olá! Esta é a voz que vai ler as questões do simulador.'); u.lang = v ? v.lang : 'pt-BR'; if (v) u.voice = v; u.rate = c.r; u.pitch = c.p; speechSynthesis.speak(u); };
+$('cfTeste').onclick = () => { if (!TTS) return; ouvirParar(); const c = vozCfg(), v = vozEscolhida(), u = new SpeechSynthesisUtterance('Olá! Esta é a voz que vai ler as questões do simulador.'); u.lang = v ? v.lang : 'pt-BR'; if (v) u.voice = v; u.rate = c.r; u.pitch = c.p; speechSynthesis.speak(u); };
 // ---------- compartilhar resultado (v2.36) ----------
 $('bShare').onclick = async () => {
   if (!RES) return;
@@ -751,7 +751,7 @@ discList();
 const gNorm = s => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
 const NTAGS = (() => { const c = {}; DATA.bank.forEach(q => { if (q.origem === 'oficial') (q.tags || []).forEach(tg => { if (tg) c[tg] = 1; }); });
   return Object.keys(c).map(tag => { const n = gNorm(tag); let re = null;
-    if (/^nbc pg/.test(n)) re = /nbc pg 0?(?:1|100|200|300)\b/;
+    if (/^nbc pg 12/.test(n)) re = /nbc pg 12\b/; else if (/^nbc pg/.test(n)) re = /nbc pg 0?(?:1|100|200|300)\b/;
     else if (/^oficio-circular cvm/.test(n)) re = /oficio-circular cvm/;
     else { const m = n.match(/^(.*?)\s*(\d[\d.]*)(?:\/\d+)?$/); if (m) { let p = m[1].trim(); const num = m[2].replace(/\./g, '').replace(/^0+(?=\d)/, '');
       p = ({'dl': '(?:decreto-lei|dl)', 'res. cvm': 'resolucao cvm', 'res. cnsp': 'resolucao cnsp', 'lc': '(?:lc|lei complementar)'})[p] || p.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
@@ -759,13 +759,13 @@ const NTAGS = (() => { const c = {}; DATA.bank.forEach(q => { if (q.origem === '
     return re ? {tag, re} : null; }).filter(Boolean); })();
 const nmIds = tg => DATA.bank.filter(q => q.origem === 'oficial' && !isAnul(q) && (q.tags || []).some(x => tg.includes(x))).map(q => q.key);
 function nmBtn(norma){ const s = gNorm(String(norma).replace(/<[^>]+>/g, ' ').replace(/\([^)]*\)/g, ' ')).replace(/\s+/g, ' '), tg = NTAGS.filter(x => x.re.test(s)).map(x => x.tag); if (!tg.length) return ''; const n = nmIds(tg).length; return n ? `<button class="lnk" data-nt="${esc(tg.join('|'))}">treinar (${n})</button>` : ''; }
-$('vBody').addEventListener('click', e => { const b = e.target.closest('[data-nt]'); if (!b) return; const ids = nmIds(b.dataset.nt.split('|')).sort(() => Math.random() - .5).slice(0, 20); if (ids.length) errStart(ids); });
+$('vBody').addEventListener('click', e => { const b = e.target.closest('[data-nt]'); if (!b) return; const ids = emb(nmIds(b.dataset.nt.split('|'))).slice(0, 20); if (ids.length) errStart(ids); });
 // ---------- aba vigência ----------
 const ST = {vigente: 'Vigente', revogada: 'Revogada', muda: 'Muda em 2027', desatualizada: 'Desatualizada', conferir: 'A conferir'};
 $('vGer').textContent = DATA.gerado;
 function vig(){
-  const p = $('vProva').value, s = $('vSt').value, b = $('vBusca').value.toLowerCase();
-  const rows = DATA.quadro.filter(r => (!p || r.prova === p) && (!s || r.classe === s) && (!b || (r.norma + ' ' + r.objeto + ' ' + r.obs).toLowerCase().includes(b)));
+  const p = $('vProva').value, s = $('vSt').value, b = gNorm($('vBusca').value.trim());
+  const rows = DATA.quadro.filter(r => (!p || r.prova === p) && (!s || r.classe === s) && (!b || gNorm(r.norma + ' ' + r.objeto + ' ' + r.obs).includes(b)));
   $('vCount').textContent = rows.length + ' normas';
   $('vBody').innerHTML = rows.map(r => `<tr><td>${r.prova}</td><td>${r.norma}</td><td>${r.objeto}</td><td><span class="st ${r.classe}">${ST[r.classe]}</span><div class="note" style="margin-top:4px">${r.status}</div></td><td>${r.obs}</td><td>${r.fonte}</td><td>${r.conf}</td><td>${nmBtn(r.norma)}</td></tr>`).join('');
 }
@@ -815,7 +815,7 @@ function autoAlt(q, L){
   a = seq(A[L], /^(?:\d|[IVX]+)(?:[–—-](?:\d|[IVX]+))+$/); c = seq(A[g], /^(?:\d|[IVX]+)(?:[–—-](?:\d|[IVX]+))+$/);
   if (a && c && a.length === c.length) { const e = c.map((x, i) => x !== a[i] ? `o ${i + 1}º${i === c.findIndex((y, j) => y !== a[j]) ? ' parêntese' : ''} (é ${x}, e não ${a[i]})` : '').filter(Boolean);
     return `Erra ${lst(e)}. Sequência correta: ${c.join(' – ')}.`; }
-  const rs = s => /^\s*(?:[Aa]penas |[Ss]omente )?(?:[IVX]+|\d)(?:\s*(?:,|e)\s*(?:[IVX]+|\d))*(?:,?\s*(?:apenas|somente))?\.?\s*$/.test(String(s)) ? String(s).match(/\b(?:[IVX]+|\d)\b/g) : null;
+  const rs = s => !/^\s*\d\.?\s*$/.test(String(s)) && /^\s*(?:[Aa]penas |[Ss]omente )?(?:[IVX]+|\d)(?:\s*(?:,|e)\s*(?:[IVX]+|\d))*(?:,?\s*(?:apenas|somente))?\.?\s*$/.test(String(s)) ? String(s).match(/\b(?:[IVX]+|\d)\b/g) : null;
   a = rs(A[L]); c = rs(A[g]);
   if (a && c) { const sob = a.filter(x => !c.includes(x)), fal = c.filter(x => !a.includes(x)), p = [];
     if (sob.length) p.push(`inclui ${sob.length > 1 ? 'os itens' : 'o item'} ${lst(sob)}, que não ${sob.length > 1 ? 'fazem' : 'faz'} parte da resposta`);
@@ -823,9 +823,9 @@ function autoAlt(q, L){
     if (p.length) { const s = p.join(', e '); return s.charAt(0).toUpperCase() + s.slice(1) + `. Resposta correta: ${A[g].replace(/\.$/, '')}.`; } }
   return '';
 }
-const VERSAO = '3.0';
+const VERSAO = '3.1';
 const VIEWS = {inicio: 'tabHome', simulado: 'tabSim', discursivas: 'tabDisc', progresso: 'tabHist', historico: 'tabHist', vigencia: 'tabVig', sobre: 'tabSobre', erros: 'tabErr', novidades: 'tabNov', marcadas: 'tabMarc', busca: 'tabBus', estudar: 'tabEst', cartoes: 'tabCart', config: 'tabConf', glossario: 'tabGlo', raiox: 'tabRx', contato: 'tabCont', privacidade: 'tabPriv'};
-function go(v, push){
+function go(v, push){ if (OUV && v !== 'simulado') ouvirParar();
   if (!VIEWS[v]) v = 'inicio';
   if ($('snav').classList.contains('aberto')) menuMais(false);
   if (v === 'historico') v = 'progresso';
@@ -865,7 +865,7 @@ function errList(){
   $('eList').innerHTML = L.length ? L.map(([k, x]) => `<tr><td>${esc(BANK[k].rotulo)}</td><td>${esc(BANK[k].orgao)}</td><td class="n">${x.n}</td><td>${esc(x.d || '')}</td><td>${x.st}/3 · ${x.due <= Date.now() ? '<b>hoje</b>' : 'em ' + new Date(x.due).toLocaleDateString('pt-BR')}</td><td><button class="lnk" data-erk="${esc(k)}">refazer</button></td></tr>`).join('')
     : '<tr><td colspan="6" class="note">Nenhuma questão no caderno. Os erros dos próximos simulados que contam no histórico aparecem aqui (simulados feitos antes da versão 2.26 não guardavam as questões).</td></tr>';
 }
-function errStart(ids){ document.querySelector('input[name=modo][value=treino]').checked = true; start(ids); go('simulado'); }
+function errStart(ids, ok){ if (ok !== true && S && S.ids && !S.done && Object.keys(S.resp || {}).length) { ask('Descartar o simulado em andamento?', () => errStart(ids, true)); return; } document.querySelector('input[name=modo][value=treino]').checked = true; start(ids); go('simulado'); }
 $('eOrg').onchange = errList;
 $('eHoje').onclick = () => { const o = $('eOrg').value, ids = errDue().filter(([k]) => !o || BANK[k].orgao === o).map(([k]) => k); if (ids.length) errStart(ids); };
 $('eGo').onclick = () => { const o = $('eOrg').value, ids = errData().filter(([k]) => !o || BANK[k].orgao === o).map(([k]) => k); if (ids.length) errStart(ids); };
@@ -878,8 +878,8 @@ function vespera(o){
   let temas = Object.entries(me).filter(([, x]) => x[1] >= 3).sort((a, b) => a[1][0] / a[1][1] - b[1][0] / b[1][1]).slice(0, 3).map(([tg, x]) => [tg, Math.round(100 * x[0] / x[1]) + '% de acerto']);
   if (!temas.length) { const c = {}; pool.forEach(q => (q.tags || []).forEach(tg => { if (tg) c[tg] = (c[tg] || 0) + 1; })); temas = Object.entries(c).sort((a, b) => b[1] - a[1]).slice(0, 3).map(([tg, n]) => [tg, n + ' questões no banco']); }
   const ids = [...err];
-  temas.forEach(([tg]) => { const cand = pool.filter(q => q.tags.includes(tg) && !ids.includes(q.key)).sort(() => Math.random() - .5).sort((a, b) => visto.has(a.key) - visto.has(b.key)); ids.push(...cand.slice(0, 5).map(q => q.key)); });
-  return {ids: ids.slice(0, 30).sort(() => Math.random() - .5), nErr: err.length, temas};
+  temas.forEach(([tg]) => { const cand = emb(pool.filter(q => q.tags.includes(tg) && !ids.includes(q.key))).sort((a, b) => visto.has(a.key) - visto.has(b.key)); ids.push(...cand.slice(0, 5).map(q => q.key)); });
+  return {ids: emb(ids.slice(0, 30)), nErr: err.length, temas};
 }
 $('eVesp').onclick = () => { const v = vespera($('eOrg').value);
   if (!v.ids.length) { ask('Ainda não há questões para a revisão de véspera com esse filtro.', null, true); return; }
@@ -899,7 +899,7 @@ function pcEds(){
 function pcIds(){
   const o = $('pcOrg').value, ed = +$('pcEd').value, base = DATA.bank.filter(q => q.origem === 'oficial' && q.orgao === o);
   if (ed) return base.filter(q => q.num === ed).map(q => q.key);
-  const p = base.filter(q => !isAnul(q)).map(q => q.key); p.sort(() => Math.random() - .5); return p.slice(0, PC_N[o]);
+  const p = base.filter(q => !isAnul(q)).map(q => q.key); emb(p); return p.slice(0, PC_N[o]);
 }
 function pcNote(){ pcNote0(); $('pcNote').textContent += ` Durante a prova, o painel mostra se você está adiantado ou atrasado no ritmo sugerido (${$('pcOrg').value === 'SUF' ? '4 h divididas pelas questões' : '2 h 30 para as objetivas, sobrando 1 h 30 para as 2 discursivas'}).`; }
 function pcNote0(){ const o = $('pcOrg').value, n = $('pcEd').value ? pcIds().length : PC_N[o]; $('pcNote').textContent = `${n} questões em modo prova (correção só no final), com cronômetro regressivo de 4 h: ao zerar, a prova é finalizada. ${o === 'SUF' ? '' : 'Na prova real, as 4 h incluem as discursivas, que você treina na aba Discursivas. '}Uma edição específica traz as questões na ordem da prova (sem as que ficaram fora do banco).`; }
@@ -1104,22 +1104,22 @@ $('bXls').onclick = async () => {
 const SYNC = {ref: null, busy: false, again: false, t: null};
 const SMSG = {ok: 'Sincronizado com a sua conta: o histórico aparece em qualquer aparelho em que você abrir este link.', local: 'Salvo só neste aparelho: neste acesso não há conexão com a sua conta.', erro: 'Não foi possível gravar na sua conta agora; o histórico continua salvo neste aparelho.', cheio: 'O espaço da sua conta neste link está cheio; o histórico continua salvo neste aparelho.', lento: 'Ainda conectando à sua conta; por enquanto vale o que está salvo neste aparelho.', aberto: 'Salvo neste navegador: o histórico fica só neste aparelho.'};
 function syncMsg(k){ document.querySelectorAll('.syncst').forEach(e => e.textContent = SMSG[k]); }
-const syncBody = () => { let p = ''; try { p = localStorage.getItem(LSP) || ''; } catch(e){} return {hist: S.hist || [], del: S.del || [], disc: DS, marc: MK, cart: CS, prova: p, nota: NT}; };
+const syncBody = () => { let p = ''; try { p = localStorage.getItem(LSP) || ''; } catch(e){} return {hist: S.hist || [], del: S.del || [], disc: DS, marc: MK, cart: CS, prova: p, provaT: prvT(), nota: NT}; };
 const tsH = h => h.t || (/^sim-\d+$/.test(h.id || '') ? +h.id.slice(4) : 0);
 function mergeIn(r){
-  if (!r) return;
-  const del = [...new Set([...(S.del || []), ...(r.del || [])])], ds = new Set(del), m = new Map();
+  if (!r) return; r = JSON.parse(JSON.stringify(r));
+  (r.hist || []).forEach(h => { if (!h) return; ['ac', 'tot', 'pct'].forEach(c => h[c] = +h[c] || 0); ['por', 'tem'].forEach(c => Object.entries(h[c] || {}).forEach(([k, v]) => h[c][k] = [+(v || [])[0] || 0, +(v || [])[1] || 0])); });  const del = [...new Set([...(S.del || []), ...(r.del || [])])], ds = new Set(del), m = new Map();
   [...(r.hist || []), ...(S.hist || [])].forEach(h => { if (h && h.id && !ds.has(h.id)) m.set(h.id, h); });
   S.hist = [...m.values()].sort((a, b) => tsH(a) - tsH(b)); S.del = del;
   Object.entries(r.disc || {}).forEach(([k, v]) => { if (v && (!DS[k] || (v.at || 0) > (DS[k].at || 0))) DS[k] = v; });
   Object.entries(r.marc || {}).forEach(([k, v]) => { if (v && (!MK[k] || (v.t || 0) > (MK[k].t || 0))) MK[k] = v; }); try { localStorage.setItem(LSM, JSON.stringify(MK)); } catch(e){}
   Object.entries(r.cart || {}).forEach(([k, v]) => { if (v && (!CS[k] || (v.t || 0) > (CS[k].t || 0))) CS[k] = v; });
   Object.entries(r.nota || {}).forEach(([k, v]) => { if (v && (!NT[k] || (v.t || 0) > (NT[k].t || 0))) NT[k] = v; }); try { localStorage.setItem(LSN, JSON.stringify(NT)); } catch(e){}
-  try { if (r.prova && !localStorage.getItem(LSP)) localStorage.setItem(LSP, r.prova); localStorage.setItem(LSC, JSON.stringify(CS)); } catch(e){}
+  try { if ((r.provaT || 0) > prvT()) prvSet(r.prova || '', r.provaT); else if (r.prova && !localStorage.getItem(LSP) && !prvT()) localStorage.setItem(LSP, r.prova); localStorage.setItem(LSC, JSON.stringify(CS)); } catch(e){}
   try { localStorage.setItem(LS, JSON.stringify(S)); localStorage.setItem(LSD, JSON.stringify(DS)); } catch(e){}
-  kpis(); discList(); if (!$('tabHome').classList.contains('hidden')) { home(); planoRender(); qDiaRender(); smRender(); }
-}
-async function push(){
+  if ($('qNota').dataset.k) ntBox($('qNota').dataset.k); if (DCUR && $('dResp').value !== ((DS[DCUR] || {}).resp || '')) { $('dResp').value = (DS[DCUR] || {}).resp || ''; dCount(); }  kpis(); discList(); if (!$('tabHome').classList.contains('hidden')) { home(); planoRender(); qDiaRender(); smRender(); }
+} window.addEventListener('storage', e => { if (e.key !== LS || !e.newValue || !S) return; try { const o = JSON.parse(e.newValue) || {}, del = [...new Set([...(S.del || []), ...(o.del || [])])], ds = new Set(del), m = new Map(); [...(o.hist || []), ...(S.hist || [])].forEach(h => { if (h && h.id && !ds.has(h.id)) m.set(h.id, h); }); S.hist = [...m.values()].sort((a, b) => tsH(a) - tsH(b)); S.del = del; hist(); } catch(_) {} });
+function falta(r){ r = r || {}; const b = syncBody(), rh = new Set((r.hist || []).map(h => h.id)), rd = new Set(r.del || []), nv = (L, R, c) => Object.entries(L || {}).some(([k, v]) => v && (!(R || {})[k] || (v[c] || 0) > (R[k][c] || 0))); return b.hist.some(h => !rh.has(h.id)) || b.del.some(x => !rd.has(x)) || nv(b.disc, r.disc, 'at') || nv(b.marc, r.marc, 't') || nv(b.cart, r.cart, 't') || nv(b.nota, r.nota, 't') || (b.provaT || 0) > (r.provaT || 0) || (!!b.prova && !r.prova && !r.provaT); } async function push(){
   if (!SYNC.ref) return;
   if (SYNC.busy) { SYNC.again = true; return; }
   SYNC.busy = true;
@@ -1127,14 +1127,14 @@ async function push(){
   catch(e) { const c = e && e.code; syncMsg(c === 'quota_exceeded' ? 'cheio' : 'erro'); if (c === 'invalid_argument' || c === 'revoked' || c === 'not_granted') SYNC.ref = null; }
   SYNC.busy = false; if (SYNC.again) { SYNC.again = false; push(); }
 }
-function pushSoon(){ if (!SYNC.ref) return; clearTimeout(SYNC.t); SYNC.t = setTimeout(push, 1200); }
+function pushSoon(){ if (!SYNC.ref) return; clearTimeout(SYNC.t); SYNC.t = setTimeout(() => { SYNC.t = null; push(); }, 1200); }
 
 syncMsg('aberto');
 $('sNum').textContent = `Hoje o banco tem ${DATA.bank.length} questões, ${DATA.bank.filter(q => q.comentario).length} com justificativa, e ${(DATA.disc || []).length} discursivas.`;
 $('sVer').textContent = `Versão ${VERSAO} · quadro de vigência verificado em ${DATA.gerado} · ${'projeto educacional gratuito, sem fins lucrativos'}.`;
 
 if (S && S.ids && S.ids.length && S.ids.every(k => BANK[k])) { if (S.done) { render(); result(...(() => { const sc = scored(), ac = sc.filter(k => S.resp[k] === BANK[k].gabarito).length; return [ac, sc.length, sc.length ? Math.round(100 * ac / sc.length) : 0]; })()); } else render(); }
-else S = {hist: (S && S.hist) || []};
+else { S = {hist: (S && S.hist) || [], del: (S && S.del) || []}; hist(); }
 if (S.ids && !S.done && S.el == null && !S.limite) S.el = 0;  // (v2.72) simulado antigo: o tempo passa a contar só com a tela aberta
 simModo(S.ids && S.ids.length && !S.done ? 'run' : 'setup');  // (v2.96) não descarta ao abrir o link
 $('eAll').onclick = () => { document.querySelectorAll('#fEds label:not(.hidden) .fEd').forEach(x => x.checked = true); pool(); };
@@ -1151,4 +1151,4 @@ if (S && S.ids && S.ids.length && !S.done && ['', 'inicio', 'simulado'].includes
   $('inAppX').onclick = () => { try { sessionStorage.setItem('cnai-inapp', '1'); } catch(e){} $('inApp').classList.add('hidden'); }; })();
 setInterval(tick, 1000);
 document.addEventListener('change', e => { if (e.target.closest && e.target.closest('#mFil')) mfSum(); });
-document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden' && S && S.ids && !S.done) { tick(); save(); } });
+window.addEventListener('online', pushSoon); document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden' && SYNC.t) { clearTimeout(SYNC.t); SYNC.t = null; push(); } if (document.visibilityState === 'hidden' && S && S.ids && !S.done) { tick(); save(); } });

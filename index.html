@@ -141,7 +141,7 @@
   .plw{border-top:1px solid var(--line);padding:10px 0}.plw>div{margin-top:6px}
   .pltag{display:inline-block;margin:0 6px 6px 0;padding:5px 10px;border:1px solid var(--line);border-radius:16px;background:transparent;color:inherit;font:inherit;font-size:13px;cursor:pointer;text-align:left}.pltag:hover{border-color:var(--aqua-dk,#1a7f86)}.pltag small{opacity:.7}
   .gl{border-top:1px solid var(--line);padding:10px 0}.gl>div{margin-top:3px;font-size:14px}
-  .nota{margin-top:10px}.nota summary{cursor:pointer;font-size:13px;opacity:.85}.nota textarea{width:100%;margin-top:6px;font:inherit;font-size:14px;padding:8px;border:1px solid var(--line);border-radius:6px;background:transparent;color:inherit;resize:vertical}
+  details.nota{display:block;margin:10px 0 0;padding:0;font-weight:400}.nota summary{cursor:pointer;font-size:13px;opacity:.85}.nota textarea{width:100%;margin-top:6px;font:inherit;font-size:14px;padding:8px;border:1px solid var(--line);border-radius:6px;background:transparent;color:inherit;resize:vertical}
   .cq{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin-top:8px}.cq>div{border:1px solid var(--line);border-radius:8px;padding:10px;text-align:center;font-size:13px}.cq .i{font-size:26px;line-height:1.2}.cq .off{opacity:.45;filter:grayscale(1)}
   #printArea{display:none}
   .fab{position:fixed;right:18px;bottom:18px;z-index:40;display:flex;align-items:center;gap:6px;padding:9px 14px;border:0;border-radius:22px;background:var(--charcoal);color:#fff;font:inherit;font-size:14px;font-weight:600;cursor:pointer;box-shadow:0 3px 12px rgba(0,0,0,.25)}
@@ -156,7 +156,7 @@
   .dtimer b.fim{color:var(--err)}
   .rx td.n{white-space:nowrap}
   @media(max-width:760px){.cfg{flex-wrap:wrap}}
-  html[data-tema=escuro]{--aqua-txt:#3FD3CC;--bg:#14171C;--card:#1E222A;--line:#373D49;--muted:#A9B0BC;--ok-bg:#163828;--err-bg:#3E201D;--warn:#E9C46A;--warn-bg:#3A3117;--info-bg:#15353A;color-scheme:dark}
+  html[data-tema=escuro]{--aqua-txt:#3FD3CC;--bg:#14171C;--card:#1E222A;--line:#373D49;--muted:#A9B0BC;--ok:#4CC38A;--err:#F08C80;--ok-bg:#163828;--err-bg:#3E201D;--warn:#E9C46A;--warn-bg:#3A3117;--info-bg:#15353A;color-scheme:dark}
   html[data-tema=escuro] body{color:#E4E7EC}
   html[data-tema=escuro] :is(.cell,.alt,.star,select,input,textarea,.snav,.btn.ghost,.pill.line,.mdl .box){background:var(--card);color:#E4E7EC}
   html[data-tema=escuro] :is(th,.tags span,.snav button:hover,.bar .tr){background:#2A2F3A}
@@ -165,7 +165,7 @@
   html[data-tema=escuro] .expl.suaerr{background:var(--err-bg)}
   html[data-tema=escuro] .expl{background:#1A1E25} html[data-tema=escuro] .expl q{color:#C9CED6}
   html[data-tema=escuro] .cell.ans,html[data-tema=escuro] .alt.sel{background:#163B3A}
-  html[data-tema=escuro] .cell.anul{background:#2A2F3A;color:#888}
+  html[data-tema=escuro] .cell.anul{background:#2A2F3A;color:#888} html[data-tema=escuro] :is(.cell.ok,.alt.right){background:var(--ok-bg)} html[data-tema=escuro] :is(.cell.err,.alt.wrong){background:var(--err-bg)} html[data-tema=escuro] .cell.ok{color:var(--ok)} html[data-tema=escuro] .cell.err{color:var(--err)} html[data-tema=escuro] :is(.alt.right,.alt.wrong) .k{color:#14171C} html[data-tema=escuro] .cell.cur{outline-color:var(--green)} html[data-tema=escuro] .seg button.on{background:var(--green);color:#2B303A}
   html[data-tema=escuro] .alert.revogada{color:#F2B8B0} html[data-tema=escuro] .alert.ia{color:var(--ia-dk,#9FE3DF)}
   html[data-tema=escuro] .star.on{background:#3A3117;border-color:#B89000;color:#E9C46A}
   html[data-tema=escuro] mark{background:#6B5A00;color:#fff}
@@ -191,7 +191,7 @@
   .snav button:hover{background:#F0F1F4}
   .snav button.on{background:var(--charcoal);color:#fff}.snav button.on svg{stroke:var(--green)}
   .snav button:focus-visible{outline:2px solid var(--aqua);outline-offset:1px}
-  :is(.alt,.cell,.hrow,.btn,.lnk,.star,.seg button,select,input,textarea,summary,a):focus-visible{outline:3px solid var(--aqua);outline-offset:2px}
+  :is(.alt,.cell,.hrow,.btn,.lnk,.star,.seg button,select,input,textarea,summary,a):focus-visible{outline:3px solid var(--aqua);outline-offset:2px} .seg button:focus-visible{outline-offset:-3px}
   .snav .sep{height:1px;background:var(--line);margin:8px 4px}
   .snav .mais,.snav .ts{display:none}
   .app main{margin:0;width:100%}
@@ -210,7 +210,7 @@
   .hero p{margin:4px 0 0;color:var(--muted)}
   .empty{color:var(--muted);font-size:14px;padding:8px 0}
   .tscroll{overflow-x:auto}
-  details.eds{margin-top:10px} details.eds summary{font-size:13px;color:var(--charcoal)}
+  details.eds{margin-top:10px} details.eds summary{font-size:13px;color:inherit}
   .fig{position:relative;height:260px;margin-top:10px}.fig svg{position:absolute;inset:0;width:100%;height:100%}
   .tscroll td.n,.tscroll th.n{text-align:right;white-space:nowrap}
   .sobre p,.sobre li{max-width:70ch}
@@ -261,7 +261,7 @@
     .kpis{gap:8px}.kpi{padding:8px 12px}.kpi .v{font-size:20px}.kpi .s{display:none}
     #tabSim .kpis{grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin-bottom:10px}#tabSim .kpi{padding:5px 8px;border-top-width:3px;border-radius:8px;min-width:0}
     #tabSim .kpi .l{font-size:10.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#tabSim .kpi .v{font-size:15px;line-height:1.25}
-    .qhead{flex-wrap:nowrap;gap:6px}.qhead .pill{flex:none}
+    .qhead{flex-wrap:nowrap;gap:6px}html[data-letra=gg] .qhead{flex-wrap:wrap}.qhead .pill{flex:none}
     #qRot{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:0 1 auto}.qhead .kl{display:none}.qhead .ks{display:inline}
     #qOri.ofi{display:none}.qhead .star{flex:none;padding:3px 9px}.qhead .star .tl{display:none}
     button.qnum{flex:none;font-weight:600;color:var(--aqua-txt)}.qpa{display:inline}
@@ -306,7 +306,7 @@
   @media (max-width:760px){.hbt{flex-direction:row}}
 </style>
   <style>.mdl{position:fixed;inset:0;background:rgba(43,48,58,.55);display:flex;align-items:center;justify-content:center;z-index:99;padding:16px}.mdl.hidden{display:none}.mdl .box{background:#fff;border-radius:10px;padding:20px;max-width:420px;width:100%}.mdl p{margin:0 0 16px;white-space:pre-line}.mdl .row{display:flex;gap:8px;justify-content:flex-end}</style>
-<link rel="preload" href="app-3.0.js" as="script">
+<link rel="preload" href="app-3.1.js" as="script">
 </head>
 <body>
 <header>
@@ -332,7 +332,7 @@
     <div class="card"><h3>Começar rápido · 10 questões</h3><div class="quick" id="hQuick"></div><p class="note" style="margin-top:8px">Provas oficiais de todas as edições, ordem sorteada, modo treino.</p></div>
     <div class="card"><h3>Simulado inteligente · 20 questões</h3><p id="smNote" style="font-size:14px;margin:0 0 10px"></p><button class="btn primary" id="smGo">Começar simulado inteligente</button><p class="note" style="margin-top:8px">Junta as revisões do dia do Caderno de erros, questões dos temas em que você mais erra e questões que você ainda não fez, em modo treino.</p></div>
     <div class="card"><h3>Prova completa · 4 h</h3><p style="font-size:14px;margin:0 0 10px">Uma edição inteira, com o tempo do exame real (4 h) e correção só no final.</p><button class="btn primary" id="hPc" type="button">Escolher a prova</button><div class="hidden">
-      <div style="display:flex;gap:8px;flex-wrap:wrap;margin:6px 0"><select id="pcOrg"><option value="SUSEP">SUSEP</option><option value="CVM">CVM</option><option value="BCB">BCB</option><option value="PREVIC">PREVIC</option><option value="QTG">QTG geral</option><option value="SUF">Suficiência</option></select><select id="pcEd"></select></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin:6px 0"><select id="pcOrg" aria-label="Prova"><option value="SUSEP">SUSEP</option><option value="CVM">CVM</option><option value="BCB">BCB</option><option value="PREVIC">PREVIC</option><option value="QTG">QTG geral</option><option value="SUF">Suficiência</option></select><select id="pcEd" aria-label="Edição"></select></div>
       <button class="btn primary" id="pcGo">Iniciar prova completa</button>
       <p class="note" style="margin-top:8px" id="pcNote"></p></div></div>
   </div>
@@ -362,16 +362,16 @@
         <div id="sProvas" class="hidden"><div class="lbl">Escolha a prova</div><div class="pgrid" id="pGrid"></div></div>
         <div id="sOrgRow"><div class="lbl">Provas do EQT</div>
         <div class="row"><label class="opt"><input type="checkbox" class="fOrg" value="SUSEP" checked> SUSEP</label><label class="opt"><input type="checkbox" class="fOrg" value="CVM" checked> CVM</label><label class="opt" title="Instituições autorizadas pelo Banco Central, do 21º ao 31º EQT"><input type="checkbox" class="fOrg" value="BCB"> BCB</label><label class="opt" title="Entidades fechadas de previdência complementar, do 21º ao 31º EQT"><input type="checkbox" class="fOrg" value="PREVIC"> PREVIC</label><label class="opt" title="Qualificação Técnica Geral (prova comum do CNAI), do 16º ao 31º EQT"><input type="checkbox" class="fOrg" value="QTG"> QTG geral</label><label class="opt hidden"><input type="checkbox" class="fOrg" value="SUF"> Exame de Suficiência</label></div></div>
-        <div class="spc hidden" id="sPc"><b style="font-size:13px" id="sPcT">⏱️ Prova completa · 4 h</b><select id="spEd" style="margin:6px 0;width:100%"></select><button class="btn ghost full" id="spGo" type="button">Iniciar prova completa</button></div>
+        <div class="spc hidden" id="sPc"><b style="font-size:13px" id="sPcT">⏱️ Prova completa · 4 h</b><select id="spEd" aria-label="Edição" style="margin:6px 0;width:100%"></select><button class="btn ghost full" id="spGo" type="button">Iniciar prova completa</button></div>
         <div class="lbl" id="lDisc">Disciplina</div>
-        <select id="fDisc" title="Disciplinas do Exame de Suficiência"><option value="">Todas as disciplinas</option></select>
+        <select id="fDisc" aria-label="Disciplina" title="Disciplinas do Exame de Suficiência"><option value="">Todas as disciplinas</option></select>
         <div class="lbl">Tema / norma</div>
-        <select id="fTema"><option value="">Todos os temas</option></select>
+        <select id="fTema" aria-label="Tema ou norma"><option value="">Todos os temas</option></select>
         <div class="lbl">Modo</div>
         <label class="opt"><input type="radio" name="modo" value="treino" checked> Treino (correção a cada questão)</label>
         <label class="opt"><input type="radio" name="modo" value="prova"> Prova (correção só no final)</label>
         <div class="lbl">Quantidade de questões</div>
-        <select id="fQtd"><option value="5">5 questões</option><option value="10" selected>10 questões</option><option value="25">25 questões</option><option value="0">Todas do filtro</option></select>
+        <select id="fQtd" aria-label="Quantidade de questões"><option value="5">5 questões</option><option value="10" selected>10 questões</option><option value="25">25 questões</option><option value="0">Todas do filtro</option></select>
         <details class="mfil" id="mFil"><summary id="mFilS">Mais filtros</summary>
         <div class="lbl">Origem das questões</div>
         <label class="opt"><input type="checkbox" class="fOri" value="oficial" checked> Provas oficiais</label>
@@ -411,8 +411,8 @@
         <div class="stem" id="qStem"></div>
         <div id="qAlts"></div>
         <div class="tags" id="qTags"></div>
-        <div id="qFb"></div>
-        <details id="qNotaBox" class="nota"><summary id="qNotaSum">📝 Minha anotação</summary><textarea id="qNota" rows="3" placeholder="Escreva o seu macete ou o que quer lembrar desta questão. Fica salvo e vai no backup."></textarea></details>
+        <div id="qFb" aria-live="polite"></div>
+        <details id="qNotaBox" class="nota"><summary id="qNotaSum">📝 Minha anotação</summary><textarea id="qNota" aria-label="Minha anotação" rows="3" placeholder="Escreva o seu macete ou o que quer lembrar desta questão. Fica salvo e vai no backup."></textarea></details>
         <p class="note" id="qRep" style="margin-top:10px"></p>
         <div class="qnavw">
           <div class="qnav"><button class="btn ghost" id="bPrev" aria-label="Questão anterior">← <span class="tl">Anterior</span></button><button class="btn primary" id="bCheck">Corrigir<span class="tl"> questão</span></button><button class="btn ghost" id="bNext" aria-label="Próxima questão"><span class="tl">Próxima </span>→</button></div>
@@ -437,7 +437,7 @@
     <aside class="side">
       <div class="card">
         <h3>Questões discursivas</h3>
-        <select id="dFiltro"><option value="">Todas as provas</option><option>SUSEP</option><option>CVM</option><option value="QTG">QTG geral</option></select>
+        <select id="dFiltro" aria-label="Filtrar discursivas"><option value="">Todas as provas</option><option>SUSEP</option><option>CVM</option><option value="QTG">QTG geral</option></select>
         <div id="dList" style="margin-top:10px"></div>
         <p class="note" style="margin-top:10px">Na prova, cada discursiva tem limite de linhas e vale até 25 pontos (edital do 31º EQT, item 5.39; confira o da sua edição). O CFC não divulga padrão de resposta: a resposta-modelo e os pontos esperados daqui foram feitos com apoio de IA, a partir da norma.</p>
       </div>
@@ -449,7 +449,7 @@
         <div id="dBody" class="hidden">
           <div class="dtimer"><b id="dTm">45:00</b><button class="btn ghost" id="dTGo">Iniciar cronômetro</button><button class="btn ghost" id="dTRe">Zerar</button><span class="note">Tempo sugerido pelo simulador: 45 min por discursiva. O edital fixa só o tempo total da prova.</span></div>
           <div class="lbl">Sua resposta</div>
-          <textarea id="dResp" rows="14" style="width:100%;padding:10px;border:1px solid var(--line);border-radius:8px;font:inherit;resize:vertical" placeholder="Escreva como na prova: texto corrido, objetivo, citando a norma quando couber."></textarea>
+          <textarea id="dResp" aria-label="Sua resposta" rows="14" style="width:100%;padding:10px;border:1px solid var(--line);border-radius:8px;font:inherit;resize:vertical" placeholder="Escreva como na prova: texto corrido, objetivo, citando a norma quando couber."></textarea>
           <div class="note" id="dCount"></div>
           <div class="nav"><button class="btn primary" id="dShow">Ver resposta-modelo</button><span class="sp"></span><button class="btn ghost" id="dClear">Apagar minha resposta</button></div>
           <div id="dModel" class="hidden"></div>
@@ -464,9 +464,9 @@
     <h2 style="font-size:20px">Conteúdo programático do edital 2026.2 × vigência das normas</h2>
     <p class="note">Edital publicado em 13/07/2026. O item 5.12 do edital diz que só serão exigidas as normas vigentes na data de publicação. Situação verificada em <span id="vGer"></span> em fontes oficiais (CFC/SRE, CVM, Susep, Planalto). Material apoiado por IA: revise antes de qualquer uso externo.</p>
     <div class="qfilters">
-      <select id="vProva"><option value="">Todas as provas</option><option>SUSEP</option><option>CVM</option><option>CFC (comum)</option></select>
-      <select id="vSt"><option value="">Todos os status</option><option value="revogada">Revogada</option><option value="muda">Muda em 2027</option><option value="desatualizada">Vigente, mas desatualizada</option><option value="conferir">A conferir</option><option value="vigente">Vigente</option></select>
-      <input id="vBusca" placeholder="Buscar norma ou assunto…" style="min-width:240px">
+      <select id="vProva" aria-label="Filtrar por prova"><option value="">Todas as provas</option><option>SUSEP</option><option>CVM</option><option>CFC (comum)</option></select>
+      <select id="vSt" aria-label="Filtrar por situação da norma"><option value="">Todos os status</option><option value="revogada">Revogada</option><option value="muda">Muda em 2027</option><option value="desatualizada">Vigente, mas desatualizada</option><option value="conferir">A conferir</option><option value="vigente">Vigente</option></select>
+      <input id="vBusca" aria-label="Buscar norma ou assunto" placeholder="Buscar norma ou assunto…" style="min-width:240px">
       <span class="note" id="vCount"></span>
     </div>
     <div style="max-height:62vh;overflow:auto"><table><thead><tr><th style="width:90px">Prova</th><th style="width:210px">Norma</th><th>Objeto</th><th style="width:110px">Status</th><th>Situação hoje e alterações</th><th style="width:60px">Fonte</th><th style="width:70px">Confiança</th><th style="width:90px">Treinar</th></tr></thead><tbody id="vBody"></tbody></table></div>
@@ -478,7 +478,7 @@
 <section id="tabHist" class="hidden">
   <div class="card" style="margin-bottom:14px">
     <div class="hero"><div><h2 style="font-size:22px">Progresso</h2><p class="syncst">Conectando à sua conta…</p></div>
-      <div class="row" style="gap:8px;align-items:center"><button class="btn primary" id="bXls">Exportar Excel</button><select id="pgOrg" style="width:auto"><option value="">Todas as provas</option><option value="SUSEP">SUSEP</option><option value="CVM">CVM</option><option value="BCB">BCB</option><option value="PREVIC">PREVIC</option><option value="QTG">QTG geral</option><option value="SUF">Suficiência</option></select></div></div>
+      <div class="row" style="gap:8px;align-items:center"><button class="btn primary" id="bXls">Exportar Excel</button><select id="pgOrg" aria-label="Filtrar por prova" style="width:auto"><option value="">Todas as provas</option><option value="SUSEP">SUSEP</option><option value="CVM">CVM</option><option value="BCB">BCB</option><option value="PREVIC">PREVIC</option><option value="QTG">QTG geral</option><option value="SUF">Suficiência</option></select></div></div>
     <div class="fig"><svg id="pgSvg" role="img" aria-label="Percentual de acerto por simulado"></svg></div>
     <p class="note">Eixo horizontal: número do simulado. Linha contínua: acerto de cada simulado. Linha tracejada: média dos últimos 3. Toque num ponto para ver a data.</p>
   </div>
@@ -494,7 +494,7 @@
   <div class="card" style="margin-top:14px">
     <h3>Backup do progresso</h3>
     <p class="note">Gera um arquivo com o histórico, as discursivas, as marcadas, os cartões e a data da prova. Use para levar o progresso para outro aparelho ou navegador, ou para guardar uma cópia. Restaurar junta o arquivo ao que já está aqui, sem apagar nada.</p>
-    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px"><button class="btn primary" id="bkExp">Baixar backup</button><button class="btn ghost" id="bkImp">Restaurar backup</button><input type="file" id="bkFile" accept=".json,application/json" hidden></div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px"><button class="btn primary" id="bkExp">Baixar backup</button><button class="btn ghost" id="bkImp">Restaurar backup</button><input type="file" id="bkFile" aria-label="Arquivo de backup" accept=".json,application/json" hidden></div>
     <p class="note" id="bkMsg" style="margin-top:6px"></p>
   </div>
   <div class="card" style="margin-top:14px">
@@ -507,7 +507,7 @@
   <div class="card">
     <h2 style="font-size:22px;margin-bottom:6px">Caderno de erros</h2>
     <p class="note">Questões que você errou, em simulados que contam no histórico, com <b>revisão espaçada</b>: a questão errada volta para revisão depois de 1 dia; acertando na data, volta depois de 3 dias e depois de 7. Após 3 acertos nas datas de revisão ela sai do caderno. Errar de novo recomeça a contagem; acertar antes da data não conta.</p>
-    <div class="row" style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:12px 0"><select id="eOrg"><option value="">Todas as provas</option><option value="SUSEP">SUSEP</option><option value="CVM">CVM</option><option value="BCB">BCB</option><option value="PREVIC">PREVIC</option><option value="QTG">QTG geral</option><option value="SUF">Suficiência</option></select><button class="btn primary" id="eHoje">Revisar as de hoje</button><button class="btn ghost" id="eGo">Refazer todas</button><button class="btn ghost" id="eVesp" title="Até 30 questões: as que você mais errou e os seus temas mais fracos">🌙 Revisão de véspera</button><button class="btn ghost" id="ePrint">🖨 Imprimir / PDF</button><span class="note" id="eCnt"></span></div>
+    <div class="row" style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:12px 0"><select id="eOrg" aria-label="Filtrar por prova" style="width:auto"><option value="">Todas as provas</option><option value="SUSEP">SUSEP</option><option value="CVM">CVM</option><option value="BCB">BCB</option><option value="PREVIC">PREVIC</option><option value="QTG">QTG geral</option><option value="SUF">Suficiência</option></select><button class="btn primary" id="eHoje">Revisar as de hoje</button><button class="btn ghost" id="eGo">Refazer todas</button><button class="btn ghost" id="eVesp" title="Até 30 questões: as que você mais errou e os seus temas mais fracos">🌙 Revisão de véspera</button><button class="btn ghost" id="ePrint">🖨 Imprimir / PDF</button><span class="note" id="eCnt"></span></div>
     <div class="tscroll"><table><thead><tr><th>Questão</th><th>Prova</th><th class="n">Erros</th><th>Último erro</th><th>Revisão</th><th></th></tr></thead><tbody id="eList"></tbody></table></div>
   </div>
 </section>
@@ -515,7 +515,7 @@
   <div class="card">
     <h2 style="font-size:22px;margin-bottom:6px">Questões marcadas</h2>
     <p class="note">Questões em que você clicou em “☆ Marcar” para rever depois. Clique de novo na estrela, na questão ou aqui, para desmarcar.</p>
-    <div class="row" style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:12px 0"><select id="mOrg"><option value="">Todas as provas</option><option value="SUSEP">SUSEP</option><option value="CVM">CVM</option><option value="BCB">BCB</option><option value="PREVIC">PREVIC</option><option value="QTG">QTG geral</option><option value="SUF">Suficiência</option></select><button class="btn primary" id="mGo">Refazer em modo treino</button><span class="note" id="mCnt"></span></div>
+    <div class="row" style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:12px 0"><select id="mOrg" aria-label="Filtrar por prova" style="width:auto"><option value="">Todas as provas</option><option value="SUSEP">SUSEP</option><option value="CVM">CVM</option><option value="BCB">BCB</option><option value="PREVIC">PREVIC</option><option value="QTG">QTG geral</option><option value="SUF">Suficiência</option></select><button class="btn primary" id="mGo">Refazer em modo treino</button><span class="note" id="mCnt"></span></div>
     <div class="tscroll"><table><thead><tr><th>Questão</th><th>Prova</th><th>Marcada em</th><th></th></tr></thead><tbody id="mList"></tbody></table></div>
     <h3 style="font-size:17px;margin:20px 0 6px">Minhas anotações</h3>
     <div class="tscroll"><table><thead><tr><th>Questão</th><th>Anotação</th><th></th></tr></thead><tbody id="ntList"></tbody></table></div>
@@ -525,7 +525,7 @@
   <div class="card">
     <h2 style="font-size:22px;margin-bottom:6px">Busca</h2>
     <p class="note">Procure por palavra, expressão ou norma no enunciado, nas alternativas, nas justificativas e nos temas. Exemplos: “NBC TA 570”, “PPNG”, “partes relacionadas”, “Lei 6.404”.</p>
-    <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:12px 0"><input id="bQ" type="search" placeholder="Digite pelo menos 3 letras" style="flex:1;min-width:220px;padding:9px 12px;border:1px solid var(--line);border-radius:8px;font-size:14px"><select id="bOrg"><option value="">Todas as provas</option><option value="SUSEP">SUSEP</option><option value="CVM">CVM</option><option value="BCB">BCB</option><option value="PREVIC">PREVIC</option><option value="QTG">QTG geral</option><option value="SUF">Suficiência</option></select><button class="btn primary" id="bGo">Treinar estes resultados</button></div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:12px 0"><input id="bQ" aria-label="Buscar no banco de questões" type="search" placeholder="Digite pelo menos 3 letras" style="flex:1;min-width:220px;padding:9px 12px;border:1px solid var(--line);border-radius:8px;font-size:14px"><select id="bOrg" aria-label="Filtrar por prova" style="width:auto"><option value="">Todas as provas</option><option value="SUSEP">SUSEP</option><option value="CVM">CVM</option><option value="BCB">BCB</option><option value="PREVIC">PREVIC</option><option value="QTG">QTG geral</option><option value="SUF">Suficiência</option></select><button class="btn primary" id="bGo">Treinar estes resultados</button></div>
     <p class="note" id="bCnt"></p>
     <div id="bList"></div>
   </div>
@@ -534,7 +534,7 @@
   <div class="card">
     <h2 style="font-size:22px;margin-bottom:6px">Raio-X da prova</h2>
     <p class="note">Quais temas e normas mais caem em cada prova, contando as questões oficiais do banco, e o seu aproveitamento em cada um. Use para decidir onde focar.</p>
-    <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:12px 0"><select id="rxOrg" style="width:auto"><option value="SUSEP">SUSEP</option><option value="CVM">CVM</option><option value="BCB">BCB</option><option value="PREVIC">PREVIC</option><option value="QTG">QTG geral</option><option value="SUF">Suficiência</option></select><select id="rxEd" style="width:auto"><option value="0">Todas as edições</option><option value="5">Últimas 5 edições</option><option value="3">Últimas 3 edições</option></select></div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:12px 0"><select id="rxOrg" aria-label="Prova" style="width:auto"><option value="SUSEP">SUSEP</option><option value="CVM">CVM</option><option value="BCB">BCB</option><option value="PREVIC">PREVIC</option><option value="QTG">QTG geral</option><option value="SUF">Suficiência</option></select><select id="rxEd" aria-label="Edições" style="width:auto"><option value="0">Todas as edições</option><option value="5">Últimas 5 edições</option><option value="3">Últimas 3 edições</option></select></div>
     <p class="note" id="rxCnt"></p>
     <div class="tscroll"><table class="rx"><thead><tr><th>Tema ou norma</th><th class="n">Questões</th><th style="min-width:110px">Peso</th><th>Edições</th><th class="n">Você</th><th></th></tr></thead><tbody id="rxList"></tbody></table></div>
     <p class="note" style="margin-top:8px">Uma questão pode ter mais de um tema; por isso a soma das linhas pode passar do total. “Você”: aproveitamento nas questões desse tema que você já respondeu (aparece a partir de 3).</p>
@@ -544,7 +544,7 @@
   <div class="card">
     <h2 style="font-size:22px;margin-bottom:6px">Cartões de normas</h2>
     <p class="note">Prazos, percentuais e limites que caem na prova, tirados das justificativas do banco. Leia a pergunta, responda de cabeça e confira. Os cartões que você erra voltam primeiro.</p>
-    <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:12px 0"><select id="cOrg" style="width:auto"><option value="">Todas as provas</option><option value="SUSEP">SUSEP</option><option value="CVM">CVM</option><option value="BCB">BCB</option><option value="PREVIC">PREVIC</option><option value="QTG">QTG geral</option><option value="SUF">Suficiência</option></select><span class="note" id="cPos"></span></div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:12px 0"><select id="cOrg" aria-label="Filtrar por prova" style="width:auto"><option value="">Todas as provas</option><option value="SUSEP">SUSEP</option><option value="CVM">CVM</option><option value="BCB">BCB</option><option value="PREVIC">PREVIC</option><option value="QTG">QTG geral</option><option value="SUF">Suficiência</option></select><span class="note" id="cPos"></span></div>
     <div id="cBox" style="border:1px solid var(--line);border-top:4px solid var(--aqua);border-radius:10px;padding:18px;min-height:150px;margin-bottom:12px"></div>
     <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn primary" id="cShow">Mostrar resposta</button><button class="btn ghost hidden" id="cErr">Errei</button><button class="btn primary hidden" id="cOk">Acertei</button></div>
     <p class="note" id="cStat" style="margin-top:10px"></p>
@@ -575,7 +575,7 @@
     <div class="cfg"><div><b>Tamanho da letra</b><div class="d">Aumenta o texto das telas, inclusive das questões.</div></div><div class="seg" id="cfLetra" role="group" aria-label="Tamanho da letra"><button type="button" data-l="">Normal</button><button type="button" data-l="g">Grande</button><button type="button" data-l="gg">Muito grande</button></div></div>
     <div class="cfg" id="cfVozRow"><div><b>Leitura em voz alta</b><div class="d">Usada no botão “🔊 Ouvir” das questões. As vozes são as que o seu aparelho oferece em português; a quantidade muda de um aparelho para outro. Combine com a velocidade e o tom.</div></div><div style="display:flex;flex-direction:column;gap:8px;flex:1 1 240px;max-width:340px"><p class="d hidden" id="cfSemVoz" style="margin:0;color:var(--warn)">Este navegador não oferece leitura em voz alta. Isso acontece quando o site é aberto de dentro de outro aplicativo, como WhatsApp ou Instagram. Abra o site direto no Chrome (Android) ou no Safari (iPhone) para usar a voz.</p><select id="cfVoz" aria-label="Voz"></select><div class="seg" id="cfVel" role="group" aria-label="Velocidade"><button type="button" data-r="0.8">0,8x</button><button type="button" data-r="1">1x</button><button type="button" data-r="1.25">1,25x</button><button type="button" data-r="1.5">1,5x</button><button type="button" data-r="2">2x</button></div><div class="seg" id="cfTom" role="group" aria-label="Tom"><button type="button" data-p="0.8">Grave</button><button type="button" data-p="1">Normal</button><button type="button" data-p="1.25">Agudo</button></div><button class="btn ghost" id="cfTeste" type="button">▶ Testar voz</button></div></div>
     <div class="cfg"><div><b>Meta diária</b><div class="d">Questões por dia, contando os simulados concluídos. Aparece na tela inicial com a sequência de dias seguidos.</div></div><div class="seg" id="cfMeta" role="group" aria-label="Meta diária"><button type="button" data-m="10">10</button><button type="button" data-m="20">20</button><button type="button" data-m="30">30</button><button type="button" data-m="50">50</button></div></div>
-    <div class="cfg"><div><b>Data da sua prova</b><div class="d">Usada na contagem regressiva da tela inicial.</div></div><input type="date" id="cfProva" style="padding:7px;border:1px solid var(--line);border-radius:6px"></div>
+    <div class="cfg"><div><b>Data da sua prova</b><div class="d">Usada na contagem regressiva da tela inicial.</div></div><input type="date" id="cfProva" aria-label="Data da prova" style="padding:7px;border:1px solid var(--line);border-radius:6px"></div>
     <div class="cfg"><div><b>Backup do progresso</b><div class="d">Baixe um arquivo com o histórico, as discursivas, as marcadas, os cartões e a data da prova, ou restaure um backup (junta ao que já está aqui, sem apagar nada).</div><div class="d" id="cfBkMsg"></div></div><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn primary" id="cfBkExp">Baixar</button><button class="btn ghost" id="cfBkImp">Restaurar</button></div></div>
     <div class="cfg"><div><b>Apagar meus dados</b><div class="d">Apaga deste navegador o histórico, as discursivas, as marcadas, os cartões, a data da prova e as preferências. Não dá para desfazer. Veja a página <button class="lnk" data-go="privacidade" style="padding:0;font-size:inherit">Privacidade</button>.</div></div><button class="btn ghost" id="cfDel">Apagar</button></div>
   </div>
@@ -606,7 +606,7 @@
   <div class="card">
     <h2 style="font-size:22px;margin-bottom:6px">Glossário de siglas</h2>
     <p class="note">Siglas e termos que aparecem nas provas e nas justificativas. Material de apoio elaborado com IA: na dúvida, vale o texto da norma.</p>
-    <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:12px 0"><input id="gBusca" placeholder="Buscar sigla ou termo…" style="min-width:200px;flex:1 1 200px"><select id="gGr" style="width:auto"><option value="">Todos os grupos</option></select><span class="note" id="gCnt"></span></div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:12px 0"><input id="gBusca" aria-label="Buscar sigla ou termo" placeholder="Buscar sigla ou termo…" style="min-width:200px;flex:1 1 200px"><select id="gGr" aria-label="Filtrar por grupo" style="width:auto"><option value="">Todos os grupos</option></select><span class="note" id="gCnt"></span></div>
     <div id="gList"></div>
   </div>
 </section>
@@ -618,7 +618,7 @@
     <div id="plBox" style="border:1px solid var(--line);border-radius:8px;padding:12px 14px;margin:12px 0">
       <b style="font-size:16px">Plano de estudos até a prova</b>
       <p class="note" style="margin:4px 0 8px">Distribui por semana os temas que mais caem (Raio-X, últimas 5 edições), começando pelos de maior peso e pelos que você mais erra. Com mais de uma semana, a última fica para revisão e prova completa.</p>
-      <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center"><label class="note" style="display:flex;gap:6px;align-items:center">Data da prova <input type="date" id="plData" style="width:auto"></label><span id="plOrgs" style="display:flex;gap:12px;flex-wrap:wrap"><label><input type="checkbox" value="SUSEP"> SUSEP</label><label><input type="checkbox" value="CVM"> CVM</label><label><input type="checkbox" value="QTG"> QTG</label><label><input type="checkbox" value="SUF"> Suficiência</label></span></div>
+      <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center"><label class="note" style="display:flex;gap:6px;align-items:center">Data da prova <input type="date" id="plData" style="width:auto"></label><span id="plOrgs" style="display:flex;gap:12px;flex-wrap:wrap"><label><input type="checkbox" value="SUSEP"> SUSEP</label><label><input type="checkbox" value="CVM"> CVM</label><label><input type="checkbox" value="BCB"> BCB</label><label><input type="checkbox" value="PREVIC"> PREVIC</label><label><input type="checkbox" value="QTG"> QTG</label><label><input type="checkbox" value="SUF"> Suficiência</label></span></div>
       <div id="plOut" style="margin-top:10px"></div>
     </div>
     <h3 style="font-size:16px;margin:16px 0 6px">1. Entenda a prova</h3>
@@ -634,7 +634,7 @@
       <li><b>Diagnóstico:</b> faça uma <button class="lnk" data-go="inicio" style="padding:0">Prova completa · 4 h</button> sorteada para saber de onde você parte.</li>
       <li><b>Treino por tema:</b> no <button class="lnk" data-go="simulado" style="padding:0">Simulado</button>, escolha o exame e, no EQT, “Por prova”; filtre pelo tema em que errou mais e use o modo treino, que corrige na hora e mostra a justificativa e a norma.</li>
       <li><b>Leia a norma:</b> em cada justificativa há o dispositivo e o link para o texto oficial; a tela <button class="lnk" data-go="vigencia" style="padding:0">Normas</button> reúne todos. Use a <button class="lnk" data-go="busca" style="padding:0">Busca</button> para achar todas as questões de uma norma (por exemplo, “NBC TA 570”).</li>
-      <li><b>Revise os erros:</b> o <button class="lnk" data-go="erros" style="padding:0">Caderno de erros</button> guarda o que você errou e sai de lá quando você acerta. Refaça até zerar.</li>
+      <li><b>Revise os erros:</b> o <button class="lnk" data-go="erros" style="padding:0">Caderno de erros</button> guarda o que você errou; a questão sai de lá depois de 3 acertos nas datas de revisão.</li>
       <li><b>Marque as dúvidas:</b> use a estrela “☆ Marcar” nas questões que quer rever e volte a elas em <button class="lnk" data-go="marcadas" style="padding:0">Marcadas</button>.</li>
       <li><b>Treine as discursivas:</b> na aba <button class="lnk" data-go="discursivas" style="padding:0">Discursivas</button>, escreva a resposta antes de ver o padrão e confira item a item.</li>
       <li><b>Reta final:</b> nas últimas semanas, faça uma prova completa por semana, de preferência de uma edição específica, e acompanhe a evolução em <button class="lnk" data-go="progresso" style="padding:0">Progresso</button>.</li>
@@ -654,7 +654,7 @@
   <div class="card sobre">
     <h2 style="font-size:22px;margin-bottom:8px">Sobre o simulador</h2>
     <p>Simulador de estudo para o Exame de Qualificação Técnica (EQT) do CNAI, provas SUSEP, CVM, BCB, PREVIC e Qualificação Técnica Geral, e para o Exame de Suficiência do CFC.</p>
-    <p><b>Fontes:</b> provas oficiais SUSEP e CVM do 27º ao 31º EQT, QTG do 16º ao 31º e Exame de Suficiência de 2011 a 2026 (CFC/FGV), além de questões inéditas criadas com IA.</p>
+    <p><b>Fontes:</b> provas oficiais SUSEP e CVM do 27º ao 31º EQT, BCB e PREVIC do 21º ao 31º, QTG do 16º ao 31º e Exame de Suficiência de 2011 a 2026 (CFC/FGV), além de questões inéditas criadas com IA.</p>
     <p id="sNum"></p><h3 style="font-size:15px;margin:14px 0 6px">Banco de questões</h3><div id="hBanco" style="max-width:520px"></div>
     <p><b>Atenção:</b> as justificativas, as respostas-modelo das discursivas e as questões inéditas foram elaboradas com apoio de IA a partir do texto das normas. São material de estudo, sem caráter normativo, e devem ser conferidas na fonte oficial antes de qualquer uso profissional. Justificativas marcadas “gabarito discutível” já foram conferidas e mostram divergência entre a banca e a norma; as marcadas “a conferir” ainda têm dispositivo a confirmar.</p>
     <p><b>Seus dados:</b> o site não tem login e não coleta dados pessoais. Há só uma contagem anônima de acessos (GoatCounter), sem cookies e sem identificar quem visita. O histórico, as discursivas e o simulado em andamento ficam salvos só no navegador deste aparelho; limpar os dados do navegador apaga o histórico. Use “Backup do progresso” na tela Progresso para guardar uma cópia ou levar a outro aparelho. Detalhes na página <button class="lnk" data-go="privacidade" style="padding:0;font-size:inherit">Privacidade</button>.</p><p><b>Sem vínculo oficial:</b> material independente e não oficial, sem relação com o Conselho Federal de Contabilidade (CFC), a Fundação Getulio Vargas (FGV) ou qualquer empresa. As questões oficiais são reproduzidas de provas públicas, com a edição indicada em cada uma, para fins exclusivamente educacionais e sem fins lucrativos. Para pedir correção ou remoção de conteúdo: simuladorcnai@gmail.com.</p><p class="note syncst"></p>
@@ -676,9 +676,9 @@
   <div class="row"><button class="btn" id="repNo" type="button">Cancelar</button><button class="btn ghost" id="repCopy" type="button">Copiar texto</button><button class="btn primary" id="repGo" type="button">Abrir e-mail</button></div>
 </div></div>
 <div id="carregando" role="status" style="position:fixed;top:0;left:0;right:0;z-index:100;background:#3E6A7A;color:#fff;text-align:center;padding:7px 10px;font:600 14px Arial,sans-serif">Carregando as questões…</div>
-<script>(function(){var V='3.0',DN='dados-3b110f2f3a7a.json',el=document.getElementById('carregando');function erro(){el.innerHTML=(navigator.onLine===false?'Sem internet e sem cópia guardada neste aparelho. Abra o simulador uma vez com internet (ele fica guardado para uso offline) e <a href="" style="color:#fff;text-decoration:underline">recarregue a página</a>.':'Não foi possível carregar as questões. Confira a internet e <a href="" style="color:#fff;text-decoration:underline">recarregue a página</a>.');el.style.background='#b3261e';}fetch(DN).then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(d){window.__DADOS=d;var s=document.createElement('script');s.src='app-'+V+'.js';s.onload=function(){el.remove();};s.onerror=erro;document.body.appendChild(s);}).catch(erro);})();</script>
+<script>(function(){var V='3.1',DN='dados-1b8e541461e6.json',el=document.getElementById('carregando');function erro(){el.innerHTML=(navigator.onLine===false?'Sem internet e sem cópia guardada neste aparelho. Abra o simulador uma vez com internet (ele fica guardado para uso offline) e <a href="" style="color:#fff;text-decoration:underline">recarregue a página</a>.':'Não foi possível carregar as questões. Confira a internet e <a href="" style="color:#fff;text-decoration:underline">recarregue a página</a>.');el.style.background='#b3261e';}fetch(DN).then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(d){window.__DADOS=d;var s=document.createElement('script');s.src='app-'+V+'.js';s.onload=function(){el.remove();};s.onerror=erro;document.body.appendChild(s);}).catch(erro);})();</script>
 <div id="printArea"></div>
-<div id="mdl" class="mdl hidden" role="dialog" aria-modal="true"><div class="box"><p id="mdlTxt" style="white-space:pre-line"></p><div class="row"><button id="mdlNo" class="btn">Cancelar</button><button id="mdlYes" class="btn" style="background:var(--charcoal);color:#fff">OK</button></div></div></div>
+<div id="mdl" class="mdl hidden" role="dialog" aria-modal="true" aria-labelledby="mdlTxt"><div class="box"><p id="mdlTxt" style="white-space:pre-line"></p><div class="row"><button id="mdlNo" class="btn">Cancelar</button><button id="mdlYes" class="btn" style="background:var(--charcoal);color:#fff">OK</button></div></div></div>
 <script data-goatcounter="https://simuladorcnai.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>
