@@ -12,7 +12,7 @@
 
 <style>
   :root{--aqua-txt:#00756F;--green:#D1EC51;--charcoal:#2B303A;--aqua:#00BAB3;--bg:#F4F5F7;--card:#FFF;--line:#DADDE3;--muted:#5E6573;
-    --ok:#1E8E5A;--ok-bg:#E6F4EC;--err:#C0392B;--err-bg:#FBEAE8;--warn:#8A6200;--warn-bg:#FFF6DA;--info-bg:#EAF6F6}
+    --ok:#177A4C;--on-aqua:#2B303A;--aqua-hv:#33C8C2;--on-mark:#FFF;--ok-bg:#E6F4EC;--err:#C0392B;--err-bg:#FBEAE8;--warn:#8A6200;--warn-bg:#FFF6DA;--info-bg:#EAF6F6}
   *{box-sizing:border-box}
   body{margin:0;font-family:Roboto,Arial,sans-serif;background:var(--bg);color:var(--charcoal);font-size:15px;line-height:1.5}
   h1,h2,h3{font-family:Carnac,Roboto,Arial,sans-serif;margin:0}
@@ -41,7 +41,7 @@
   select,button,input{font-family:inherit;font-size:14px}
   select{width:100%;padding:7px;border:1px solid var(--line);border-radius:6px;background:#fff}
   .btn{border:0;border-radius:6px;padding:9px 14px;cursor:pointer;font-weight:600}
-  .btn.primary{background:var(--aqua);color:#fff}.btn.primary:hover{background:var(--aqua-hv,#009A94)}
+  .btn.primary{background:var(--aqua);color:var(--on-aqua)}.btn.primary:hover{background:var(--aqua-hv)}
   .btn.dark{background:var(--charcoal);color:#fff}
   .btn.ghost{background:#fff;border:1px solid var(--line);color:var(--charcoal)}.btn.ghost:hover{border-color:var(--aqua)}
   .btn:disabled{opacity:.45;cursor:default}
@@ -59,7 +59,7 @@
   .legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:4px;vertical-align:middle}
   .qhead{display:flex;align-items:center;gap:8px;margin-bottom:10px;flex-wrap:wrap}
   .pill{font-size:12px;font-weight:700;padding:3px 10px;border-radius:12px;background:var(--charcoal);color:#fff}
-  .pill.aqua{background:var(--aqua)} .pill.green{background:var(--green);color:var(--charcoal)} .pill.grey{background:#999} .pill.line{background:#fff;color:var(--charcoal);border:1px solid var(--line);font-weight:500}
+  .pill.aqua{background:var(--aqua);color:var(--on-aqua)} .pill.green{background:var(--green);color:var(--charcoal)} .pill.grey{background:#999} .pill.line{background:#fff;color:var(--charcoal);border:1px solid var(--line);font-weight:500}
   .qnum{font-size:13px;color:var(--muted);margin-left:auto}
   .tags{display:flex;flex-wrap:wrap;gap:6px;margin:-2px 0 10px}
   .tags span{font-size:11px;background:#F0F1F4;border-radius:10px;padding:2px 8px;color:var(--muted)}
@@ -78,9 +78,9 @@
   .alt:hover{border-color:var(--aqua)}
   .alt .k{flex:0 0 28px;height:28px;border-radius:50%;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px}
   .alt .t{white-space:pre-line}
-  .alt.sel{border-color:var(--aqua);background:var(--alt-sel,#EEF9F8)}.alt.sel .k{background:var(--aqua);color:#fff;border-color:var(--aqua)}
-  .alt.right{border-color:var(--ok);background:var(--ok-bg)}.alt.right .k{background:var(--ok);color:#fff;border-color:var(--ok)}
-  .alt.wrong{border-color:var(--err);background:var(--err-bg)}.alt.wrong .k{background:var(--err);color:#fff;border-color:var(--err)}
+  .alt.sel{border-color:var(--aqua);background:var(--alt-sel,#EEF9F8)}.alt.sel .k{background:var(--aqua);color:var(--on-aqua);border-color:var(--aqua)}
+  .alt.right{border-color:var(--ok);background:var(--ok-bg)}.alt.right .k{background:var(--ok);color:var(--on-mark);border-color:var(--ok)}
+  .alt.wrong{border-color:var(--err);background:var(--err-bg)}.alt.wrong .k{background:var(--err);color:var(--on-mark);border-color:var(--err)}
   .alt.locked{cursor:default}
   .alt.cut .t{text-decoration:line-through;color:#9AA0AA}
   .alt .x{margin-left:auto;font-size:11px;color:var(--muted);border:0;background:none;cursor:pointer;padding:2px 4px}
@@ -156,7 +156,7 @@
   .dtimer b.fim{color:var(--err)}
   .rx td.n{white-space:nowrap}
   @media(max-width:760px){.cfg{flex-wrap:wrap}}
-  html[data-tema=escuro]{--aqua-txt:#3FD3CC;--bg:#14171C;--card:#1E222A;--line:#373D49;--muted:#A9B0BC;--ok:#4CC38A;--err:#F08C80;--ok-bg:#163828;--err-bg:#3E201D;--warn:#E9C46A;--warn-bg:#3A3117;--info-bg:#15353A;color-scheme:dark}
+  html[data-tema=escuro]{--aqua-txt:#3FD3CC;--bg:#14171C;--card:#1E222A;--line:#373D49;--muted:#A9B0BC;--ok:#4CC38A;--err:#F08C80;--ok-bg:#163828;--err-bg:#3E201D;--warn:#E9C46A;--warn-bg:#3A3117;--info-bg:#15353A;--on-mark:#14171C;color-scheme:dark}
   html[data-tema=escuro] body{color:#E4E7EC}
   html[data-tema=escuro] :is(.cell,.alt,.star,select,input,textarea,.snav,.btn.ghost,.pill.line,.mdl .box){background:var(--card);color:#E4E7EC}
   html[data-tema=escuro] :is(th,.tags span,.snav button:hover,.bar .tr){background:#2A2F3A}
@@ -281,8 +281,8 @@
   }
 </style>
 <style>/* (v2.77) paleta própria da edição aberta: noite, aço-esverdeado e âmbar */
-  :root{--charcoal:#0D1B24;--aqua:#3E6A7A;--aqua-txt:#30596A;--aqua-hv:#30596A;--aqua-dk:#30596A;--accent:#30596A;--green:#F5B700;--info-bg:#EBF2F4;--cell-ans:#E1ECEF;--alt-sel:#EBF2F4;--bg:#F4F6F7}
-  html[data-tema=escuro]{--aqua:#3E6A7A;--aqua-txt:#93BBC9;--aqua-hv:#4D7E8F;--aqua-dk:#30596A;--accent:#93BBC9;--info-bg:#16262D;--cell-ans:#1F3640;--alt-sel:#16262D;--ia-dk:#B5D3DD;--link-dk:#93BBC9;--bg:#12171B}
+  :root{--charcoal:#0D1B24;--aqua:#3E6A7A;--aqua-txt:#30596A;--aqua-hv:#30596A;--aqua-dk:#30596A;--accent:#30596A;--on-aqua:#FFF;--green:#F5B700;--info-bg:#EBF2F4;--cell-ans:#E1ECEF;--alt-sel:#EBF2F4;--bg:#F4F6F7}
+  html[data-tema=escuro]{--aqua:#3E6A7A;--aqua-txt:#93BBC9;--aqua-hv:#4A7A8B;--aqua-dk:#30596A;--accent:#93BBC9;--info-bg:#16262D;--cell-ans:#1F3640;--alt-sel:#16262D;--ia-dk:#B5D3DD;--link-dk:#93BBC9;--bg:#12171B}
 </style>
   <style>/* (v2.97) modo daltônico: paleta Okabe-Ito (azul = acerto, laranja = erro) + sinais */
   .hbt{margin-left:auto;display:flex;flex-direction:column;gap:4px}.hbt .tema{margin-left:0;text-align:left}
@@ -292,7 +292,7 @@
   #aviso .ch{display:inline-block;padding:1px 8px;border-radius:6px;font-weight:700;margin:0 2px;color:#fff}
   html[data-tema=escuro] #aviso{background:#E4E7EC;color:#14171C}
   @media (max-width:760px){#aviso{bottom:88px}}
-  html[data-dalt]{--ok:#0072B2;--ok-bg:#E3F0F9;--err:#D55E00;--err-bg:#FCEDE3}
+  html[data-dalt]{--ok:#006AA6;--ok-bg:#E3F0F9;--err:#B04A00;--err-bg:#FCEDE3}
   html[data-dalt][data-tema=escuro]{--ok:#56B4E9;--ok-bg:#12304A;--err:#F0904F;--err-bg:#43260F}
   html[data-dalt] .alert.revogada{color:#8A3A00}html[data-dalt][data-tema=escuro] .alert.revogada{color:#F7B58A}
   html[data-dalt][data-tema=escuro] :is(.p-no,.nota.no){color:#F7B58A}html[data-dalt][data-tema=escuro] .nota.ok{color:#9CCFF0}
@@ -306,7 +306,7 @@
   @media (max-width:760px){.hbt{flex-direction:row}}
 </style>
   <style>.mdl{position:fixed;inset:0;background:rgba(43,48,58,.55);display:flex;align-items:center;justify-content:center;z-index:99;padding:16px}.mdl.hidden{display:none}.mdl .box{background:#fff;border-radius:10px;padding:20px;max-width:420px;width:100%}.mdl p{margin:0 0 16px;white-space:pre-line}.mdl .row{display:flex;gap:8px;justify-content:flex-end}</style>
-<link rel="preload" href="app-3.1.js" as="script">
+<link rel="preload" href="app-3.2.js" as="script">
 </head>
 <body>
 <header>
@@ -437,7 +437,7 @@
     <aside class="side">
       <div class="card">
         <h3>Questões discursivas</h3>
-        <select id="dFiltro" aria-label="Filtrar discursivas"><option value="">Todas as provas</option><option>SUSEP</option><option>CVM</option><option value="QTG">QTG geral</option></select>
+        <select id="dFiltro" aria-label="Filtrar discursivas"><option value="">Todas as provas</option><option>SUSEP</option><option>CVM</option><option>BCB</option><option>PREVIC</option><option value="QTG">QTG geral</option></select>
         <div id="dList" style="margin-top:10px"></div>
         <p class="note" style="margin-top:10px">Na prova, cada discursiva tem limite de linhas e vale até 25 pontos (edital do 31º EQT, item 5.39; confira o da sua edição). O CFC não divulga padrão de resposta: a resposta-modelo e os pontos esperados daqui foram feitos com apoio de IA, a partir da norma.</p>
       </div>
@@ -465,7 +465,7 @@
     <p class="note">Edital publicado em 13/07/2026. O item 5.12 do edital diz que só serão exigidas as normas vigentes na data de publicação. Situação verificada em <span id="vGer"></span> em fontes oficiais (CFC/SRE, CVM, Susep, Planalto). Material apoiado por IA: revise antes de qualquer uso externo.</p>
     <div class="qfilters">
       <select id="vProva" aria-label="Filtrar por prova"><option value="">Todas as provas</option><option>SUSEP</option><option>CVM</option><option>CFC (comum)</option></select>
-      <select id="vSt" aria-label="Filtrar por situação da norma"><option value="">Todos os status</option><option value="revogada">Revogada</option><option value="muda">Muda em 2027</option><option value="desatualizada">Vigente, mas desatualizada</option><option value="conferir">A conferir</option><option value="vigente">Vigente</option></select>
+      <select id="vSt" aria-label="Filtrar por situação da norma"><option value="">Todos os status</option><option value="revogada">Revogada</option><option value="muda">Nova versão em 2027</option><option value="desatualizada">Vigente, mas desatualizada</option><option value="conferir">A conferir</option><option value="vigente">Vigente</option></select>
       <input id="vBusca" aria-label="Buscar norma ou assunto" placeholder="Buscar norma ou assunto…" style="min-width:240px">
       <span class="note" id="vCount"></span>
     </div>
@@ -676,7 +676,7 @@
   <div class="row"><button class="btn" id="repNo" type="button">Cancelar</button><button class="btn ghost" id="repCopy" type="button">Copiar texto</button><button class="btn primary" id="repGo" type="button">Abrir e-mail</button></div>
 </div></div>
 <div id="carregando" role="status" style="position:fixed;top:0;left:0;right:0;z-index:100;background:#3E6A7A;color:#fff;text-align:center;padding:7px 10px;font:600 14px Arial,sans-serif">Carregando as questões…</div>
-<script>(function(){var V='3.1',DN='dados-1b8e541461e6.json',el=document.getElementById('carregando');function erro(){el.innerHTML=(navigator.onLine===false?'Sem internet e sem cópia guardada neste aparelho. Abra o simulador uma vez com internet (ele fica guardado para uso offline) e <a href="" style="color:#fff;text-decoration:underline">recarregue a página</a>.':'Não foi possível carregar as questões. Confira a internet e <a href="" style="color:#fff;text-decoration:underline">recarregue a página</a>.');el.style.background='#b3261e';}fetch(DN).then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(d){window.__DADOS=d;var s=document.createElement('script');s.src='app-'+V+'.js';s.onload=function(){el.remove();};s.onerror=erro;document.body.appendChild(s);}).catch(erro);})();</script>
+<script>(function(){var V='3.2',DN='dados-2f342227796d.json',el=document.getElementById('carregando');function erro(){el.innerHTML=(navigator.onLine===false?'Sem internet e sem cópia guardada neste aparelho. Abra o simulador uma vez com internet (ele fica guardado para uso offline) e <a href="" style="color:#fff;text-decoration:underline">recarregue a página</a>.':'Não foi possível carregar as questões. Confira a internet e <a href="" style="color:#fff;text-decoration:underline">recarregue a página</a>.');el.style.background='#b3261e';}fetch(DN).then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(d){window.__DADOS=d;var s=document.createElement('script');s.src='app-'+V+'.js';s.onload=function(){el.remove();};s.onerror=erro;document.body.appendChild(s);}).catch(erro);})();</script>
 <div id="printArea"></div>
 <div id="mdl" class="mdl hidden" role="dialog" aria-modal="true" aria-labelledby="mdlTxt"><div class="box"><p id="mdlTxt" style="white-space:pre-line"></p><div class="row"><button id="mdlNo" class="btn">Cancelar</button><button id="mdlYes" class="btn" style="background:var(--charcoal);color:#fff">OK</button></div></div></div>
 <script data-goatcounter="https://simuladorcnai.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
